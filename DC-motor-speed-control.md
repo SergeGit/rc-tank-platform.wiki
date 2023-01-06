@@ -1,0 +1,1 @@
+The tracks are driven by DC motors. 
