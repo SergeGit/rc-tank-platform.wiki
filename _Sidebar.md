@@ -1,5 +1,5 @@
 Content:
-* [[DC motor pwm speed control|DC motor speed control]]
+* [[DC motor speed control|PWM DC control]]
 * [[Tank track control|Track control]]
 
 [Track control](https://www.circuitlab.com/)
