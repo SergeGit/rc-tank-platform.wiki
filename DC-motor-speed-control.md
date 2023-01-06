@@ -1,10 +1,12 @@
-The tracks are driven by DC motors. 
-The DC motor control via the Heng Long Function board drives 2 DC motors with the
-upper DC motor (M1) connected to the left track and the lower motor (M2) on the
-right track. The motors are connected with the red wire facing forward, thus
+All the motors on the tank are DC motors. 
+The tracks are driven by two DC motors and are connected through an gearbox such that the upper DC motor (M1) connects to the left track. The lower motor (M2) connects to the right track. 
+
+The motors have a brown and a white wire and the brown wire is facing forward in the connection for both. Up to the speed controller, the DC motors are connecten inThe speed controller will jafe
 connecting them CW and CCW to one another.
 
-
+# Measurements
+The information from the track motors as measured from the Heng Long speed controller saw the motors being loaded as in the table below.
+It is expected that the motor nominal voltage have a normal operating voltage of 5V. The battery voltage is 7,2V or 11V.
 
   | Motor R   (Track R) |   | Motor L   (Track L) |  
 -- | -- | -- | -- | --
