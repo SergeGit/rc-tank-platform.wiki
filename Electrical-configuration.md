@@ -10,7 +10,7 @@ Capacity | 500mAh
 Max Discharge | 15C (7.5A)
 Internal Resistance | 0.14Ω
 
-## Control supply
+## Control supply (+5V)
 A regulated +5V supply from the battery shall serve for the control circuits and the smaller DC motors.
 A battery elimination circuit (switching BEC or UBEC) will provide the necessary power to the control circuits.
 
