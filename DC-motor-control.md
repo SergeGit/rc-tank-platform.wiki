@@ -1,10 +1,11 @@
 All the motors on the tank are DC motors. 
-The tracks are driven by two DC motors and are connected through an gearbox such that the upper DC motor (M1) connects to the left track. The lower motor (M2) connects to the right track. 
 
-The motors have a brown and a white wire and the brown wire is facing forward in the connection for both. Up to the speed controller, the DC motors are connecten inThe speed controller will jafe
-connecting them CW and CCW to one another.
 
 # Track motors
+The tracks are driven by two DC motors and are connected through an gearbox such that the upper DC motor (M1) connects to the left track. The lower motor (M2) connects to the right track. 
+
+The motors have a brown and a white wire and the brown wire is facing forward in the connection for both. Up to the speed controller, the DC motors when connected in the same configuration, shall operate in CW and CCW direction. 
+
 The information from the track motors as measured from the Heng Long speed controller saw the motors being loaded as in the table below.
 It is expected that the motor nominal voltage have a normal operating voltage of 5V. The battery voltage is 7,2V or 11V.
 
@@ -20,6 +21,13 @@ Full REV + R | -0,45 V | REV | 4,18 V | REV
 Full Rev + L | -4,01 V | REV | 0,49 V | REV
 
 ## PWM speed control 
+For the control of the Track DC motors, a Dual H-bridge motor driver is used. The speed control of which is controlled via an Arduino Nano via PWM control signals. 
+
+The motor drivers available for controlling these motors are:
+* L298N Dual H-Bridge Motor Driver
+* MDD3A 3Amp 4-16 V DC Motor Driver
+
+
 ### L298N Dual H-Bridge Motor Driver
 Specification:
 * Driver: L298N Dual H Bridge DC Motor Driver
@@ -42,19 +50,24 @@ Specification:
 
 ![MDD3](https://user-images.githubusercontent.com/22202747/211113358-86738d5a-50f2-47d3-9f8e-69dead46222b.png)
 
-
-No | Parameters | Min | Max | Unit
--- | -- | -- | -- | --
-1 | Power Input Voltage (Vin) | 4 | 16 | VDC
-2 | Maximum Motor Current | - | 3 | A continuous
- | | | - | 5 | A Peak (< 5 seconds)
-3 | Logic Input Voltage (M1A, M1B, M2A, M2B) | 0 | 0.5 | V (Low level)
- | | | 1.7 | 12 | V (High level)
-4 | PWM Frequency (output frequency = input frequency) | DC | 20 | KHz
-5 | DC +5V Output Maximum Current | - | 200 | mA
-
-
 [Link - Cytron website specs](https://www.cytron.io/p-3amp-4v-16v-dc-motor-driver-2-channels)
 
+## Motor driver wiring configuration
+The selected motor driver is the MDD3 3Amp 4-16 V DC Motor Driver as the current output is not limiting the Track DC motors. 
 
+The wiring of the Arduino to the MDD3A, to the motors and battery consists of:
+Arduino Nano | MDD3A | DC Motor | Battery
+-- | -- | -- | --
+  | Terminal M1A | Motor 1, brown (Left track)|  
+  | Terminal M1B | Motor 1, white (Left track) |  
+  | Terminal VB+ |   | Positive, brown
+  | Terminal VB- |   | Negative, white
+  | Terminal M2A | Motor 2, brown (Right track) |  
+  | Terminal M2B | Motor 2, white (Right track) |  
+Pin 3 | Pin M1A |   |  
+Pin 9 | Pin M1B |   |  
+5V | 5Vo |   |  
+GND | GND |   |  
+Pin 10 | Pin M2A |   |  
+Pin 11 | Pin M2B |   |  
 
