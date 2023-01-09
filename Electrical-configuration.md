@@ -10,6 +10,8 @@ Capacity | 500mAh
 Max Discharge | 15C (7.5A)
 Internal Resistance | 0.14Ω
 
+A second battery will be connected in parallel seperated by batteries. The main battery can be switched off in low power mode.
+
 ## Control supply (+5V)
 A regulated +5V supply from the battery shall serve for the control circuits and the smaller DC motors.
 A battery elimination circuit (switching BEC or UBEC) will provide the necessary power to the control circuits.
