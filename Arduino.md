@@ -39,3 +39,6 @@ Interface | Pins
 Serial (TTL) | Digital IO pins 0 (Rx), 1 (TX)
 I2C | Analog pins A4 (SDA) & A5 (SCK)
 SPI | Digital IO pins 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK)
+
+## Information
+*[MIT best coding practices](https://sites.google.com/site/2007arduino/arduino-language?authuser=0)
