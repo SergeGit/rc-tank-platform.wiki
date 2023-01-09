@@ -4,7 +4,7 @@ The tracks are driven by two DC motors and are connected through an gearbox such
 The motors have a brown and a white wire and the brown wire is facing forward in the connection for both. Up to the speed controller, the DC motors are connecten inThe speed controller will jafe
 connecting them CW and CCW to one another.
 
-# Track motor control
+# Track motors
 The information from the track motors as measured from the Heng Long speed controller saw the motors being loaded as in the table below.
 It is expected that the motor nominal voltage have a normal operating voltage of 5V. The battery voltage is 7,2V or 11V.
 
