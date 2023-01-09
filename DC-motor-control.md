@@ -55,7 +55,7 @@ Specification:
 ## Motor driver wiring configuration
 The selected motor driver is the MDD3 3Amp 4-16 V DC Motor Driver as the current output is not limiting the Track DC motors. 
 
-The wiring of the Arduino to the MDD3A, to the motors and battery consists of:
+The wiring of the Arduino to the MDD3A, and the track motors and battery consists of:
 Arduino Nano | MDD3A | DC Motor | Battery
 -- | -- | -- | --
   | Terminal M1A | Motor 1, brown (Left track)|  
@@ -64,10 +64,10 @@ Arduino Nano | MDD3A | DC Motor | Battery
   | Terminal VB- |   | Negative, white
   | Terminal M2A | Motor 2, brown (Right track) |  
   | Terminal M2B | Motor 2, white (Right track) |  
-Pin 3 | Pin M1A |   |  
-Pin 9 | Pin M1B |   |  
-5V | 5Vo |   |  
-GND | GND |   |  
-Pin 10 | Pin M2A |   |  
-Pin 11 | Pin M2B |   |  
+D3 (PWM 490.20 Hz) | Pin M1A |   |  
+D9 (PWM 490.20 Hz) | Pin M1B |   |  
+Not Used | 5V0ut |   |  
+GND (4) | GND |   |  
+D10 (PWM 490.20 Hz) | Pin M2A |   |  
+D11 (PWM 490.20 Hz) | Pin M2B |   |  
 
