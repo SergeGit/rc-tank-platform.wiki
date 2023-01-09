@@ -1,4 +1,9 @@
 All the motors on the tank are DC motors. 
+Motor control for the following is controlled:
+* Track motors
+* Turret rotation motor
+* Turret elevation motor
+* Firing motor
 
 
 # Track motors
@@ -54,6 +59,7 @@ Specification:
 
 ## Motor driver wiring configuration
 The selected motor driver is the MDD3 3Amp 4-16 V DC Motor Driver as the current output is not limiting the Track DC motors. 
+The battery voltage is higher than the track motor voltage. Through PWM control care should be taken that the maximum speed should not exceed an RMS voltage of 5V max. 
 
 The wiring of the Arduino to the MDD3A, and the track motors and battery consists of:
 Arduino Nano | MDD3A | DC Motor | Battery
