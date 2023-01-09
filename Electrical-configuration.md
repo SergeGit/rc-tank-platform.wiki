@@ -28,4 +28,4 @@ A battery elimination circuit (switching BEC or UBEC) will provide the necessary
 |DC motor 1 | |
 |DC motor 2 | |
  
-For this a Battery Elimination circuit should be installed.
+## Track motor supply
