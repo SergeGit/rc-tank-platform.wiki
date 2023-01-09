@@ -32,6 +32,53 @@ Product Code | A000005
 
 [Changing frequency PWM pins](https://www.etechnophiles.com/how-to-change-the-pwm-frequency-of-arduino-nano/)
 
+## Pin Description
+For pin description of Arduino Nano, let us assume some basic numbering. Let the numbering begin with the TX Pin (D1). So, TX is Pin 1 RX is Pin 2, RST is Pin 3 and so on. On the other side, D13 is Pin 16, 3V3 is Pin 17 etc.
+
+With this information, let us now see the pin description of Arduino Nano.
+Pin Number | Pin Name | Description | Alternative Functions
+-- | -- | -- | --
+1 | TX / D1 | Digital IO Pin 1Serial TX Pin | Generally used as TX
+2 | RX / D0 | Digital IO Pin 0Serial RX Pin | Generally used as RX
+3 | RST | Reset (Active LOW) |  
+4 | GND | Ground |  
+5 | D2 | Digital IO Pin 2 |  
+6 | D3 | Digital IO Pin 3 | Timer (OC2B)
+7 | D4 | Digital IO Pin 4 | Timer (T0/XCK)
+8 | D5 | Digital IO Pin 5 | Timer (OC0B/T1)
+9 | D6 | Digital IO Pin 6 |  
+10 | D7 | Digital IO Pin 7 |  
+11 | D8 | Digital IO Pin 8 | Timer (CLK0/ICP1)
+12 | D9 | Digital IO Pin 9 | Timer (OC1A)
+13 | D10 | Digital IO Pin 10 | Timer (OC1B)
+14 | D11 | Digital IO Pin 11 | SPI (MOSI) Timer (OC2A)
+15 | D12 | Digital IO Pin 12 | SPI (MISO)
+16 | D13 | Digital IO Pin 12 | SPI (SCK)
+17 | 3V3 | Power |  
+18 | AREF | Analog Reference |  
+19 | A0 | Analog Input 0 |  
+20 | A1 | Analog Input 1 |  
+21 | A2 | Analog Input 2 |  
+22 | A3 | Analog Input 3 |  
+23 | A4 | Analog Input 4 | I2C (SDA)
+24 | A5 | Analog Input 5 | I2C (SCL)
+25 | A6 | Analog Input 6 |  
+26 | A7 | Analog Input 7 |  
+27 | 5V | +5V Output from regulator or +5V regulated Input |  
+28 | RST | Reset (Active LOW) |  
+29 | GND | Ground |  
+30 | VIN | Unregulated Supply |  
+
+The following table describes the pins of the ICSP Connector.
+
+MISO | Master In Slave Out (Input or Output)
+-- | --
+5V | Supply
+SCK | Clock (from Master to Slave)
+MOSI | Master Out Slave In (Input or Output)
+RESET | Reset (Active LOW)
+GND | Ground
+
 ## Communication
 
 Interface | Pins
@@ -43,7 +90,7 @@ SPI | Digital IO pins 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK)
 ## Powering up
 The Arduino has an onboard regulator on the Vin (30) pin, which can regulate an input of 6V to 20 V to the control +5V. This is a linear regulator, which has increased losses at higher voltages.
 
-The preference is to supply a regulated +5V sypply directly to the 5V (27) pin. 
+The preference is to supply a regulated +5V supply directly to the 5V (27) pin. 
 
 ## Information
 *[MIT best coding practices](https://sites.google.com/site/2007arduino/arduino-language?authuser=0)
