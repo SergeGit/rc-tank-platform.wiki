@@ -4,7 +4,7 @@ The tracks are driven by two DC motors and are connected through an gearbox such
 The motors have a brown and a white wire and the brown wire is facing forward in the connection for both. Up to the speed controller, the DC motors are connecten inThe speed controller will jafe
 connecting them CW and CCW to one another.
 
-# Measurements
+# Track motor control
 The information from the track motors as measured from the Heng Long speed controller saw the motors being loaded as in the table below.
 It is expected that the motor nominal voltage have a normal operating voltage of 5V. The battery voltage is 7,2V or 11V.
 
@@ -19,7 +19,8 @@ Full FWD + L | 3,45 V | FWD | -0,54 V | FWD
 Full REV + R | -0,45 V | REV | 4,18 V | REV
 Full Rev + L | -4,01 V | REV | 0,49 V | REV
 
-# L298N Dual H-Bridge Motor Driver
+## PWM speed control 
+### L298N Dual H-Bridge Motor Driver
 Specification:
 * Driver: L298N Dual H Bridge DC Motor Driver
 * Power Supply: DC 5 V - 35 V
@@ -36,7 +37,7 @@ Specification:
 * On-board +5V regulated Output supply (supply to controller board i.e. Arduino).
 * Size: 3.4cm x 4.3cm x 2.7cm 
 
-# MDD3A Cytron 3Amp 4-16 V DC Motor Driver (2 Channels)
+### MDD3A Cytron 3Amp 4-16 V DC Motor Driver (2 Channels)
 Specification:
 
 ![MDD3](https://user-images.githubusercontent.com/22202747/211113358-86738d5a-50f2-47d3-9f8e-69dead46222b.png)
