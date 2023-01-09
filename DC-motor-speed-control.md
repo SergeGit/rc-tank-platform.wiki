@@ -41,6 +41,18 @@ Specification:
 
 ![MDD3](https://user-images.githubusercontent.com/22202747/211113358-86738d5a-50f2-47d3-9f8e-69dead46222b.png)
 
+
+No | Parameters | Min | Max | Unit
+-- | -- | -- | -- | --
+1 | Power Input Voltage (Vin) | 4 | 16 | VDC
+2 | Maximum Motor Current | - | 3 | A continuous
+ | | | - | 5 | A Peak (< 5 seconds)
+3 | Logic Input Voltage (M1A, M1B, M2A, M2B) | 0 | 0.5 | V (Low level)
+ | | | 1.7 | 12 | V (High level)
+4 | PWM Frequency (output frequency = input frequency) | DC | 20 | KHz
+5 | DC +5V Output Maximum Current | - | 200 | mA
+
+
 [Link - Cytron website specs](https://www.cytron.io/p-3amp-4v-16v-dc-motor-driver-2-channels)
 
 
