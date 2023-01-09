@@ -21,3 +21,4 @@ Weight | 7 g
 Product Code | A000005
 
 ## Pinout
+![image](https://user-images.githubusercontent.com/22202747/211226018-f9bd11e5-39a1-4e15-a091-6b1e7656240e.png)
