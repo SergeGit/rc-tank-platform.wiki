@@ -94,3 +94,4 @@ The preference is to supply a regulated +5V supply directly to the 5V (27) pin.
 
 ## Information
 *[MIT best coding practices](https://sites.google.com/site/2007arduino/arduino-language?authuser=0)
+* [Diy projects](https://diyi0t.com/control-dc-motor-without-ic-motor-driver/)
