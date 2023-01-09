@@ -72,7 +72,7 @@ Arduino Nano | MDD3A | DC Motor | Battery
   | Terminal M2B | Motor 2, white (Right track) |  
 D3 (PWM 490.20 Hz) | Pin M1A |   |  
 D9 (PWM 490.20 Hz) | Pin M1B |   |  
-Not Used | 5V0ut |   |  
+Not Used | 5V_out |   |  
 GND (4) | GND |   |  
 D10 (PWM 490.20 Hz) | Pin M2A |   |  
 D11 (PWM 490.20 Hz) | Pin M2B |   |  
