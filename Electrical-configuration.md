@@ -10,6 +10,22 @@ Capacity | 500mAh
 Max Discharge | 15C (7.5A)
 Internal Resistance | 0.14Ω
 
-## +5V supply
-The Arduino should not supply the 5V to the rest of the circuit. 
+## Control supply
+A regulated +5V supply from the battery shall serve for the control circuits and the smaller DC motors.
+A battery elimination circuit (switching BEC or UBEC) will provide the necessary power to the control circuits.
+
+|UBEC specification||
+|--|--|
+|Input range range| ...V|
+|Regulated / switching ||
+|Output | +5V|
+|Current||
+
+|Control users | Current (mA) |
+|--| --|
+|Arduino Nano | |
+|Raspberry Pi pico | |
+|DC motor 1 | |
+|DC motor 2 | |
+ 
 For this a Battery Elimination circuit should be installed.
