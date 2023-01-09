@@ -106,15 +106,15 @@ Pin Number | Pin Name | Description | RC Tank Functions
 3 | RST | Reset (Active LOW) |  
 4 | GND | Ground |  
 5 | D2 | Digital IO Pin 2 |  
-6 | D3 | Digital IO Pin 3 | PWM control M1A - Track L
+6 | D3 | Digital IO Pin 3 | Track ctrl: PWM M1A - Track L
 7 | D4 | Digital IO Pin 4 | 
 8 | D5 | Digital IO Pin 5 | 
 9 | D6 | Digital IO Pin 6 |  
 10 | D7 | Digital IO Pin 7 |  
 11 | D8 | Digital IO Pin 8 | 
-12 | D9 | Digital IO Pin 9 | PWM control M1B - Track L
-13 | D10 | Digital IO Pin 10 | PWM control M2A - Track R
-14 | D11 | Digital IO Pin 11 | PWM control M2B - Track R
+12 | D9 | Digital IO Pin 9 | Track ctrl: PWM M1B - Track L
+13 | D10 | Digital IO Pin 10 | Track ctrl: PWM M2A - Track R
+14 | D11 | Digital IO Pin 11 | Track ctrl: PWM M2B - Track R
 15 | D12 | Digital IO Pin 12 | 
 16 | D13 | Digital IO Pin 12 | 
 17 | 3V3 | Power |  
@@ -127,7 +127,7 @@ Pin Number | Pin Name | Description | RC Tank Functions
 24 | A5 | Analog Input 5 | I2C (SCL)
 25 | A6 | Analog Input 6 |  
 26 | A7 | Analog Input 7 |  
-27 | 5V | +5V Output from regulator / +5V regulated Input |  +5V from UBEC
+27 | 5V | +5V Output from regulator / +5V regulated Input |  UBEC: +5V regulated
 28 | RST | Reset (Active LOW) |  
-29 | GND | Ground | GND from UBEC 
+29 | GND | Ground | UBEC: GND 
 30 | VIN | Unregulated Supply |  
