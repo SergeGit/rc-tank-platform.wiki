@@ -1,6 +1,9 @@
 # Intro
+The controller for controlling the mechanical movement of the tank is an Arduino Nano v3.0
 
 # Arduino Nano v3.0
+![image](https://user-images.githubusercontent.com/22202747/211226815-2c4d1bc1-0c62-449a-85fd-093ee4e4bbc6.png)
+
 
 Microcontroller | ATmega328 (old version)
 -- | --
