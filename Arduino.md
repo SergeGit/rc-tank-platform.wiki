@@ -88,7 +88,7 @@ I2C | Analog pins A4 (SDA) & A5 (SCK)
 SPI | Digital IO pins 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK)
 
 ## Powering up
-The Arduino has an onboard regulator on the Vin (30) pin, which can regulate an input of 6V to 20 V to the control +5V. This is a linear regulator, which has increased losses at higher voltages.
+The Arduino has an onboard regulator on the Vin (30) pin, which can regulate an input of 7 - 12V to the control +5V. This is a linear regulator, which has increased losses at higher voltages.
 
 The preference is to supply a regulated +5V supply directly to the 5V (27) pin. 
 
