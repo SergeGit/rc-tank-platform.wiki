@@ -26,8 +26,12 @@ A battery elimination circuit (switching BEC or UBEC) will provide the necessary
 |Control users | Current |
 |--| --|
 |Arduino Nano | 19 mA (no pins)|
-|Raspberry Pi pico | |
+|Raspberri Pi 3 | 2.5 A (recommended) |
+|Raspberry Pi pico | 1.3 mA (sleep), 93 mA (full load) |
 |DC motor 1 | |
 |DC motor 2 | |
  
+[Link - Power consumption benchmarks](https://www.pidramble.com/wiki/benchmarks/power-consumption)
+[Link - How to power Raspberry](https://robocraze.com/blogs/post/how-do-i-power-my-raspberry-pi)
+
 ## Track motor supply
