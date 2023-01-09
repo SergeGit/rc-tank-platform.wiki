@@ -71,3 +71,4 @@ GND (4) | GND |   |  
 D10 (PWM 490.20 Hz) | Pin M2A |   |  
 D11 (PWM 490.20 Hz) | Pin M2B |   |  
 
+![image](https://user-images.githubusercontent.com/22202747/211398922-b6fca834-7a04-43ea-a11f-77e7528c6d20.png)
