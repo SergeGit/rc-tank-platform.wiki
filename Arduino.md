@@ -95,3 +95,39 @@ The preference is to supply a regulated +5V supply directly to the 5V (27) pin.
 ## Information
 *[MIT best coding practices](https://sites.google.com/site/2007arduino/arduino-language?authuser=0)
 * [Diy projects](https://diyi0t.com/control-dc-motor-without-ic-motor-driver/)
+
+# Arduino Tank project wiring
+The following wiring is used for the functions of the tank
+
+Pin Number | Pin Name | Description | RC Tank Functions
+-- | -- | -- | --
+1 | TX / D1 | Digital IO Pin 1Serial TX Pin | Generally used as TX
+2 | RX / D0 | Digital IO Pin 0Serial RX Pin | Generally used as RX
+3 | RST | Reset (Active LOW) |  
+4 | GND | Ground |  
+5 | D2 | Digital IO Pin 2 |  
+6 | D3 | Digital IO Pin 3 | PWM control M1A - Track L
+7 | D4 | Digital IO Pin 4 | 
+8 | D5 | Digital IO Pin 5 | 
+9 | D6 | Digital IO Pin 6 |  
+10 | D7 | Digital IO Pin 7 |  
+11 | D8 | Digital IO Pin 8 | 
+12 | D9 | Digital IO Pin 9 | PWM control M1B - Track L
+13 | D10 | Digital IO Pin 10 | PWM control M2A - Track R
+14 | D11 | Digital IO Pin 11 | PWM control M2B - Track R
+15 | D12 | Digital IO Pin 12 | 
+16 | D13 | Digital IO Pin 12 | 
+17 | 3V3 | Power |  
+18 | AREF | Analog Reference |  
+19 | A0 | Analog Input 0 |  
+20 | A1 | Analog Input 1 |  
+21 | A2 | Analog Input 2 |  
+22 | A3 | Analog Input 3 |  
+23 | A4 | Analog Input 4 | I2C (SDA)
+24 | A5 | Analog Input 5 | I2C (SCL)
+25 | A6 | Analog Input 6 |  
+26 | A7 | Analog Input 7 |  
+27 | 5V | +5V Output from regulator / +5V regulated Input |  +5V from UBEC
+28 | RST | Reset (Active LOW) |  
+29 | GND | Ground | GND from UBEC 
+30 | VIN | Unregulated Supply |  
