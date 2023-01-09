@@ -78,3 +78,16 @@ D10 (PWM 490.20 Hz) | Pin M2A |   |  
 D11 (PWM 490.20 Hz) | Pin M2B |   |  
 
 ![image](https://user-images.githubusercontent.com/22202747/211398922-b6fca834-7a04-43ea-a11f-77e7528c6d20.png)
+
+# Turret motors
+For controlling the turret rotation and elevation motors, the L293D motor controller is used.
+The advantage of using the L293D sees only 2 PWM used and 4 digital pins used for the movement of the motors. 
+
+![image](https://user-images.githubusercontent.com/22202747/211418116-f95ce951-50f5-4a87-a956-ae72fc1b5b35.png)
+
+
+# Fire control motor
+Control of the Fire control has a motor only operating in one direction. 
+Using the ULN2001AN, the fire control motor can be enabled via a digital pin (D11) on the Arduino Nano whilst isolated. 
+
+The Firing control status can be measured via a low resistance circuit via D10 to GND. The Fire status connects one side to pin D10 and the other side to  GND.
