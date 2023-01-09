@@ -36,7 +36,7 @@ Specification:
 * On-board +5V regulated Output supply (supply to controller board i.e. Arduino).
 * Size: 3.4cm x 4.3cm x 2.7cm 
 
-# MDD3A 3A 4V-16V DC Motor Driver(2 Channels)
+# MDD3A Cytron 3Amp 4-16 V DC Motor Driver (2 Channels)
 Specification:
 
 ![MDD3](https://user-images.githubusercontent.com/22202747/211113358-86738d5a-50f2-47d3-9f8e-69dead46222b.png)
