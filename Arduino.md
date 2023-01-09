@@ -23,6 +23,10 @@ PCB Size | 18 x 45 mm
 Weight | 7 g
 Product Code | A000005
 
+[info](https://www.electronicshub.org/arduino-nano-pinout/)
+
+[store](https://store.arduino.cc/products/arduino-nano)
+
 ## Pinout
 ![image](https://user-images.githubusercontent.com/22202747/211226018-f9bd11e5-39a1-4e15-a091-6b1e7656240e.png)
 
