@@ -22,3 +22,13 @@ Product Code | A000005
 
 ## Pinout
 ![image](https://user-images.githubusercontent.com/22202747/211226018-f9bd11e5-39a1-4e15-a091-6b1e7656240e.png)
+
+[Changing frequency PWM pins](https://www.etechnophiles.com/how-to-change-the-pwm-frequency-of-arduino-nano/)
+
+## Communication
+
+Interface | Pins
+-- | --
+Serial (TTL) | Digital IO pins 0 (Rx), 1 (TX)
+I2C | Analog pins A4 (SDA) & A5 (SCK)
+SPI | Digital IO pins 10 (SS), 11 (MOSI), 12 (MISO), 13 (SCK)
