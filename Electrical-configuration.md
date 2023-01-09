@@ -21,9 +21,9 @@ A battery elimination circuit (switching BEC or UBEC) will provide the necessary
 |Output | +5V|
 |Current||
 
-|Control users | Current (mA) |
+|Control users | Current |
 |--| --|
-|Arduino Nano | |
+|Arduino Nano | 19 mA (no pins)|
 |Raspberry Pi pico | |
 |DC motor 1 | |
 |DC motor 2 | |
