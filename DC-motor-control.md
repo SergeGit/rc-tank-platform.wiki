@@ -80,9 +80,11 @@ D11 (PWM 490.20 Hz) | Pin M2B |   |  
 ![image](https://user-images.githubusercontent.com/22202747/211398922-b6fca834-7a04-43ea-a11f-77e7528c6d20.png)
 
 # Turret motors
-For controlling the turret rotation and elevation motors, the L293D motor controller is used.
+For controlling the turret rotation and elevation motors, the L293D motor driver iC is used.
 The advantage of using the L293D sees only 2 PWM used and 4 digital pins used for the movement of the motors. 
+![image](https://user-images.githubusercontent.com/22202747/211421297-2d1ca7a4-1d4f-4864-af6b-2fa2980bbef2.png)
 
+The pinout is according to:
 ![image](https://user-images.githubusercontent.com/22202747/211418116-f95ce951-50f5-4a87-a956-ae72fc1b5b35.png)
 
 
