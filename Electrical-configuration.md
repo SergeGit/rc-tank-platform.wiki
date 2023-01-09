@@ -16,12 +16,12 @@ A second battery will be connected in parallel seperated by batteries. The main 
 A regulated +5V supply from the battery shall serve for the control circuits and the smaller DC motors.
 A battery elimination circuit (switching BEC or UBEC) will provide the necessary power to the control circuits.
 
-|UBEC specification||
+|Turnigy SBEC 40V specification||
 |--|--|
-|Input range range| ...V|
-|Regulated / switching ||
-|Output | +5V|
-|Current||
+|Input range range| 8 - 40V|
+|Regulated / switching | Switching|
+|Output | +5V/+6V|
+|Current|Max. 5A|
 
 |Control users | Current |
 |--| --|
