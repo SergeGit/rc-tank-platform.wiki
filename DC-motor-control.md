@@ -111,11 +111,30 @@ The pinout is according to:
 # Fire control motor
 The fire control motor operates by loading a spring by its rotation in one direction. At the moment the spring is loaded past a certain point, it unloads and fires a pellet. The unloading of the spring is detected via 2 status wires as a result of a switch closing at the spring loading point.
 
-The fire control has the motor operating in only one direction an is controlled by an ON/OFF control via digital pin D11 on the Arduino Nano. The motor voltage is controlled by transistors in the ULN2001AN Darlington transistor array. The ULN2001AN has a flywheel diode in parallel to the motor protect the transistor. 
+The fire control has the motor operating in only one direction an is controlled by an ON/OFF control via digital pin **D12** on the Arduino Nano. The motor voltage is controlled by transistors in the ULN2001AN Darlington transistor array. The ULN2001AN has a flywheel diode in parallel to the motor protect the transistor. 
 
 The simplification of the circuit can be seen below.
 ![image](https://user-images.githubusercontent.com/22202747/211436915-98e8d0a1-cf5f-41d3-8ac8-c800270ed0f2.png)
 [- link](https://www.bristolwatch.com/ele/uln2003a.htm)
+
+Arduino Nano| ULN2001AN | Fire control motor
+-- | -- | --
+D12 | 1B (Input Pin 1B) |
+D12 | 2B (Input Pin 2B) |
+D12 | 3B (Input Pin 3B) |
+| 4B (Input Pin 4B) |
+| 5B (Input Pin 5B) |
+| 6B (Input Pin 6B) |
+7 | 7B (Input Pin 7B) |
+GND (UBEC)| E (Enable Pin) | 
++5V (UBEC)| COM (Common pin) | Motor + (
+| 7C (Output Pin 7C) |
+| 6C (Output Pin 6C) |
+| 5C (Output Pin 5C) |
+| 4C (Output Pin 4C) |
+| 3C (Output Pin 3C) | Motor - (
+| 2C (Output Pin 2C) | Motor - (
+| 1C (Output Pin 1C) | Motor - (
 
 
 Pin No | Pin Name | Description
@@ -127,8 +146,8 @@ Pin No | Pin Name | Description
 5 | 5B | Input Pin 5B
 6 | 6B | Input Pin 6B
 7 | 7B | Input Pin 7B
-8 | E | Enable Pin
-9 | COM | Common Pin
+GND (UBEC) | E | Enable Pin
++5V (UBEC) | COM | Common Pin
 10 | 7C | Output Pin 7C
 11 | 6C | Output Pin 6C
 12 | 5C | Output Pin 5C
@@ -139,4 +158,4 @@ Pin No | Pin Name | Description
 
 
 
-The Firing control status can be measured via a low resistance circuit via D10 (INPUT_PULLUP) to GND. The Fire status connects one side to pin D10 and the other side to  GND.
+The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D10 and the other side to  GND.
