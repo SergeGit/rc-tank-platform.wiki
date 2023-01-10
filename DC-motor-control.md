@@ -119,22 +119,22 @@ The simplification of the circuit can be seen below.
 
 Arduino Nano| ULN2001AN | Fire control motor
 -- | -- | --
-D12 | 1B (Input Pin 1B) |
-D12 | 2B (Input Pin 2B) |
-D12 | 3B (Input Pin 3B) |
-| 4B (Input Pin 4B) |
-| 5B (Input Pin 5B) |
-| 6B (Input Pin 6B) |
-7 | 7B (Input Pin 7B) |
-GND (UBEC)| E (Enable Pin) | 
-+5V (UBEC)| COM (Common pin) | Motor + (
-| 7C (Output Pin 7C) |
-| 6C (Output Pin 6C) |
-| 5C (Output Pin 5C) |
-| 4C (Output Pin 4C) |
-| 3C (Output Pin 3C) | Motor - (
-| 2C (Output Pin 2C) | Motor - (
-| 1C (Output Pin 1C) | Motor - (
+D12 | 1B (Input Pin 1B) | 
+D12 | 2B (Input Pin 2B) | 
+D12 | 3B (Input Pin 3B) | 
+  | 4B (Input Pin 4B) | 
+  | 5B (Input Pin 5B) | 
+  | 6B (Input Pin 6B) | 
+  | | 7B (Input Pin 7B) | 
+GND (UBEC)| E (Enable Pin) |  
++5V (UBEC)| COM (Common pin) | Motor + (Red)
+  | 7C (Output Pin 7C) | 
+  | 6C (Output Pin 6C) | 
+  | 5C (Output Pin 5C) | 
+  | 4C (Output Pin 4C) | 
+  | 3C (Output Pin 3C) | Motor - (White)
+  | 2C (Output Pin 2C) | Motor - (White)
+  | 1C (Output Pin 1C) | Motor - (White)
 
 
 Pin No | Pin Name | Description
