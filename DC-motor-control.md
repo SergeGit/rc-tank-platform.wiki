@@ -93,6 +93,6 @@ Control of the Fire control has a motor only operating in one direction.
 Using the ULN2001AN, the fire control motor can be enabled via a digital pin (D11) on the Arduino Nano whilst isolated. 
 
 ![image](https://user-images.githubusercontent.com/22202747/211436915-98e8d0a1-cf5f-41d3-8ac8-c800270ed0f2.png)
-
+[- link](https://www.bristolwatch.com/ele/uln2003a.htm)
 
 The Firing control status can be measured via a low resistance circuit via D10 (INPUT_PULLUP) to GND. The Fire status connects one side to pin D10 and the other side to  GND.
