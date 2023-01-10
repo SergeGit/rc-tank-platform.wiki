@@ -84,6 +84,26 @@ For controlling the turret rotation and elevation motors, the L293D motor driver
 The advantage of using the L293D sees only 2 PWM used and 4 digital pins used for the movement of the motors. 
 ![image](https://user-images.githubusercontent.com/22202747/211421297-2d1ca7a4-1d4f-4864-af6b-2fa2980bbef2.png)
 
+The wiring of the Arduino to the MDD3A, and the track motors and battery consists of:
+Arduino Nano | L293D| Turret rotation | Turret elevation
+-- | -- | -- | --
+D5 (PWM ... Hz) | Pin 1 (ENA) | |  
+  | Pin 2 (IN1) | |  
+  | Pin 3 (OUT1) | Motor Positive, red | 
+GND (UBEC)| Pin 4 (GND) | | 
+  | Pin 5 (GND) | |  
+  | Pin 6 (OUT2) | Motor Negative, white |  
+D3 | Pin 7 (In2) |   |  
++5V (UBEC)| Pin 8 (VCC2) |   |  
+D6 (PWM ... Hz) | Pin 9 (ENB) | |  
+  | Pin 10 (IN3) | |  
+  | Pin 11 (OUT3) | | Motor Positive, Blue  
+  | Pin 12 (GND) | |  
+GND (UBEC) | Pin 13 (GND) | |  
+  | Pin 14 (OUT4) | | Motor Negative, Red  
+D3 | Pin 15 (In4) |   |  
++5V (UBEC)| Pin 16 (VCC1) |   |  
+
 The pinout is according to:
 ![image](https://user-images.githubusercontent.com/22202747/211418116-f95ce951-50f5-4a87-a956-ae72fc1b5b35.png)
 
