@@ -53,7 +53,7 @@ Pin Number | Pin Name | Description | Alternative Functions
 13 | D10 | Digital IO Pin 10 | Timer (OC1B)
 14 | D11 | Digital IO Pin 11 | SPI (MOSI) Timer (OC2A)
 15 | D12 | Digital IO Pin 12 | SPI (MISO)
-16 | D13 | Digital IO Pin 12 | SPI (SCK)
+16 | D13 | Digital IO Pin 13 | SPI (SCK)
 17 | 3V3 | Power |  
 18 | AREF | Analog Reference |  
 19 | A0 | Analog Input 0 |  
@@ -105,13 +105,13 @@ Pin Number | Pin Name | Description | RC Tank Functions
 2 | RX / D0 | Digital IO Pin 0Serial RX Pin | Generally used as RX
 3 | RST | Reset (Active LOW) |  
 4 | GND | Ground |  
-5 | D2 | Digital IO Pin 2 |  
+5 | D2 | Digital IO Pin 2 | Turret rotation ctrl: In1 
 6 | D3 | Digital IO Pin 3 | Track ctrl: PWM M1A - Track L
-7 | D4 | Digital IO Pin 4 | 
-8 | D5 | Digital IO Pin 5 | 
-9 | D6 | Digital IO Pin 6 |  
-10 | D7 | Digital IO Pin 7 |  
-11 | D8 | Digital IO Pin 8 | 
+7 | D4 | Digital IO Pin 4 | Turret rotation ctrl: In2
+8 | D5 | Digital IO Pin 5 | Turret rotation ctrl: PWM ENA
+9 | D6 | Digital IO Pin 6 | Turret elevation ctrl: PWM ENB 
+10 | D7 | Digital IO Pin 7 | Turret elevation ctrl: In1 
+11 | D8 | Digital IO Pin 8 | Turret elevation ctrl: In2
 12 | D9 | Digital IO Pin 9 | Track ctrl: PWM M1B - Track L
 13 | D10 | Digital IO Pin 10 | Track ctrl: PWM M2A - Track R
 14 | D11 | Digital IO Pin 11 | Track ctrl: PWM M2B - Track R
