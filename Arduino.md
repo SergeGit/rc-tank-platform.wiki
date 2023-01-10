@@ -115,8 +115,8 @@ Pin Number | Pin Name | Description | RC Tank Functions
 12 | D9 | Digital IO Pin 9 | Track ctrl: PWM M1B - Track L
 13 | D10 | Digital IO Pin 10 | Track ctrl: PWM M2A - Track R
 14 | D11 | Digital IO Pin 11 | Track ctrl: PWM M2B - Track R
-15 | D12 | Digital IO Pin 12 | 
-16 | D13 | Digital IO Pin 12 | 
+15 | D12 | Digital IO Pin 12 | Fire ctrl: Fire cmd
+16 | D13 | Digital IO Pin 13 | Fire ctrl: Fire status
 17 | 3V3 | Power |  
 18 | AREF | Analog Reference |  
 19 | A0 | Analog Input 0 |  
