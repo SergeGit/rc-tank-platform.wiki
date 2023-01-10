@@ -119,43 +119,21 @@ The simplification of the circuit can be seen below.
 
 Arduino Nano| ULN2001AN | Fire control motor
 -- | -- | --
-D12 | 1B (Input Pin 1B) | 
-D12 | 2B (Input Pin 2B) | 
-D12 | 3B (Input Pin 3B) | 
-  | 4B (Input Pin 4B) | 
-  | 5B (Input Pin 5B) | 
-  | 6B (Input Pin 6B) | 
-  | | 7B (Input Pin 7B) | 
+D12 | Input Pin 1B | 
+D12 | Input Pin 2B | 
+D12 | Input Pin 3B | 
+  | Input Pin 4B | 
+  | Input Pin 5B | 
+  | Input Pin 6B | 
+  | Input Pin 7B | 
 GND (UBEC)| E (Enable Pin) |  
 +5V (UBEC)| COM (Common pin) | Motor + (Red)
-  | 7C (Output Pin 7C) | 
-  | 6C (Output Pin 6C) | 
-  | 5C (Output Pin 5C) | 
-  | 4C (Output Pin 4C) | 
-  | 3C (Output Pin 3C) | Motor - (White)
-  | 2C (Output Pin 2C) | Motor - (White)
-  | 1C (Output Pin 1C) | Motor - (White)
-
-
-Pin No | Pin Name | Description
--- | -- | --
-1 | 1B | Input Pin 1B
-2 | 2B | Input Pin 2B
-3 | 3B | Input Pin 3B
-4 | 4B | Input Pin 4B
-5 | 5B | Input Pin 5B
-6 | 6B | Input Pin 6B
-7 | 7B | Input Pin 7B
-GND (UBEC) | E | Enable Pin
-+5V (UBEC) | COM | Common Pin
-10 | 7C | Output Pin 7C
-11 | 6C | Output Pin 6C
-12 | 5C | Output Pin 5C
-13 | 4C | Output Pin 4C
-14 | 3C | Output Pin 3C
-15 | 2C | Output Pin 2C
-16 | 1C | Output Pin 1C
-
-
+  | Output Pin 7C | 
+  | Output Pin 6C | 
+  | Output Pin 5C | 
+  | Output Pin 4C | 
+  | Output Pin 3C | Motor - (White)
+  | Output Pin 2C | Motor - (White)
+  | Output Pin 1C | Motor - (White)
 
 The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D10 and the other side to  GND.
