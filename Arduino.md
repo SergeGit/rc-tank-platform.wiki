@@ -110,8 +110,8 @@ Pin Number | Pin Name | Description | RC Tank Functions
 7 | D4 | Digital IO Pin 4 | Turret rotation: In2
 8 | D5 | Digital IO Pin 5 | Turret rotation: PWM ENA
 9 | D6 | Digital IO Pin 6 | Turret elevation: PWM ENB 
-10 | D7 | Digital IO Pin 7 | Turret elevation: In1 
-11 | D8 | Digital IO Pin 8 | Turret elevation: In2
+10 | D7 | Digital IO Pin 7 | Turret elevation: In3 
+11 | D8 | Digital IO Pin 8 | Turret elevation: In4
 12 | D9 | Digital IO Pin 9 | Track ctrl: PWM M1B - Track L
 13 | D10 | Digital IO Pin 10 | Track ctrl: PWM M2A - Track R
 14 | D11 | Digital IO Pin 11 | Track ctrl: PWM M2B - Track R
