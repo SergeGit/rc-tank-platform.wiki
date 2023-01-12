@@ -80,10 +80,15 @@ D11 (PWM 490.20 Hz) | Pin M2B |
 ![image](https://user-images.githubusercontent.com/22202747/211398922-b6fca834-7a04-43ea-a11f-77e7528c6d20.png)
 
 # Turret motors
-For controlling the turret rotation and elevation motors, the L293D motor driver iC is used.
+For controlling the turret rotation and elevation motors, the L293D motor driver IC is used.
 The [L293D](https://lastminuteengineers.com/l293d-dc-motor-arduino-tutorial/) uses 2 PWM used and 4 digital pins for the movement of the motors. 
 
 ![image](https://user-images.githubusercontent.com/22202747/211421297-2d1ca7a4-1d4f-4864-af6b-2fa2980bbef2.png)
+
+Powering the L293D has two power input pins. Vs (+5V) for the control, VSS (battery voltage) for controlling the motors. The output voltage to the motor has a voltage drop of around 2.6V to the battery voltage. 
+
+![image](https://user-images.githubusercontent.com/22202747/212164247-78d5acf2-d55b-4da9-adc5-36ff5aa71952.png)
+
 
 The wiring of the Arduino to the L293D driver, and the track motors and battery consists of:
 Arduino Nano | L293D| Turret rotation | Turret elevation
@@ -106,8 +111,8 @@ D8 | Pin 15 (In4) |   |  
 +5V (UBEC)| Pin 16 (VCC1) |   |  
 
 The pinout is according to:
-![image](https://user-images.githubusercontent.com/22202747/211418116-f95ce951-50f5-4a87-a956-ae72fc1b5b35.png)
 
+![image](https://user-images.githubusercontent.com/22202747/212171458-1c063890-a894-466a-9d76-74a1add142e8.png)
 
 # Fire control motor
 The fire control motor operates by loading a spring by its rotation in one direction. At the moment the spring is loaded past a certain point, it unloads and fires a pellet. The unloading of the spring is detected via 2 status wires as a result of a switch closing at the spring loading point.
@@ -115,7 +120,11 @@ The fire control motor operates by loading a spring by its rotation in one direc
 The fire control has the motor operating in only one direction an is controlled by an ON/OFF control via digital pin **D12** on the Arduino Nano. The motor voltage is controlled by transistors in the ULN2001AN Darlington transistor array. The ULN2001AN has a flywheel diode in parallel to the motor protect the transistor. 
 
 The simplification of the circuit can be seen below.
+
+![image](https://user-images.githubusercontent.com/22202747/212172704-59d95543-bd54-4fd7-bab4-c124a48b182c.png)
+
 ![image](https://user-images.githubusercontent.com/22202747/211436915-98e8d0a1-cf5f-41d3-8ac8-c800270ed0f2.png)
+
 [- link](https://www.bristolwatch.com/ele/uln2003a.htm)
 
 Arduino Nano| ULN2001AN | Fire control motor
@@ -137,4 +146,4 @@ GND (UBEC)| E (Enable Pin) |
   | Output Pin 2C | Motor - (White)
   | Output Pin 1C | Motor - (White)
 
-The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D10 and the other side to  GND.
+The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D13 and the other side to  GND.
