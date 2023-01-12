@@ -62,20 +62,20 @@ The selected motor driver is the MDD3 3Amp 4-16 V DC Motor Driver as the current
 The battery voltage is higher than the track motor voltage. Through PWM control care should be taken that the maximum speed should not exceed an RMS voltage of 5V max. 
 
 The wiring of the Arduino to the MDD3A, and the track motors and battery consists of:
-Arduino Nano | MDD3A | DC Motor | Battery
--- | -- | -- | --
-  | Terminal M1A | Motor 1, brown (Left track)|  
-  | Terminal M1B | Motor 1, white (Left track) |  
-  | Terminal VB+ |   | Positive, brown
-  | Terminal VB- |   | Negative, white
-  | Terminal M2A | Motor 2, brown (Right track) |  
-  | Terminal M2B | Motor 2, white (Right track) |  
-D3 (PWM 490.20 Hz) | Pin M1A |   |  
-D9 (PWM 490.20 Hz) | Pin M1B |   |  
-Not Used | 5V_out |   |  
-GND (4) | GND |   |  
-D10 (PWM 490.20 Hz) | Pin M2A |   |  
-D11 (PWM 490.20 Hz) | Pin M2B |   |  
+Arduino Nano | MDD3A | DC Motor 
+-- | -- | -- 
+D3 (PWM 490.20 Hz) | Pin M1A |
+D9 (PWM 490.20 Hz) | Pin M1B |
+Not Used | 5V_out |
+GND (4) | GND |
+D10 (PWM 490.20 Hz) | Pin M2A |
+D11 (PWM 490.20 Hz) | Pin M2B |
+  | Terminal M1A | Motor 1, brown (Left track)
+  | Terminal M1B | Motor 1, white (Left track)
+  | Terminal VB+ |
+  | Terminal VB- |
+  | Terminal M2A | Motor 2, brown (Right track) 
+  | Terminal M2B | Motor 2, white (Right track)
 
 ![image](https://user-images.githubusercontent.com/22202747/211398922-b6fca834-7a04-43ea-a11f-77e7528c6d20.png)
 
