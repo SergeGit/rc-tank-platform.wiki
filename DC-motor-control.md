@@ -83,6 +83,13 @@ D11 (PWM 490.20 Hz) | Pin M2B |
 For controlling the turret rotation and elevation motors, the L293D motor driver IC is used.
 The [L293D](https://lastminuteengineers.com/l293d-dc-motor-arduino-tutorial/) uses 2 PWM used and 4 digital pins for the movement of the motors. 
 
+Specification L293D | 
+-- | --
+Motor output voltage | 4.5V – 36V
+Logic input voltage | 5V
+Output Current per channel | 600mA
+Peak Output Current per Channel | 1.2A
+
 ![image](https://user-images.githubusercontent.com/22202747/211421297-2d1ca7a4-1d4f-4864-af6b-2fa2980bbef2.png)
 
 Powering the L293D has two power input pins. Vs (+5V) for the control, VSS (battery voltage) for controlling the motors. The output voltage to the motor has a voltage drop of around 1.4 - 1.8V (2.6V max) to the battery voltage. 
