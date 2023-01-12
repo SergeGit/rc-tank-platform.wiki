@@ -123,8 +123,6 @@ The simplification of the circuit can be seen below.
 
 ![image](https://user-images.githubusercontent.com/22202747/212172704-59d95543-bd54-4fd7-bab4-c124a48b182c.png)
 
-![image](https://user-images.githubusercontent.com/22202747/211436915-98e8d0a1-cf5f-41d3-8ac8-c800270ed0f2.png)
-
 [- link](https://www.bristolwatch.com/ele/uln2003a.htm)
 
 Arduino Nano| ULN2001AN | Fire control motor
