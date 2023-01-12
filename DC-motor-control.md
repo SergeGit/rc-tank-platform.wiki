@@ -85,7 +85,7 @@ The [L293D](https://lastminuteengineers.com/l293d-dc-motor-arduino-tutorial/) us
 
 ![image](https://user-images.githubusercontent.com/22202747/211421297-2d1ca7a4-1d4f-4864-af6b-2fa2980bbef2.png)
 
-Powering the L293D has two power input pins. Vs (+5V) for the control, VSS (battery voltage) for controlling the motors. The output voltage to the motor has a voltage drop of around 2.6V to the battery voltage. 
+Powering the L293D has two power input pins. Vs (+5V) for the control, VSS (battery voltage) for controlling the motors. The output voltage to the motor has a voltage drop of around 1.4 - 1.8V (2.6V max) to the battery voltage. 
 
 ![image](https://user-images.githubusercontent.com/22202747/212164247-78d5acf2-d55b-4da9-adc5-36ff5aa71952.png)
 
