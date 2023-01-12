@@ -95,7 +95,7 @@ GND (Batt)| Pin 4 (GND) | |
   | Pin 5 (GND) | |  
   | Pin 6 (OUT2) | Motor- (wh) |  
 D3 | Pin 7 (In2) |   |  
-+5V (UBEC)| Pin 8 (VCC2) |   |  
+VoltBatt | Pin 8 (VCC2) |   |  
 D6 (PWM ..Hz) | Pin 9 (ENB) | |  
 D7  | Pin 10 (IN3) | |  
   | Pin 11 (OUT3) | | Motor+ (Bl)  
