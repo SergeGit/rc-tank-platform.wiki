@@ -106,7 +106,7 @@ D2  | Pin 2 (IN1) | |  
 GND (Batt)| Pin 4 (GND) | | 
   | Pin 5 (GND) | |  
   | Pin 6 (OUT2) | Motor- (wh) |  
-D3 | Pin 7 (In2) |   |  
+D4 | Pin 7 (In2) |   |  
 VoltBatt | Pin 8 (VCC2) |   |  
 D6 (PWM ..Hz) | Pin 9 (ENB) | |  
 D7  | Pin 10 (IN3) | |  
