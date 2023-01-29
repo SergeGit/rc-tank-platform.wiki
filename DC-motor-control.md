@@ -119,7 +119,7 @@ D8 | Pin 15 (In4) |   |  
 
 The pinout is according to:
 
-![image](https://user-images.githubusercontent.com/22202747/212171458-1c063890-a894-466a-9d76-74a1add142e8.png)
+![image](https://user-images.githubusercontent.com/22202747/215340251-50d14dcd-d917-43ec-963a-72a3017cb431.png)
 
 # Fire control motor
 The fire control motor operates by loading a spring by its rotation in one direction. At the moment the spring is loaded past a certain point, it unloads and fires a pellet. The unloading of the spring is detected via 2 status wires as a result of a switch closing at the spring loading point.
