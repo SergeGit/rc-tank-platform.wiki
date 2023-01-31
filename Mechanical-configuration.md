@@ -21,7 +21,8 @@ The turret has the following components:
 * (Standby battery)
 
 # Slip ring
-The slip ring will have the following connections
+The slip ring is of type "Sleepring met flens - 22mm diameter, 12 draden, max 240V @ 2A"
+The following connections are foreseen:
 
 Wire no. | Function
 -- | --
@@ -35,6 +36,6 @@ Wire no. | Function
 8 | External connection +
 9 | External connection -
 10 | IR led (- GND)
-11 | Raspberry pi link +
-12 | Raspberry pi link -
+11 | Raspi-Arduino link +
+12 | Raspi-Arduino link -
 
