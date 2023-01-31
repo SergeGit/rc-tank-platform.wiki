@@ -19,3 +19,22 @@ The turret has the following components:
 * Turret elevation motor 
 * Fire control motor
 * (Standby battery)
+
+# Slip ring
+The slip ring will have the following connections
+
+Wire no. | Function
+-- | --
+1 | +5V
+2 | GND
+3 | Turret elevation +
+4 | Turret elevation -
+5 | Fire Ctrl +
+6 | Fire Ctrl -
+7 | Fire status (- GND)
+8 | External connection +
+9 | External connection -
+10 | IR led (- GND)
+11 | -
+12 | -
+
