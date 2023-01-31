@@ -21,7 +21,7 @@ The turret has the following components:
 * (Standby battery)
 
 # Slip ring
-The slip ring is of type "Sleepring met flens - 22mm diameter, 12 draden, max 240V @ 2A"
+The slip ring is of type _Sleepring met flens - 22mm diameter, 12 draden, max 240V @ 2A_.
 The following connections are foreseen:
 
 Wire no. | Function
