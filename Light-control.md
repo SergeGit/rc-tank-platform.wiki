@@ -27,3 +27,12 @@ The driving voltage tested is 5V and a 330 Ohm resistor with mediocre result. Th
 **TODO**
 * check if LEDs operate in parallel
 * decrease resistor for white LEDs to 220Ohm (--> 10mA) 
+
+# Light control
+The following scenarios can be thought of for controlling the lights:
+* Turn on lights / turn off lights
+* Turn on blinking / turn off lights
+* Blink during initialization no faults
+* Blink SOS if fault (Main battery low / other fault)
+
+[Blink without delay](https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay)
