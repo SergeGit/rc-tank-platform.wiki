@@ -1,5 +1,6 @@
 # Tank lights
 Voltage drop of LEDs
+
 ![image](https://user-images.githubusercontent.com/22202747/215617061-5665f7fe-0944-425a-a9c8-fb55396f8427.png)
 
 ## Rear light (brakes)
@@ -36,3 +37,5 @@ The following scenarios can be thought of for controlling the lights:
 * Blink SOS if fault (Main battery low / other fault)
 
 [Blink without delay](https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay)
+
+[State machine for led control](https://www.teachmemicro.com/arduino-state-machine-tutorial/)
