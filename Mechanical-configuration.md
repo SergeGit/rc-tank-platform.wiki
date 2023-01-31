@@ -35,6 +35,6 @@ Wire no. | Function
 8 | External connection +
 9 | External connection -
 10 | IR led (- GND)
-11 | -
-12 | -
+11 | Raspberry pi link +
+12 | Raspberry pi link -
 
