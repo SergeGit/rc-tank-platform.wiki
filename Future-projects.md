@@ -13,6 +13,6 @@
 * [SPI communication](http://www.penguintutor.com/electronics/rpi-arduino-spi)
 * [I2C communication](https://automaticaddison.com/2-way-communication-between-raspberry-pi-and-arduino/)
 
-# Links for usage
+# Useful links
 * [Starting electronics (Arduino)](https://startingelectronics.org/software/arduino/learn-to-program-course/16-functions-return-value/)
 * [ElectronicsTutorials](https://www.electronics-tutorials.ws/diode/diode_4.html)
