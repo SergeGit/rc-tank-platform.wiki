@@ -1,0 +1,87 @@
+## Pin assignment
+
+    // pin assignments
+    const int analogInput = A1;  // Battery measurement on A5
+    const int relayOutput = A0;  // Battery relay output pin on D5
+    //bool batteryAvailable = false;
+    //float vbat = 0.0;     // Caclulated battery voltage
+    //float vin = 0.0;      // Arduino input voltage
+    float R1 = 100000.0;  // resistance of R1 (100K - 99.2) -see text
+    float R2 = 21800.0;   // resistance of R2 (22K - 21.90) - see text!
+    float vPow = 5.30;    // Maximum value for the analog pin (this can be measured between GND and +5V on arduino)
+
+
+## Initialization setup
+**Relay control**
+
+    // Relay Control
+    void RelayCtrlSetup(int digitalpin)
+    {
+      pinMode(digitalpin, OUTPUT);
+      digitalWrite(digitalpin, LOW);
+    }
+
+**Battery measurement (voltage divider)**
+
+    // Battery Measurement
+    void BatteryReadSetup(int analogpin)
+    {
+      pinMode(analogpin, INPUT);
+    }
+
+
+## Functions
+**Relay control - Open / close relay**
+
+    void RelayCtrl(bool cmd)
+    {
+      if(cmd){
+        digitalWrite(relayOutput, HIGH);  // Close relay
+      } else {  
+        digitalWrite(relayOutput, LOW);   // Open relay  
+      }
+    } 
+
+**Battery measurement - Open / close relay**
+
+    bool BatteryRead(int analogpin){
+      bool batteryResult;
+      float vin = (analogRead(analogpin) * vPow) / 1024.0;  // analog pin input voltage
+      //float vin = map(analogRead(analogpin), 0, 1023, 0, vPow);  //Does not work
+      float vbat = vin / (R2 / (R1 + R2));                  // calculated battery voltage
+  
+      // battery not connected
+      if (vin<0.09){
+          vbat=0.0;   //statement to quash undesired reading
+          Serial.println("No battery is connected");
+          batteryResult = false;
+        }
+  
+      // identify battery based on voltage and calculate the lower limit
+      float vlimit = 2*3.3;   // identify battery and calculate lower limit & always higher than vpow
+  
+      if (vbat>vlimit){
+        batteryResult = true;
+      } 
+      else if (vbat <= vlimit){
+        batteryResult = false;
+      }
+
+      Serial.println(vbat);
+      return batteryResult;
+    }
+
+
+
+    void loop()
+    {
+      bool relaycmd = BatteryRead(analogInput);
+      RelayCtrl(relaycmd);
+    } 
+
+## Loop
+    void loop()
+    {
+      bool relaycmd = BatteryRead(analogInput);
+      RelayCtrl(relaycmd);
+    } 
