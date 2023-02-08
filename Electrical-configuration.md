@@ -1,16 +1,18 @@
 # Supply
 
 ## Battery supply
-|LiPo Battery Specifications:||
-|--|--|
-Configuration | 2S1P
-Nominal Voltage | 7.4V
-Usable Voltage Range | 6.0 – 8.4V
-Capacity | 500mAh
-Max Discharge | 15C (7.5A)
-Internal Resistance | 0.14Ω
+The supply of the tank consists of a main battery for the main supply. In addition there is a backup supply in the form of a battery.
+The main battery can be switched off in low power mode.
 
-A second battery will be connected in parallel seperated by batteries. The main battery can be switched off in low power mode.
+|Battery Specifications:| Main | Backup|
+|--|--|--|
+Type| LiPo | NIMH
+Configuration | 2S1P |
+Nominal Voltage | 7.4V |
+Usable Voltage Range | 6.0 – 8.4V |
+Capacity | 500mAh |
+Max Discharge | 15C (7.5A) |
+Internal Resistance | 0.14Ω |
 
 ## Control supply (+5V)
 A regulated +5V supply from the battery shall serve for the control circuits and the smaller DC motors.
