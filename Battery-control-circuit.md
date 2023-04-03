@@ -7,7 +7,7 @@ The following functionality is realized with the circuit:
 * Backup battery connection
   * Automatic switchover on main battery loss
 
-The control of the supply circuit by the Arduino has the following functions:
+The supply circuit is measured and controlled by the Arduino and has the following functions:
 1. Measure the battery voltage
    1. To determine which battery is connected from list of batteries 
    2. Determine the state of charge
