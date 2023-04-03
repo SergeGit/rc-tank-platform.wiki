@@ -5,6 +5,8 @@ The power supply for the electronics consists of a range of batteries that can b
 
 # Hardware
 
+    R = 20kOm
+    IRF3530 P-channel MOSFET
 
 ## Pin assignment
 
