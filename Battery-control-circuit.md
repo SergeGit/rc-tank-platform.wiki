@@ -1,3 +1,11 @@
+# Introduction
+The power supply for the electronics consists of a range of batteries that can be connected (voltage range 7V - 40V). In the event of 
+* Detection of main battery connected and type
+* Calculate voltage conversion 
+
+# Hardware
+
+
 ## Pin assignment
 
     // pin assignments
