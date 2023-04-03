@@ -16,7 +16,7 @@ The control of the supply circuit by the Arduino has the following functions:
    1. Close/open battery circuit connection based on state of charge
    2. Enable / disable power saving mode tank
 
-# Hardware
+# Circuit
 
     R = 20kOm
     IRF3530 P-channel MOSFET
