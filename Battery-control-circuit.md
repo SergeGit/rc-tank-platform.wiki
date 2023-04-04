@@ -20,14 +20,14 @@ The supply circuit is measured and controlled by the Arduino and has the followi
 ![image](https://user-images.githubusercontent.com/22202747/229722245-d679b0ec-dc8d-46dc-b89e-7a59d9461e3a.png)
 
     Components:
-     resistor   R1 = 
-     resistor   R2 = 
-     resistor   R3 = 
-     resistor   R4 = 
-     diode      D1 = 
-     LED        D2 =
+     resistor   R1 = 100 kΩ
+     resistor   R2 = 22 kΩ
+     resistor   R3 = 720 Ω
+     resistor   R4 = 22 kΩ
+     diode      D1 = 1N4004 (400V, 1A)
+     LED        D2 = Green
      transistor M1 = IRF3530 p-channel MOSFET
-     Switch     S1 =  
+     relay      S1 = Relay
 
 # Arduino
 ## Pin assignment
