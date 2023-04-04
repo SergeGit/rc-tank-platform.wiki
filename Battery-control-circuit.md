@@ -24,6 +24,7 @@ The supply circuit is measured and controlled by the Arduino and has the followi
     R = 20kOm
     IRF3530 P-channel MOSFET
 
+# Program
 ## Pin assignment
 
     // pin assignments
