@@ -17,6 +17,9 @@ The supply circuit is measured and controlled by the Arduino and has the followi
    2. Enable / disable power saving mode tank
 
 # Circuit
+![image](https://user-images.githubusercontent.com/22202747/229722245-d679b0ec-dc8d-46dc-b89e-7a59d9461e3a.png)
+
+
 
     R = 20kOm
     IRF3530 P-channel MOSFET
@@ -27,7 +30,7 @@ The supply circuit is measured and controlled by the Arduino and has the followi
     const int analogInput = A1;  // Battery measurement on A5
     const int relayOutput = A0;  // Battery relay output pin on D5
     //bool batteryAvailable = false;
-    //float vbat = 0.0;     // Caclulated battery voltage
+    //float vbat = 0.0;     // Calculated battery voltage
     //float vin = 0.0;      // Arduino input voltage
     float R1 = 100000.0;  // resistance of R1 (100K - 99.2) -see text
     float R2 = 21800.0;   // resistance of R2 (22K - 21.90) - see text!
