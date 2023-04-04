@@ -28,13 +28,14 @@ The supply circuit is measured and controlled by the Arduino and has the followi
      LED        D2 = Green
      transistor M1 = IRF3530 p-channel MOSFET
      relay      S1 = Relay
+     switch     S2 = Mechanical switch
 
 # Arduino
 ## Pin assignment
 
     // pin assignments
-    const int analogInput = A1;  // Battery measurement on A5
-    const int relayOutput = A0;  // Battery relay output pin on D5
+    const int analogInput = A1;  // Battery measurement on A1
+    const int relayOutput = A0;  // Battery relay output pin on A0
     //bool batteryAvailable = false;
     //float vbat = 0.0;     // Calculated battery voltage
     //float vin = 0.0;      // Arduino input voltage
