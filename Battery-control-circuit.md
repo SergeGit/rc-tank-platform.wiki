@@ -29,12 +29,7 @@ The supply circuit is measured and controlled by the Arduino and has the followi
      transistor M1 = IRF3530 p-channel MOSFET
      Switch     S1 =  
 
-
-
-    R = 20kOm
-    IRF3530 P-channel MOSFET
-
-# Program
+# Arduino
 ## Pin assignment
 
     // pin assignments
