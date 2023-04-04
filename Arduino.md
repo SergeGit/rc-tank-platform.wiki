@@ -119,7 +119,7 @@ Pin Number | Pin Name | Description | RC Tank Functions
 16 | D13 | Digital IO Pin 13 | Fire ctrl: Fire status
 17 | 3V3 | Power |  
 18 | AREF | Analog Reference |  
-19 | A0 | Analog Input 0 | Relay control: Digital pin 
+19 | A0 | Analog Input 0 | Relay control (digital) 
 20 | A1 | Analog Input 1 | Battery measurement 
 21 | A2 | Analog Input 2 |  
 22 | A3 | Analog Input 3 |  
