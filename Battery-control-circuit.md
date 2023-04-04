@@ -17,7 +17,7 @@ The supply circuit is measured and controlled by the Arduino and has the followi
    2. Enable / disable power saving mode tank
 
 # Circuit
-![image](https://user-images.githubusercontent.com/22202747/229722245-d679b0ec-dc8d-46dc-b89e-7a59d9461e3a.png)
+![image](https://user-images.githubusercontent.com/22202747/229794223-c2010877-ad36-4d6c-b173-5b1734857ddf.png)
 
     Components:
      resistor   R1 = 100 kΩ
