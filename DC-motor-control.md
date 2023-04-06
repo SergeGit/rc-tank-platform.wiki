@@ -64,12 +64,12 @@ The battery voltage is higher than the track motor voltage. Through PWM control 
 The wiring of the Arduino to the MDD3A, and the track motors and battery consists of:
 Arduino Nano | MDD3A | DC Motor 
 -- | -- | -- 
-D3 (PWM 490.20 Hz) | Pin M1A |
-D9 (PWM 490.20 Hz) | Pin M1B |
+D3 (PWM 490.20 Hz) | Pin M1A | black
+D9 (PWM 490.20 Hz) | Pin M1B | white
 Not Used | 5V_out |
-GND (4) | GND |
-D10 (PWM 490.20 Hz) | Pin M2A |
-D11 (PWM 490.20 Hz) | Pin M2B |
+GND (4) | GND | GND vbat
+D10 (PWM 490.20 Hz) | Pin M2A | grey
+D11 (PWM 490.20 Hz) | Pin M2B | purple
   | Terminal M1A | Motor 1, brown (Left track)
   | Terminal M1B | Motor 1, white (Left track)
   | Terminal VB+ |
