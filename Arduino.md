@@ -131,3 +131,6 @@ Pin Number | Pin Name | Description | RC Tank Functions
 28 | RST | Reset (Active LOW) |  
 29 | GND | Ground | UBEC: GND 
 30 | VIN | Unregulated Supply |  
+
+
+![image](https://user-images.githubusercontent.com/22202747/230421238-d5337bff-945d-47d2-a740-ac0b6732fc66.png)
