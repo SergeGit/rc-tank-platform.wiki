@@ -30,6 +30,14 @@ The supply circuit is measured and controlled by the Arduino and has the followi
      relay      S1 = Relay
      switch     S2 = Mechanical switch
 
+# Functions
+![image](https://user-images.githubusercontent.com/22202747/230711697-18de4b93-5b61-40e2-a4cb-a949b0057a38.png)
+
+![image](https://user-images.githubusercontent.com/22202747/230711914-bb5be5a1-90cb-414c-a39a-a658ba7f409d.png)
+
+![image](https://user-images.githubusercontent.com/22202747/230731117-744abcc1-a598-40e2-b1e7-a0f4003e6b9f.png)
+
+
 # Arduino
 ## Pin assignment
 
