@@ -30,7 +30,7 @@
 
 	// Parameters
 	const int turret_deadzone = 20;       // Deadzone for control input of -20 and 20 is stop
-	int turret_SpeedThreshold = 255;      // The motor voltage is 4V max controlled from a 5V regulated voltage output
+	//int turret_SpeedThreshold = 255;    // PWM range 0-255 battery to motor voltage. Turret motor voltage is 4V max
 
 	void setup_Turret_ctrl() {
 	  // Set all the motor control pins to outputs
@@ -60,7 +60,6 @@
 
 
 	void turretDrive(int speed_x, int speed_y) {
-
 	  // Limit speed between -255 and 255
 	  speed_x = constrain(speed_x, -turret_SpeedThreshold, turret_SpeedThreshold);
 	  speed_y = constrain(speed_y, -turret_SpeedThreshold, turret_SpeedThreshold);
@@ -100,6 +99,7 @@
 	  analogWrite(enA, abs(speed_x));
 	  analogWrite(enB, abs(speed_y));
 	}
+
 
 	// convert pulse signal to pwm
 	int turret_pulseToPWM(int pulse) {
