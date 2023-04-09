@@ -24,12 +24,11 @@
 	CytronMD TrackMotorR(PWM_PWM, 10, 11);  // PWM 2A = Pin D10,  PWM 2B = Pin D11
 
 	// Parameters
-	const int track_deadzone = 20;  // Deadzone for control input of -20 and 20 is stop
-	int track_SpeedThreshold = 100; //255; //87;  // PWM range to battery voltage. Track motor voltage should not exceed 4V Max for a 7,4V (2s) battery (255*400)/(7200)
+	const int track_deadzone = 20;      // Deadzone for control input of -20 and 20 is stop
+	//int track_SpeedThreshold = 100;   // PWM range 0-255 battery to motor voltage. Track motor voltage 4V Max
 
 	void setup_Track_ctrl() {
-	  // Initialization of Track_ctrl - is this necessary
-	  track_SpeedThreshold = 178;
+	  // Initialization of Track_ctrl - not necessary
 	}
 
 
