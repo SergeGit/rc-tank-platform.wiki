@@ -18,7 +18,23 @@ Install necessary packages:
 
 Enable I2C on Arduino:
 1. Set Arduino to slave with address 8 on i2c bus.
-2. Run code
+2. Run code.
+
+
+
+	// Configure Arduino pins
+	const int batteryMeasInput = A1;  	// Battery measurement on A1
+	const int relayOutput = A0;  		// Battery relay output pin on A0
+
+	// Parameters
+	float R1 = 100000.0;    // resistance of R1 (100K - 99.2) -see text
+	float R2 = 21800.0;     // resistance of R2 (22K - 21.90) - see text!
+	float v_ref = 5.30;    	// Maximum value for the analog pin (this can be measured between GND and +5V on arduino)
+	float vmin;				// Battery information
+	float vset;     		// Battery information
+	float vmax;				// Battery information
+	float v_tracks = 5.0;   // Track motor max voltage
+	float v_turrets = 5.0;  // Turret motor max voltage
 
 Verify connection:
 1. Connect the Raspberry Pi and Arduino Nano to power.
