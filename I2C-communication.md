@@ -2,7 +2,6 @@
 To set up an I2C communication link between a Raspberry Pi Zero W and an Arduino Nano using Python3, you will need to follow these steps:
 
 Connect the hardware:
-
 1. Connect the GND pins of the Raspberry Pi and Arduino Nano.
 2. Connect the SDA pin of the Raspberry Pi to the A4 pin of the Arduino Nano.
 3. Connect the SCL pin of the Raspberry Pi to the A5 pin of the Arduino Nano.
@@ -16,6 +15,10 @@ Install necessary packages:
 1. Open the terminal and run sudo apt-get update.
 2. Run `sudo apt-get install python3-smbus`.
 3. Run `sudo apt-get install i2c-tools`.
+
+Enable I2C on Arduino:
+1. Set Arduino to slave with address 8 on i2c bus.
+2. Run code
 
 Verify connection:
 1. Connect the Raspberry Pi and Arduino Nano to power.
