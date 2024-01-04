@@ -25,7 +25,7 @@ while b < 10:
 ```
 
 Linux script (bash):
-```sh
+```bash
 $ cp /usr/share/doc/NVIDIA_GLX-1.0/samples/nvidia-persistenced-init.tar.bz2 .
 $ bunzip2 nvidia-persistenced-init.tar.bz2
 ```
