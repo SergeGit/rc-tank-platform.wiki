@@ -67,4 +67,4 @@ cr--r--r--  1 root root 240, 2 Dec  6 11:14 nvidia-cap2
 
 # Headings
 ### Custom heading {#custom-id}
-[Heading IDs](#heading-ids)
+[Heading IDs](#custom-id)
