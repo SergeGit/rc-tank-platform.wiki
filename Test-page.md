@@ -66,5 +66,5 @@ cr--r--r--  1 root root 240, 2 Dec  6 11:14 nvidia-cap2
 - [ ] Contact the media
 
 # Headings
-### Custom heading {#custom-id}
+### Custom heading
 [Heading IDs](#custom-id)
