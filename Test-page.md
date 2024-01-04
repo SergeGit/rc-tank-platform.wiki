@@ -31,6 +31,24 @@ while b < 10:
   "age": 25
 }
 ```
+**C Example:**
+```c
+int main() {
+  int y = SOME_MACRO_REFERENCE;
+  int x = 5 + 6;
+  cout << "Hello World! " << x << std::endl();
+}
+```
+
+**C++ Example**
+```cpp
+int main() {
+  int y = SOME_MACRO_REFERENCE;
+  int x = 5 + 6;
+  cout << "Hello World! " << x << std::endl();
+}
+```
+
 **Linux script (shell or bash):**
 ```bash
 $ cp /usr/share/doc/NVIDIA_GLX-1.0/samples/nvidia-persistenced-init.tar.bz2 .
@@ -64,5 +82,5 @@ cr--r--r--  1 root root 240, 2 Dec  6 11:14 nvidia-cap2
 - [ ] Contact the media
 
 # Headings
-### Custom heading
-[Heading IDs](#custom-id)
+**Link to heading:**
+[Heading IDs](#Arduino-Markdown )
