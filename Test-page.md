@@ -23,12 +23,6 @@ while b < 10:
     print(b)
     a, b = a, a + b
 ```
-
-Linux script (bash):
-```bash
-$ cp /usr/share/doc/NVIDIA_GLX-1.0/samples/nvidia-persistenced-init.tar.bz2 .
-$ bunzip2 nvidia-persistenced-init.tar.bz2
-```
 **Json:**
 ```json
 {
@@ -37,7 +31,11 @@ $ bunzip2 nvidia-persistenced-init.tar.bz2
   "age": 25
 }
 ```
-
+**Linux script (shell or bash):**
+```bash
+$ cp /usr/share/doc/NVIDIA_GLX-1.0/samples/nvidia-persistenced-init.tar.bz2 .
+$ bunzip2 nvidia-persistenced-init.tar.bz2
+```
 ```sh
 root@lapprox:~# ls -alh /dev/nvidia*
 crw-rw-rw- 1 root root 195,   0 Dec  6 11:14 /dev/nvidia0
