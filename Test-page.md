@@ -82,6 +82,13 @@ cr--r--r--  1 root root 240, 2 Dec  6 11:14 nvidia-cap2
 - [ ] Contact the media
 
 # Headings
-**Link to heading:**
-
-[Heading IDs](#Arduino-Markdown )
+### Link to heading
+Linking to a heading can be done by linking to its heading id as [Heading IDs](#Arduino-Markdown)
+```
+[Heading IDs](#Arduino-Markdown)
+```
+### Internal link
+The [[internal link|Track control]] is coded as:
+``` 
+[[internal link|Track control]]
+```
