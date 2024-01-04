@@ -48,6 +48,12 @@ int main() {
   cout << "Hello World! " << x << std::endl();
 }
 ```
+**Differential code:**
+```diff
+# /etc/modprobe.d/i915.conf
++ options i915 enable_guc=3
+- options i915 enable_guc=3
+```
 
 **Linux script (shell or bash):**
 ```bash
