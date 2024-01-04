@@ -1,4 +1,5 @@
 Content:
+* [[Home|Home]]
 * [[DC motor speed control|DC motor speed control]]
 * [[Tank track control|Track control]]
 
