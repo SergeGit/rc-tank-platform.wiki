@@ -1,9 +1,32 @@
 # Hull
 The hull of the tank houses the:
-* Main battery supply (LiPo)
-* Battery Elimination circuit (UBEC) - 
-* +5V control circuitry board 
-* Hardware controller (Arduino Nano)
+
+## Main supply circuit
+The Main supply circuit consists of:
+  * Main battery (11.1V LiPo)
+  * Backup battery (7.2V NiMh)
+  * Battery voltage measurement  
+  * Battery protection circuit
+  * Backup selector circuit
+
+## Control supply circuit
+  * Battery Elimination circuit (UBEC)
+
+## Power control circuitry
+ * Arduino Nano (hardware controller)
+ * L293D motor drivers (Turret rotation and elevation)
+ * MotorFire control
+
+## Tank track setup
+  * Track motors (2x DC motors)
+  * 2-channel motor driver Cytron MDD3A
+
+## Turret rotation setup
+  * L293D motor controller
+  * 2-channel motor driver Cytron MDD3A
+
+## Slip ring
+
 * DC motor drive
 * Tank tracks (DC motors)
 * Slip ring
