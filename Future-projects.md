@@ -15,10 +15,10 @@
 
 # Useful links
 * [Starting electronics (Arduino)](https://startingelectronics.org/software/arduino/learn-to-program-course/16-functions-return-value/)
-* [ElectronicsTutorials](https://www.electronics-tutorials.ws/diode/diode_4.html)
+* [ElectronicsTutorials](https://www.electronics-tutorials.ws/diode/diode_4.html)~
 
 # Project TODO
-* [Arduino simultaneous timer](https://forum.arduino.cc/t/running-code-and-timer-simultaneously/303577/4)
-* [Arduino & timer](https://forum.arduino.cc/t/running-code-and-timer-simultaneously/303577)
-* [Arduino - programming delays](https://www.forward.com.au/pfod/ArduinoProgramming/TimingDelaysInArduino.html)
-* [L293D voltage drop](https://forum.allaboutcircuits.com/threads/problem-with-l293d-voltage-drop.110041/)
+[_] [Arduino simultaneous timer](https://forum.arduino.cc/t/running-code-and-timer-simultaneously/303577/4)
+[_] [Arduino & timer](https://forum.arduino.cc/t/running-code-and-timer-simultaneously/303577)
+[_] [Arduino - programming delays](https://www.forward.com.au/pfod/ArduinoProgramming/TimingDelaysInArduino.html)
+[x] [L293D voltage drop](https://forum.allaboutcircuits.com/threads/problem-with-l293d-voltage-drop.110041/)
