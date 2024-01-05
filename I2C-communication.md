@@ -34,7 +34,7 @@ $ sudo apt-get install i2c-tools
 To verify connection between the Raspberry Pi I2C master and the Arduino slave, connect the Raspberry Pi and Arduino Nano and power on.
 In the terminal run `i2cdetect` and detect the I2C slaves.
 ```bash
-$ sudo i2cdetect -y 1`
+$ sudo i2cdetect -y 1
 ```
 You should see the I2C address of the Arduino Nano in the output.
 
