@@ -52,9 +52,9 @@ void setup() {
 
 ## Raspberry Pi
 ```c
-#   Raspberry Pi I2c Master for Arduino Slave
-#   i2c_master_pi.py
-#   Connects to Arduino via I2C
+// Raspberry Pi I2c Master for Arduino Slave
+// i2c_master_pi.py
+// Connects to Arduino via I2C
 
 from smbus import SMBus
 
