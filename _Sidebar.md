@@ -17,7 +17,7 @@ Tank functions:
 * [[Light control|Light control]]
 * [[Laser control|link]]
 * [[GPS position|link]]
-* [[I2c communication|link]]
+* [[I2c communication|I2C communication]]
 
 Automation:
 * [[PS3 controller |link]]
