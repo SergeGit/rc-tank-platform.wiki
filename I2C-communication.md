@@ -30,45 +30,47 @@ Verify connection:
 3. You should see the I2C address of the Arduino Nano in the output.
 
 # Code
-Arduino code:
+## Arduino
+```c
+/*
+  Arduino Slave to Raspberry Pi Master
+  i2c_slave_ard.ino
+  Connects to Raspberry Pi via I2c
+*/
 
-	/*
-	  Arduino Slave to Raspberry Pi Master
-	  i2c_slave_ard.ino
-	  Connects to Raspberry Pi via I2c
-	*/
+// Include the wire library for I2C
+#include <Wire.h>
 
-	// Include the wire library for I2C
-	#include <Wire.h>
+// LED on pin 13
+const int ledPin = 13;
 
-	// LED on pin 13
-	const int ledPin = 13;
+void setup() {
+  // Join I2C bus as slave with address 8 
+  Wire.begin(0x8);
+  }
+```
 
-	void setup() {
-	  // Join I2C bus as slave with address 8 
-	  Wire.begin(0x8);
-	  }
+## Raspberry Pi
+```c
+#   Raspberry Pi I2c Master for Arduino Slave
+#   i2c_master_pi.py
+#   Connects to Arduino via I2C
 
-Raspberry Pi code: 
+from smbus import SMBus
 
-	#   Raspberry Pi I2c Master for Arduino Slave
-	#   i2c_master_pi.py
-	#   Connects to Arduino via I2C
+addr = 0x8      # bus address slave
+bus = SMBus(1)  # indicates /dev/i2c-1
 
-	from smbus import SMBus
+numb = 1
 
-	addr = 0x8      # bus address slave
-	bus = SMBus(1)  # indicates /dev/i2c-1
-
-	numb = 1
-
-	print ("Enter 1 for ON or 0 for OFF")
-	while numb == 1:
-		ledstate = input(">>>>   ")
-		
-		if ledstate == "1":
-			bus.write_byte(addr, 0x1) # switch light ON
-		elif ledstate == "0":
-			bus.write_byte(addr, 0x0) # switch light OFF
-		else: 
-			numb = 0
+print ("Enter 1 for ON or 0 for OFF")
+while numb == 1:
+	ledstate = input(">>>>   ")
+	
+	if ledstate == "1":
+		bus.write_byte(addr, 0x1) # switch light ON
+	elif ledstate == "0":
+		bus.write_byte(addr, 0x0) # switch light OFF
+	else: 
+		numb = 0
+```
