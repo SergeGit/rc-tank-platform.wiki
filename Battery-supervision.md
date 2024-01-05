@@ -22,110 +22,110 @@ Internal Resistance | 0.14Ω |
 
 # Arduino
 ## Pin assignment
+```c
+// Configure Arduino pins
+const int batteryMeasInput = A1;  	// Battery measurement on A1
+const int relayOutput = A0;  		// Battery relay output pin on A0
 
-	// Configure Arduino pins
-	const int batteryMeasInput = A1;  	// Battery measurement on A1
-	const int relayOutput = A0;  		// Battery relay output pin on A0
-
-	// Parameters
-	float R1 = 100000.0;    // resistance of R1 (100K - 99.2) -see text
-	float R2 = 21800.0;     // resistance of R2 (22K - 21.90) - see text!
-	float v_ref = 5.30;    	// Maximum value for the analog pin (this can be measured between GND and +5V on arduino)
-	float vmin;				// Battery information
-	float vset;     		// Battery information
-	float vmax;				// Battery information
-	float v_tracks = 5.0;   // Track motor max voltage
-	float v_turrets = 5.0;  // Turret motor max voltage
-
+// Parameters
+float R1 = 100000.0;    // resistance of R1 (100K - 99.2) -see text
+float R2 = 21800.0;     // resistance of R2 (22K - 21.90) - see text!
+float v_ref = 5.30;    	// Maximum value for the analog pin (this can be measured between GND and +5V on arduino)
+float vmin;		// Battery information
+float vset;     	// Battery information
+float vmax;		// Battery information
+float v_tracks = 5.0;   // Track motor max voltage
+float v_turrets = 5.0;  // Turret motor max voltage
+```
 ## Initialization setup
-
-	void setup_Battery_supply(){
-	  // pinout battery control
-	  pinMode(relayOutput, OUTPUT);
-	  pinMode(batteryMeasInput, INPUT);
-	  
-	  // Turn off relay - Initial state
-	  RelayCtrl(false);
-	  
-	  // Print begin message
-	  Serial.println("--------------------");
-	  Serial.println("DC VOLTMETER");
-	  Serial.print("Maximum Voltage: ");
-	  Serial.print((int)(v_ref / (R2 / (R1 + R2))));
-	  Serial.println("V");
-	  Serial.println("--------------------");
-	  Serial.println("");
-	  
-	  BatteryType(BatteryRead()); 	// first setup battery 
+```c
+void setup_Battery_supply(){
+	// pinout battery control
+	pinMode(relayOutput, OUTPUT);
+	pinMode(batteryMeasInput, INPUT);
+	
+	// Turn off relay - Initial state
+	RelayCtrl(false);
+	
+	// Print begin message
+	Serial.println("--------------------");
+	Serial.println("DC VOLTMETER");
+	Serial.print("Maximum Voltage: ");
+	Serial.print((int)(v_ref / (R2 / (R1 + R2))));
+	Serial.println("V");
+	Serial.println("--------------------");
+	Serial.println("");
+	
+	BatteryType(BatteryRead()); 	// first setup battery 
 	}
+```
 
 ## Functions
 **Relay control - Open / close relay**
-
-    void RelayCtrl(bool cmd)
-    {
-      if(cmd){
-        digitalWrite(relayOutput, HIGH);  // Close relay
-      } else {  
-        digitalWrite(relayOutput, LOW);   // Open relay  
+```c
+void RelayCtrl(bool cmd){
+    if(cmd){
+      digitalWrite(relayOutput, HIGH);  // Close relay
+    } else {  
+      digitalWrite(relayOutput, LOW);   // Open relay  
       }
     } 
-
+```
 **Battery measurement - Measure battery voltage**
-
-	// Voltage measurement on battery
-	float BatteryRead(){
-		float vin = (analogRead(batteryMeasInput) * v_ref) / 1024.0;   	// analog pin input voltage
-		float vbattery = vin / (R2 / (R1 + R2));                    	// calculated battery voltage
-		
-		// battery disconnected
-		if (vin<0.09){
-			vbattery = 0.0;   //statement to quash undesired reading
-			BatteryType(vbattery);
-		}
-		Serial.print("Vbat: ");
-		Serial.print(vbattery);
-		Serial.println("V");	
-		return vbattery;
-	}
-
+```c
+// Voltage measurement on battery
+float BatteryRead(){
+	float vin = (analogRead(batteryMeasInput) * v_ref) / 1024.0;   	// analog pin input voltage
+	float vbattery = vin / (R2 / (R1 + R2));                    	// calculated battery voltage
+	
+	// battery disconnected
+	if (vin<0.09){
+		vbattery = 0.0;   //statement to quash undesired reading
+		BatteryType(vbattery);
+	    }
+	Serial.print("Vbat: ");
+	Serial.print(vbattery);
+	Serial.println("V");	
+	return vbattery;
+}
+```
 **Battery check - Relay control base on battery voltage / Threshold to motors**
-
-	// Battery check to control relay
-	void BatteryCheck(){
-	  bool relaycmd;
-	  float vbat = BatteryRead();
+```c
+// Battery check to control relay
+void BatteryCheck(){
+	bool relaycmd;
+	float vbat = BatteryRead();
+	
+	// relay control
+	if (vbat > vmin){
+		relaycmd = true;
+	}
+	else if(vbat <= vmin){
+		relaycmd = false;
+	}	  
+	
+	RelayCtrl(relaycmd);
 	  
-	  // relay control
-	  if (vbat > vmin){
-		  relaycmd = true;
-	  }
-	  else if(vbat <= vmin){
-		  relaycmd = false;
-	  }	  
-	  
-	  RelayCtrl(relaycmd);
-	  
-	  // refactor thresholds to battery voltage
-	  if (abs(vset - vbat) > 0.5) {
-		  vset = vbat; 
-		  if (relaycmd) {
-			  turret_SpeedThreshold = round(v_turrets/(vbat)*255);
-			  track_SpeedThreshold = round(v_tracks/(vbat)*255);
-			  
-			  // battery voltage lower than minimum
-			  if (turret_SpeedThreshold > 255){
+	// refactor thresholds to battery voltage
+	if (abs(vset - vbat) > 0.5) {
+		vset = vbat; 
+		if (relaycmd) {
+			turret_SpeedThreshold = round(v_turrets/(vbat)*255);
+			track_SpeedThreshold = round(v_tracks/(vbat)*255);
+			
+			// battery voltage lower than minimum
+			if (turret_SpeedThreshold > 255){
 				turret_SpeedThreshold =255;
-			  }
-			  if (track_SpeedThreshold > 255){
+			}
+			if (track_SpeedThreshold > 255){
 				track_SpeedThreshold =255;
-			  }
+			}
 			  
-		  }
-		  else {
-			  turret_SpeedThreshold = 0;
-			  track_SpeedThreshold = 0;
-		  }
+		}
+		else {
+			turret_SpeedThreshold = 0;
+			track_SpeedThreshold = 0;
+		}
 		  
 		Serial.print("TrackThreshold: ");
 		Serial.print(track_SpeedThreshold);
@@ -133,70 +133,72 @@ Internal Resistance | 0.14Ω |
 		Serial.print(turret_SpeedThreshold);
 	  }
 	}
-
+```
 **Battery type - Identification of battery connected**
-
-	// Battery type 
-	void BatteryType(float battery_voltage){
-		int battery_type = 0;
+```c
+// Battery type 
+void BatteryType(float battery_voltage){
+	int battery_type = 0;
 		
-		if(battery_voltage < 0.50){
-			battery_type = 0;
-		}
-		if(battery_voltage > 5.00){
-			battery_type = 1;
-		}
-		if(battery_voltage > 9.00){
-			battery_type = 2;
-		}		
-		if(battery_voltage > 15.00){
-			battery_type = 3;
-		}			
+	if(battery_voltage < 0.50){
+		battery_type = 0;
+	}
+	if(battery_voltage > 5.00){
+		battery_type = 1;
+	}
+	if(battery_voltage > 9.00){
+		battery_type = 2;
+	}		
+	if(battery_voltage > 15.00){
+		battery_type = 3;
+	}			
 		
-		switch(battery_type){
-			case 0:
-			vmin = 0.0;
-			vset = 0.0;
-			vmax = 0.0;
-			Serial.println("Value 0 received");
-			Serial.println("No battery is connected");
-			break;
+	switch(battery_type){
+		case 0:
+		vmin = 0.0;
+		vset = 0.0;
+		vmax = 0.0;
+		Serial.println("Value 0 received");
+		Serial.println("No battery is connected");
+		break;
 			
-			case 1:
-			vmin = 4.6;	// vmin = 5.4V (0.9 V per cell)
-			vset = 7.2; 	
-			vmax = 8.2;		// vmax = 8.2V
-			Serial.println("Value 1 received");
-			Serial.println("NIMH 7.2V is connected");
-			break;
+		case 1:
+		vmin = 4.6;	// vmin = 5.4V (0.9 V per cell)
+		vset = 7.2; 	
+		vmax = 8.2;		// vmax = 8.2V
+		Serial.println("Value 1 received");
+		Serial.println("NIMH 7.2V is connected");
+		break;
 			
-			case 2:
-			vmin = 6.8;	// vmin = 9.6V, 3.2V per cell
-			vset = 11.1;	
-			vmax = 12.6; 	// vmax = 12.6, 4.2V per cell
-			Serial.println("Value 2 received");
-			Serial.println("LiPo 3S 11.1V is connected");
-			break;
+		case 2:
+		vmin = 6.8;	// vmin = 9.6V, 3.2V per cell
+		vset = 11.1;	
+		vmax = 12.6; 	// vmax = 12.6, 4.2V per cell
+		Serial.println("Value 2 received");
+		Serial.println("LiPo 3S 11.1V is connected");
+		break;
 			
-			case 3:
-			vmin = 15.4;	// vmin = 19.2V, 3.2V per cell
-			vset = 22.2;	
-			vmax = 25.2;	// vmax = 25.2, 4.2V per cell
-			Serial.println("Value 3 received");
-			Serial.println("LiPo 6S 22.2V is connected");
-			break;
+		case 3:
+		vmin = 15.4;	// vmin = 19.2V, 3.2V per cell
+		vset = 22.2;	
+		vmax = 25.2;	// vmax = 25.2, 4.2V per cell
+		Serial.println("Value 3 received");
+		Serial.println("LiPo 6S 22.2V is connected");
+		break;
 			
-			default:
-			vmin = 0.0;
-			vset = 0.0;	
-			vmax = 0.0;	
-			Serial.println("Value outside 0,1,2,3 received");
-			break;
+		default:
+		vmin = 0.0;
+		vset = 0.0;	
+		vmax = 0.0;	
+		Serial.println("Value outside 0,1,2,3 received");
+		break;
 		}			
 	}
+```
 
 ## Loop
-    void loop()
-    {
-      BatteryCheck();     //Check battery
-    } 
+```c
+void loop(){
+    BatteryCheck();     //Check battery
+    }
+``` 
