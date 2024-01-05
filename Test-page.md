@@ -87,6 +87,13 @@ cr--r--r--  1 root root 240, 2 Dec  6 11:14 nvidia-cap2
 - [ ] Update the website
 - [ ] Contact the media
 
+Code:
+```
+- [x] Write the press release
+- [ ] Update the website
+- [ ] Contact the media
+```
+
 # Headings
 ### Link to heading
 Linking to a heading can be done by linking to its heading id as [Heading IDs](#Arduino-Markdown)
