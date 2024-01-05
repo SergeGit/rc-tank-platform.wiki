@@ -7,7 +7,7 @@ Hardware:
 * [[Power controller|Power controller]]
 
 Protection functions:
-* [[Battery supervision|link]]
+* [[Battery supervision|Battery supervision]]
 * [[Pre-shutdown|link]]
 
 Tank functions:
