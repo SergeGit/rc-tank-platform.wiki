@@ -9,7 +9,7 @@ Hardware:
 Protection functions:
 * [[Battery supervision|Battery supervision]]
 * [[Pre-shutdown|link]]
-3 power of 2= 3<sup>2</sup>=9
+
 Tank functions:
 * [[Track control|Track control]]
 * [[Turret control|Turret control]]
@@ -17,7 +17,7 @@ Tank functions:
 * [[Light control|Light control]]
 * [[Laser control|link]]
 * [[GPS position|link]]
-* [[I2c communication|I2C communication]]
+* [[I<sup>2</sup>C communication|I2C communication]]
 
 Automation:
 * [[PS3 controller |link]]
