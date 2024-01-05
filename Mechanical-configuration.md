@@ -1,15 +1,15 @@
 # Hull
 The hull of the tank houses the:
 
-## Main supply circuit
-The main supply circuitry consists of:
+## Battery control circuit
+The circuitry consists of:
   * Main battery (11.1V LiPo)
   * Backup battery (7.2V NiMh)
   * Battery voltage measurement  
   * Battery protection circuit
   * Battery selection circuit
 
-These are all connected on a main supply board. 
+These are all connected to the battery control circuit board. 
 
 ## Control supply circuit
 The control supply circuit consists of:
