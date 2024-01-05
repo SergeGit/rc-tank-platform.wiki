@@ -50,12 +50,12 @@ The turret has the following components:
 The slip ring is of type _Sleepring met flens - 22mm diameter, 12 draden, max 240V @ 2A_.
 The following connections are foreseen:
 
-Wire no. | Function |
--- | -- | 
+Wire no. | Function | Note |
+-- | -- | -- |
 1 | +5V |
 2 | GND |
-3 | Turret elevation + | Driver Out1
-4 | Turret elevation - | Driver Out2
+3 | Turret elevation + | Driver out1
+4 | Turret elevation - | Driver out2
 5 | Fire Ctrl + | Control supply (Can be left out!)
 6 | Fire Ctrl - | Control GND (cannot be left out)
 7 | Fire status (- GND) | 
