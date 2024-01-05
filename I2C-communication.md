@@ -45,6 +45,52 @@ You should see the I<sup>2</sup>C address of the Arduino Nano in the output.
 /*
   Arduino Slave to Raspberry Pi Master
   i2c_slave_ard.ino
+  Connects to Raspberry Pi via I2c
+*/
+
+// Include the wire library for I2C
+#include <Wire.h>
+
+// LED on pin 13
+const int ledPin = 13;
+
+void setup() {
+  Wire.begin(0x8);              // Arduino Nano I2C address 8
+  Wire.onReceive(receiveEvent); // function to be called when data is received
+  Wire.onRequest(requestEvent); // function to be called when data is requested
+  
+  // Setup pin 13 as output and turn LED off
+  pinMode(ledPin, OUTPUT);
+  digitalWrite(ledPin, LOW);
+}
+
+
+void receiveEvent(int byteCount){
+  while (Wire.available()) {
+    
+    int data = Wire.read();     // receive byte as integer
+    //char data = Wire.read();       // receive byte as a character
+    
+    // process the received data below
+    digitalWrite(ledPin,data);
+  }
+}
+
+
+void requestEvent() {
+  Wire.write(42); // send data back to Raspberry Pi
+}
+
+
+void loop() {
+  delay(100);
+}
+```
+
+```c
+/*
+  Arduino Slave to Raspberry Pi Master
+  i2c_slave_ard.ino
   Connects to Raspberry Pi via I2C
 */
 
