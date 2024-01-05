@@ -2,7 +2,7 @@
 The hull of the tank houses the:
 
 ## Main supply circuit
-The Main supply circuit consists of:
+The main supply circuit consists of:
   * Main battery (11.1V LiPo)
   * Backup battery (7.2V NiMh)
   * Battery voltage measurement  
@@ -10,7 +10,10 @@ The Main supply circuit consists of:
   * Backup selector circuit
 
 ## Control supply circuit
+The control supply circuit consists of:
   * Battery Elimination circuit (UBEC)
+
+The control supply circuit generates a stable control supply of +5V from the batteries for the different controllers and the LV components. 
 
 ## Power control circuitry
  * Arduino Nano (hardware controller)
