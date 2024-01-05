@@ -1,4 +1,18 @@
-# Functions
+# Battery specifications
+The supply of the tank consists of a main battery for the main supply. In addition there is a backup supply in the form of a battery.
+The main battery can be switched off in low power mode.
+
+|Battery Specifications:| Main | Backup|
+|--|--|--|
+Type| LiPo | NIMH
+Configuration | 2S1P |
+Nominal Voltage | 7.4V |
+Usable Voltage Range | 6.0 – 8.4V |
+Capacity | 500mAh |
+Max Discharge | 15C (7.5A) |
+Internal Resistance | 0.14Ω |
+
+# Discharge curve
 ![image](https://user-images.githubusercontent.com/22202747/230711697-18de4b93-5b61-40e2-a4cb-a949b0057a38.png)
 
 ![image](https://user-images.githubusercontent.com/22202747/230711914-bb5be5a1-90cb-414c-a39a-a658ba7f409d.png)
