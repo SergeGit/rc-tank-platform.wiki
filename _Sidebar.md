@@ -4,7 +4,7 @@ Content:
 Hardware: 
 * [[Hardware setup|Mechanical configuration]]
 * [[Battery circuit|Battery control circuit]]
-* [[Control circuit|Power controller]]
+* [[Power controller|Power controller]]
 
 Protection functions:
 * [[Battery supervision|link]]
