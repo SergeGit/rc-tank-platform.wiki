@@ -3,6 +3,7 @@ Content:
 
 Hardware: 
 * [[Hardware setup|Mechanical configuration]]
+* [[Battery circuit|Battery control circuit]]
 * [[Control circuit|Arduino]]
 
 Protection functions:
@@ -13,7 +14,7 @@ Tank functions:
 * [[Track control|Track control]]
 * [[Turret control|Turret control]]
 * [[Fire control|Fire control]]
-* [[Light control|link]]
+* [[Light control|Light control]]
 * [[Laser control|link]]
 * [[GPS position|link]]
 * [[I2c communication|link]]
