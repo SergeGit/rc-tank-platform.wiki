@@ -1,6 +1,5 @@
-Communication between the Raspberry Pi and the Arduino is via I<sup>2</sup>C. This is a 2-wire communication link. 
-
 # Hardware
+Communication between the Raspberry Pi and the Arduino is via I<sup>2</sup>C. This is a 2-wire communication link.  
 The Arduino operates at 5V level and the Raspberry Pi operates at 3.3V level. To connect the I<sup>2</sup>C link between the controllers, a logic level converter which results in a bi-directional conversion from the 5V to 3.3V level. 
 
 Connect the hardware using **logic level converter**:
