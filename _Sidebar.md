@@ -3,7 +3,7 @@ Content:
 
 Hardware: 
 * [[Hardware setup|Mechanical configuration]]
-* [[Hardware setup|Mechanical configuration]]
+* [[Control circuit|Arduino]]
 
 Protection functions:
 * [[Battery protection|link]]
