@@ -47,9 +47,9 @@ pi@piTank:~ $ sudo i2cdetect -y 1
 shows the I<sup>2</sup>C address of the Arduino Nano in the output.
 
 # Code
-The I<sup>2</sup>C communication works as follows with the I<sup>2</sup>C master:
-* sending data: data packet is sent to slave address 0x08 on I<sup>2</sup>C bus
-* requesting data: data request is sent slave address 0x08 on I<sup>2</sup>C bus and the slave responds with data
+The I<sup>2</sup>C communication works as with the I<sup>2</sup>C master either:
+* **send data to slave**: data packet is sent to `slave `address `0x08` on I<sup>2</sup>C bus
+* **request data**: data request is sent `slave` address `0x08` on I<sup>2</sup>C bus and the slave responds with data to be read
 
 write_byte(addr, 0x1) # switch light ON
 
