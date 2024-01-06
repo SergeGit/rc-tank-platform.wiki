@@ -26,15 +26,54 @@ Get and build the command line pairing tool:
 pi@piTank ~ $ wget http://www.pabr.org/sixlinux/sixpair.c
 pi@piTank ~ $ gcc -o sixpair sixpair.c -lusb
 ```
-For the first connect, the controller should receive the bluetooth address of the Raspberry Pi. This is achieved by connect the controller to your Pi with a mini-USB cable. The `sixpair` command, run as `root`, updates the controller’s bluetooth master address:
+For the first pairing, the controller should receive the bluetooth address of the Raspberry Pi. This is achieved by connect the controller to your Pi with a mini-USB cable. The `sixpair` command, run as `root`, updates the controller’s bluetooth master address:
 ```bash
 pi@piTank ~ $ sudo ./sixpair
-Current Bluetooth master: 5c:f3:70:66:5c:e2
-Setting master bd_addr to 5c:f3:70:66:5c:e2
+Current Bluetooth master: b8:27:eb:af:bf:30
+Setting master bd_addr to b8:27:eb:af:bf:30
+```
+You should see a message indicating that the bluetooth master address on the controller has been changed (you can specify the address to which it should change, the default with no arguments is to use the first installed bluetooth adapter. 
+
+Next we need to configure the bluetooth software on the Pi to accept connections from the controller.
+Disconnect controller from USB port, and run the `bluetoothctl` command:
+```bash
+pi@piTank ~ $ bluetoothctl
+[NEW] Controller 5C:F3:70:66:5C:E2 raspberrypi [default]
+... (other messages may appear here if you have other bluetooth hardware)
 ```
 
-You should see a message indicating that the bluetooth master address on the controller has been changed (you can specify the address to which it should change, the default with no arguments is to use the first installed bluetooth adapter, which is what you want unless for some reason you’ve got more than one plugged in). The controller will now attempt to connect to your bluetooth dongle when you press the PS button (don’t do this just yet, it won’t work). The example above shows that no change has been made, as this particular controller had been paired with the dongle before, but you should see two different addresses - the first is the address the controller was trusting, the second is the one it now trusts.
+Now re-connect controller with the USB cable. You should see messages in the terminal indicating that something has connected.
 
+Type `devices` in the terminal. You will see a list of possible devices, including at least your SixAxis controller. You need to take note of the MAC address of the controller for the next step:
+pi@piTank:~ $ bluetoothctl
+Agent registered
+[CHG] Device 00:06:F7:4F:F2:B1 UUIDs: 00001124-0000-1000-8000-00805f9b34fb
+[CHG] Device 00:06:F7:4F:F2:B1 UUIDs: 00001200-0000-1000-8000-00805f9b34fb
+
+```bash
+[bluetooth]# devices
+Device 00:06:F7:4F:F2:B1 Sony PLAYSTATION(R)3 Controller
+```
+Type `agent on` and then `Trust MAC`, replacing MAC with the MAC address you noted in the previous step (they won’t be the same as mine!). Quit the tool once you’re done.
+```bash
+[bluetooth]# agent on
+Agent registered
+[bluetooth]# trust 00:06:F7:4F:F2:B1
+Changing 00:06:F7:4F:F2:B1 trust succeeded
+[bluetooth]# quit
+```
+Disconnect your controller, you should now be able to connect wirelessly. To check this, first list everything in `/dev/input`:
+```bash
+pi@raspberrypi ~ $ ls /dev/input
+by-id  by-path  event0  event1  event2  event3  event5  mice  mouse0
+```
+Now press the PS button, the lights on the front of the controller should flash for a couple of seconds then stop, leaving a single light on. If you now look again at the contents of `/dev/input` you should see a new device, probably called something like `js0`:
+```bahs
+pi@raspberrypi ~ $ ls /dev/input
+by-id    event0  event2  event4  js0   mouse0
+by-path  event1  event3  event5  mice
+```
+If a new device has appeared here then congratulations, you have successfully paired your dongle and SixAxis controller. This will persist across reboots, so from now on you can just connect by pressing the PS button on the controller. Pressing and holding this button will shut the controller down - at the moment there’s no timeout so be sure to turn the controller off when you’re not going to be using it for a while.
 
 # Code
 **controller.py**
