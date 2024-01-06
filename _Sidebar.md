@@ -16,7 +16,7 @@ Tank functions:
 * [[Fire control|Fire control]]
 * [[Light control|Light control]]
 * [[Laser control|link]]
-* [[GPS position|link]]
+* [[GPS position|GPS mapping]]
 * [[I2C communication|I2C communication]]
 
 Automation:
