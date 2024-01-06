@@ -145,6 +145,41 @@ void requestEvent() {
 **i2c_master_pi.py**
 ```python
 #   Loop
+
+#   Functions
+def write_data(value):
+    bus.write_byte(addr, value)
+    return -1
+
+def read_data():
+    data_received = bus.read_byte(addr)
+    #return data_received
+    byte_list =[]
+    try:
+        data_received = bus.read_i2c_block_data(addr, 0, 32)
+        for i in range(len(data_received)):
+            byte_list.append((data_received[i]))
+        return byte_list
+    except IOError as e:
+        print(f"I/O error({e.errno}): {e.strerror}")
+        return None
+
+def send_message(message):
+    try:
+        encoded_message = [ord(char) for char in message]
+        bus.write_i2c_block_data(address, 0, encoded_message)
+    except IOError as e:
+        print(f"I/O error({e.errno}): {e.strerror}")
+
+def read_message():
+    try:
+        data_received = bus.read_i2c_block_data(addr, 0, 32)
+        return ''.join([chr(byte) for byte in data_received if (byte !=255)])
+    except IOError as e:
+        print(f"I/O error({e.errno}): {e.strerror}")
+        return None
+
+#   Loop
 numb = 1
 
 print ("Enter 1 for ON or 0 for OFF or 3 to request for data Arduino")
