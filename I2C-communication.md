@@ -144,19 +144,25 @@ void requestEvent() {
 ## Raspberry Pi
 **i2c_master_pi.py**
 ```python
-#   Loop
+#   RaspBerry Pi I2c Master for Arduino Slave
+#   i2c_master_pi.py
+#   Connects to Arduino via I2C
 
+from smbus import SMBus
+
+i2c_address = 0x8      # bus address slave
+bus = SMBus(1)  # indicates /dev/i2c-1
 #   Functions
 def write_data(value):
-    bus.write_byte(addr, value)
+    bus.write_byte(i2c_address, value)
     return -1
 
 def read_data():
-    data_received = bus.read_byte(addr)
+    data_received = bus.read_byte(i2c_address)
     #return data_received
     byte_list =[]
     try:
-        data_received = bus.read_i2c_block_data(addr, 0, 32)
+        data_received = bus.read_i2c_block_data(i2c_address, 0, 32)
         for i in range(len(data_received)):
             byte_list.append((data_received[i]))
         return byte_list
@@ -167,13 +173,13 @@ def read_data():
 def send_message(message):
     try:
         encoded_message = [ord(char) for char in message]
-        bus.write_i2c_block_data(address, 0, encoded_message)
+        bus.write_i2c_block_data(i2c_address, 0, encoded_message)
     except IOError as e:
         print(f"I/O error({e.errno}): {e.strerror}")
 
 def read_message():
     try:
-        data_received = bus.read_i2c_block_data(addr, 0, 32)
+        data_received = bus.read_i2c_block_data(i2c_address, 0, 32)
         return ''.join([chr(byte) for byte in data_received if (byte !=255)])
     except IOError as e:
         print(f"I/O error({e.errno}): {e.strerror}")
@@ -188,11 +194,11 @@ while numb == 1:
 
     if ledstate == "1":
         write_data(1+1)
-        # bus.write_byte(addr, 0x1) # switch light ON
+        # bus.write_byte(i2c_address, 0x2) # switch light ON
 
     elif ledstate == "0":
         write_data(0+1)
-        # bus.write_byte(addr, 0x0) # switch light OFF
+        # bus.write_byte(i2c_address, 0x1) # switch light OFF
 
     elif ledstate =="3":
         data = read_message()
@@ -214,16 +220,16 @@ while numb == 1:
 
 from smbus import SMBus
 
-addr = 0x8      # bus address slave
+i2c_address = 0x8      # bus address slave
 bus = SMBus(1)  # indicates /dev/i2c-1
 
 #   Functions
 def write_data(value):
-    bus.write_byte(addr, value)
+    bus.write_byte(i2c_address, value)
     return -1
 
 def read_data():
-    data = bus.read_byte(addr)
+    data = bus.read_byte(i2c_address)
     return data
 
 #   Loop
@@ -235,11 +241,11 @@ while numb == 1:
 
     if ledstate == "1":
         write_data(1)
-        # bus.write_byte(addr, 0x1) # switch light ON
+        # bus.write_byte(i2c_address, 0x1) # switch light ON
 
     elif ledstate == "0":
         write_data(0)
-        # bus.write_byte(addr, 0x0) # switch light OFF
+        # bus.write_byte(i2c_address, 0x0) # switch light OFF
 
     elif ledstate =="3":
         data = read_data()
