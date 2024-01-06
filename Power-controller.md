@@ -2,9 +2,6 @@
 The controller for controlling the mechanical movement of the tank is an Arduino Nano v3.0
 
 # Arduino Nano v3.0
-![image](https://user-images.githubusercontent.com/22202747/211226815-2c4d1bc1-0c62-449a-85fd-093ee4e4bbc6.png)
-
-
 Microcontroller | ATmega328 (old version)
 -- | --
 Architecture | AVR
@@ -24,7 +21,6 @@ Weight | 7 g
 Product Code | A000005
 
 [info](https://www.electronicshub.org/arduino-nano-pinout/)
-
 [store](https://store.arduino.cc/products/arduino-nano)
 
 ## Pinout
@@ -99,38 +95,38 @@ The preference is to supply a regulated +5V supply directly to the 5V (27) pin.
 # Arduino Tank project wiring
 The following wiring is used for the functions of the tank
 
-Pin Number | Pin Name | Description | RC Tank Functions
--- | -- | -- | --
-1 | TX / D1 | Digital IO Pin 1Serial TX Pin | Generally used as TX
-2 | RX / D0 | Digital IO Pin 0Serial RX Pin | Generally used as RX
-3 | RST | Reset (Active LOW) |  
-4 | GND | Ground |  
-5 | D2 | Digital IO Pin 2 | Turret rotation: In1 
-6 | D3 | Digital IO Pin 3 | Track ctrl: PWM M1A - Track L
-7 | D4 | Digital IO Pin 4 | Turret rotation: In2
-8 | D5 | Digital IO Pin 5 | Turret rotation: PWM ENA
-9 | D6 | Digital IO Pin 6 | Turret elevation: PWM ENB 
-10 | D7 | Digital IO Pin 7 | Turret elevation: In3 
-11 | D8 | Digital IO Pin 8 | Turret elevation: In4
-12 | D9 | Digital IO Pin 9 | Track ctrl: PWM M1B - Track L
-13 | D10 | Digital IO Pin 10 | Track ctrl: PWM M2A - Track R
-14 | D11 | Digital IO Pin 11 | Track ctrl: PWM M2B - Track R
-15 | D12 | Digital IO Pin 12 | Fire ctrl: Fire cmd
-16 | D13 | Digital IO Pin 13 | Fire ctrl: Fire status
-17 | 3V3 | Power |  
-18 | AREF | Analog Reference |  
-19 | A0 | Analog Input 0 | Relay control (digital) 
-20 | A1 | Analog Input 1 | Battery measurement 
-21 | A2 | Analog Input 2 |  
-22 | A3 | Analog Input 3 |  
-23 | A4 | Analog Input 4 | I2C (SDA)
-24 | A5 | Analog Input 5 | I2C (SCL)
-25 | A6 | Analog Input 6 |  
-26 | A7 | Analog Input 7 |  
-27 | 5V | +5V Output from regulator / +5V regulated Input |  UBEC: +5V regulated
-28 | RST | Reset (Active LOW) |  
-29 | GND | Ground | UBEC: GND 
-30 | VIN | Unregulated Supply |  
+|Pin Number | Pin Name | Description | RC Tank Functions | Location
+|-- | -- | -- | -- | --
+|1 | TX / D1 | Digital IO Pin 1 Serial TX Pin | Generally used as TX
+|2 | RX / D0 | Digital IO Pin 0 Serial RX Pin | Generally used as RX
+|3 | RST | Reset (Active LOW) |  
+|4 | GND | Ground |  
+|5 | D2 | Digital IO Pin 2 | Turret rotation: In1 
+|6 | D3 | Digital IO Pin 3 | Track ctrl: PWM M1A - Track L
+|7 | D4 | Digital IO Pin 4 | Turret rotation: In2
+|8 | D5 | Digital IO Pin 5 | Turret rotation: PWM ENA
+|9 | D6 | Digital IO Pin 6 | Turret elevation: PWM ENB 
+|10 | D7 | Digital IO Pin 7 | Turret elevation: In3 
+|11 | D8 | Digital IO Pin 8 | Turret elevation: In4
+|12 | D9 | Digital IO Pin 9 | Track ctrl: PWM M1B - Track L
+|13 | D10 | Digital IO Pin 10 | Track ctrl: PWM M2A - Track R
+|14 | D11 | Digital IO Pin 11 | Track ctrl: PWM M2B - Track R
+|15 | D12 | Digital IO Pin 12 | Fire ctrl: Fire cmd
+|16 | D13 | Digital IO Pin 13 | Fire ctrl: Fire status | Slip ring
+|17 | 3V3 | Power |  
+|18 | AREF | Analog Reference |  
+|19 | A0 | Analog Pin 0 | Relay control (digital) | Power board
+|20 | A1 | Analog Pin 1 | Battery measurement | Power board
+|21 | A2 | Analog Pin 2 |  
+|22 | A3 | Analog Pin 3 |  
+|23 | A4 | Analog Pin 4 | I2C (SDA) | Slip ring
+|24 | A5 | Analog Pin 5 | I2C (SCL) | Slip ring
+|25 | A6 | Analog Pin 6 |  
+|26 | A7 | Analog Pin 7 |  
+|27 | 5V | +5V Output from regulator / +5V regulated Input |  UBEC: +5V regulated
+|28 | RST | Reset (Active LOW) |  
+|29 | GND | Ground | UBEC: GND 
+|30 | VIN | Unregulated Supply |  
 
 
 ![image](https://user-images.githubusercontent.com/22202747/230421238-d5337bff-945d-47d2-a740-ac0b6732fc66.png)
