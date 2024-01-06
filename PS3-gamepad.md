@@ -5,9 +5,36 @@ https://gist.github.com/effedebe/6cae2a5849923fb373ab749594b9ed50
 # Set up 
 Setting up PS3 Six-Axis controller
 https://pythonhosted.org/triangula/sixaxis.html
-
 https://pimylifeup.com/raspberry-pi-playstation-controllers/
-# PS controller
+
+# PS3 SixAxis controller 
+## Installation
+You’ll need to install some packages on your Pi first, and enable the bluetooth services:
+```bash
+pi@piTank ~ $ sudo apt-get install bluetooth libbluetooth3 libusb-dev
+pi@piTank ~ $ sudo systemctl enable bluetooth.service
+```
+You also need to add the default user `pi` to the bluetooth group:
+```bash
+pi@piTank ~ $ sudo usermod -G bluetooth -a pi
+```
+You must now **power cycle** your Pi. Pull the power, wait a few seconds and reconnect. 
+
+## Pairing
+Get and build the command line pairing tool:
+```bash
+pi@piTank ~ $ wget http://www.pabr.org/sixlinux/sixpair.c
+pi@piTank ~ $ gcc -o sixpair sixpair.c -lusb
+```
+For the first connect, the controller should receive the bluetooth address of the Raspberry Pi. This is achieved by connect the controller to your Pi with a mini-USB cable. The `sixpair` command, run as `root`, updates the controller’s bluetooth master address:
+```bash
+pi@piTank ~ $ sudo ./sixpair
+Current Bluetooth master: 5c:f3:70:66:5c:e2
+Setting master bd_addr to 5c:f3:70:66:5c:e2
+```
+
+You should see a message indicating that the bluetooth master address on the controller has been changed (you can specify the address to which it should change, the default with no arguments is to use the first installed bluetooth adapter, which is what you want unless for some reason you’ve got more than one plugged in). The controller will now attempt to connect to your bluetooth dongle when you press the PS button (don’t do this just yet, it won’t work). The example above shows that no change has been made, as this particular controller had been paired with the dongle before, but you should see two different addresses - the first is the address the controller was trusting, the second is the one it now trusts.
+
 
 # Code
 **controller.py**
