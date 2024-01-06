@@ -26,17 +26,25 @@ Enable I<sup>2</sup>C on Raspberry Pi:
 
 Install necessary Raspberry Pi packages. In the terminal using `apt-get` install the packages `python3-smbus` and `i2c-tools`
 ```bash
-$ sudo apt-get update
-$ sudo apt-get install python3-smbus
-$ sudo apt-get install i2c-tools
+pi@piTank:~ $ sudo apt-get update
+pi@piTank:~ $ sudo apt-get install python3-smbus
+pi@piTank:~ $ sudo apt-get install i2c-tools
 ```
 To verify connection between the Raspberry Pi I<sup>2</sup>C master and the Arduino slave, connect the Raspberry Pi and Arduino Nano and power on.
 In the terminal run `i2cdetect` and detect the I<sup>2</sup>C slaves.
 ```bash
-$ sudo i2cdetect -y 1
+pi@piTank:~ $ sudo i2cdetect -y 1
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- 08 -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
 ```
-You should see the I<sup>2</sup>C address of the Arduino Nano in the output.
-
+shows the I<sup>2</sup>C address of the Arduino Nano in the output.
 
 # Code
 ## Arduino
