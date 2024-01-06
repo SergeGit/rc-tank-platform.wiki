@@ -92,9 +92,16 @@ void loop() {
 // Controller pins
 // LED on pin 13
 const int ledPin = 13;
+String message = "This is my string.";
+// int message = 42;
 
 void setup_i2c(){
-  Wire.begin(0x8);              // Arduino Nano I2C address 8
+  // Serial initialisation
+  Serial.begin(9600);           // open the serial port at 9600 bps
+  Serial.println("--- Running: i2c slave 1 --- ");
+  
+  // i2c intialization
+  Wire.begin(0x8);              // Arduino Nano I2C address 0x8
   Wire.onReceive(receiveEvent); // function to be called when data is received
   Wire.onRequest(requestEvent); // function to be called when data is requested
   
@@ -105,24 +112,65 @@ void setup_i2c(){
 
 
 void receiveEvent(int byteCount){
+  //function read message
+  
   while (Wire.available()) {
     
     int data = Wire.read();     // receive byte as integer
-    //char data = Wire.read();       // receive byte as a character
+    //char data = Wire.read();  // receive byte as a character
     
     // process the received data below
-    digitalWrite(ledPin,data);
+    digitalWrite(ledPin,data-1);
+    
   }
 }
 
 
 void requestEvent() {
-  Wire.write(42); // send data back to Raspberry Pi
+  // function send message
+
+  message = "The led is: " + digitalRead(ledPin); //Wrong message: "he led is:"
+  //Wire.write(42);               // send data (integer) back to Raspberry Pi
+  Wire.write(message.c_str());    // send data (string) back to Raspberry Pi
+  
+  // write to serial
+  Serial.println(F("---> request received"));
+  Serial.print(F("sending message : "));
+  Serial.println(message);
+  
 }
 ```
 
 ## Raspberry Pi
 **i2c_master_pi.py**
+```python
+#   Loop
+numb = 1
+
+print ("Enter 1 for ON or 0 for OFF or 3 to request for data Arduino")
+while numb == 1:
+    ledstate = input(">>>>   ")
+
+    if ledstate == "1":
+        write_data(1+1)
+        # bus.write_byte(addr, 0x1) # switch light ON
+
+    elif ledstate == "0":
+        write_data(0+1)
+        # bus.write_byte(addr, 0x0) # switch light OFF
+
+    elif ledstate =="3":
+        data = read_message()
+        print(data)
+
+    elif ledstate =="4":
+        send_message("Led is ON")
+
+    else:
+        numb = 0
+```
+
+
 ```python
 
 #   RaspBerry Pi I2c Master for Arduino Slave
