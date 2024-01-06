@@ -1,3 +1,10 @@
+# TODO
+- [x] tekst
+- [_] i2c data transfer build
+- [x] rate of change
+- [x] parameters: iec-address, speed, etc
+- [x] threading for Raspberry Po
+
 # Hardware
 Communication between the Raspberry Pi and the Arduino is via I<sup>2</sup>C. This is a 2-wire communication link.  
 The Arduino operates at 5V level and the Raspberry Pi operates at 3.3V level. To connect the I<sup>2</sup>C link between the controllers, a logic level converter which results in a bi-directional conversion from the 5V to 3.3V level. 
