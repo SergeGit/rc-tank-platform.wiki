@@ -3,6 +3,9 @@ https://github.com/CS326-PiTank/pitank/blob/main/controller.py
 https://gist.github.com/effedebe/6cae2a5849923fb373ab749594b9ed50
 
 # Set up 
+Setting up PS3 Six-Axis controller
+https://pythonhosted.org/triangula/sixaxis.html
+
 https://pimylifeup.com/raspberry-pi-playstation-controllers/
 # PS controller
 
