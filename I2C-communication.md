@@ -1,9 +1,8 @@
 # TODO
-- [x] tekst
-- [_] i2c data transfer build
-- [x] rate of change
-- [x] parameters: iec-address, speed, etc
-- [x] threading for Raspberry Po
+- [ ] i2c data transfer build
+- [ ] rate of change
+- [ ] parameters: iec-address, speed, etc
+- [ ] threading for Raspberry Po
 
 # Hardware
 Communication between the Raspberry Pi and the Arduino is via I<sup>2</sup>C. This is a 2-wire communication link.  
