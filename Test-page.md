@@ -1,3 +1,11 @@
+https://github.com/Henil-08/Pi-Car  
+https://community.element14.com/products/arduino/b/blog/posts/raspberry-pi-and-arduino-i2c-communication  
+https://stackoverflow.com/questions/24807785/raspberrypi-to-arduino-send-and-receive-string
+https://www.aranacorp.com/en/communication-between-raspberry-pi-and-arduino-with-i2c/  
+https://arduino.stackexchange.com/questions/63488/wanted-to-control-2-servos-with-serial-read/63491#63491
+https://pyshine.com/Real-time-streaming-protocol-and-opencv-in-Python/
+https://github.com/banchee/pirobot
+
 # Arduino Markdown 
 Markdown rules for Arduino code can be found as [Arduino Markdown instructions](https://chiselapp.com/user/blister75/repository/Arduino/md_rules)
 
