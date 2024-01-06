@@ -47,31 +47,52 @@ pi@piTank:~ $ sudo i2cdetect -y 1
 shows the I<sup>2</sup>C address of the Arduino Nano in the output.
 
 # Code
+The I<sup>2</sup>C communication works as follows with the I<sup>2</sup>C master:
+* sending data: data packet is sent to slave address 0x08 on I<sup>2</sup>C bus
+* requesting data: data request is sent slave address 0x08 on I<sup>2</sup>C bus and the slave responds with data
+
+write_byte(addr, 0x1) # switch light ON
+
+Run code on Raspberry pi
+```python
+pi@piTank:~/code/i2c $ python3 i2c_master_pi.py
+```
+
 ## Arduino
 **main.ino**
 ```c
 /*
   Arduino Slave to Raspberry Pi Master
-  i2c_slave_ard.ino
+  test_python_ard.ino
   Connects to Raspberry Pi via I2c
 */
 
 // Include the wire library for I2C
 #include <Wire.h>
 
-// LED on pin 13
-const int ledPin = 13;
-
 void setup(){
   setup_i2c();
 }
+
 
 void loop() {
   delay(100);
 }
 ```
+
 **i2c_comm.ino**
 ```c
+/*
+  Arduino Slave to Raspberry Pi Master
+  i2c_comm.ino
+  Upon i2c receive command sets ledpin to wire data (0/1)
+  Upon i2c request command sends data (42) to wire
+*/
+
+// Controller pins
+// LED on pin 13
+const int ledPin = 13;
+
 void setup_i2c(){
   Wire.begin(0x8);              // Arduino Nano I2C address 8
   Wire.onReceive(receiveEvent); // function to be called when data is received
@@ -82,48 +103,6 @@ void setup_i2c(){
   digitalWrite(ledPin, LOW);
 }
 
-void receiveEvent(int byteCount){
-  while (Wire.available()) {
-    
-    int data = Wire.read();     // receive byte as integer
-    //char data = Wire.read();       // receive byte as a character
-    
-    // process the received data below
-    digitalWrite(ledPin,data);
-  }
-}
-
-
-void requestEvent() {
-  Wire.write(42); // send data back to Raspberry Pi
-}
-```
-
-
-**i2c_slave_ard.ino**
-```c
-/*
-  Arduino Slave to Raspberry Pi Master
-  i2c_slave_ard.ino
-  Connects to Raspberry Pi via I2c
-*/
-
-// Include the wire library for I2C
-#include <Wire.h>
-
-// LED on pin 13
-const int ledPin = 13;
-
-void setup() {
-  Wire.begin(0x8);              // Arduino Nano I2C address 8
-  Wire.onReceive(receiveEvent); // function to be called when data is received
-  Wire.onRequest(requestEvent); // function to be called when data is requested
-  
-  // Setup pin 13 as output and turn LED off
-  pinMode(ledPin, OUTPUT);
-  digitalWrite(ledPin, LOW);
-}
-
 
 void receiveEvent(int byteCount){
   while (Wire.available()) {
@@ -140,18 +119,12 @@ void receiveEvent(int byteCount){
 void requestEvent() {
   Wire.write(42); // send data back to Raspberry Pi
 }
-
-
-void loop() {
-  delay(100);
-}
 ```
-
-
 
 ## Raspberry Pi
 **i2c_master_pi.py**
 ```python
+
 #   RaspBerry Pi I2c Master for Arduino Slave
 #   i2c_master_pi.py
 #   Connects to Arduino via I2C
@@ -173,7 +146,7 @@ def read_data():
 #   Loop
 numb = 1
 
-print ("Enter 1 for ON or 0 for OFF")
+print ("Enter 1 for ON or 0 for OFF or 3 to request for Arduino data")
 while numb == 1:
     ledstate = input(">>>>   ")
 
@@ -191,28 +164,4 @@ while numb == 1:
 
     else:
         numb = 0
-```
-
-```python
-# Raspberry Pi I2c Master for Arduino Slave
-# i2c_master_pi.py
-# Connects to Arduino via I2C
-
-from smbus import SMBus
-
-addr = 0x8      # bus address slave
-bus = SMBus(1)  # indicates /dev/i2c-1
-
-numb = 1
-
-print ("Enter 1 for ON or 0 for OFF")
-while numb == 1:
-	ledstate = input(">>>>   ")
-	
-	if ledstate == "1":
-		bus.write_byte(addr, 0x1) # switch light ON
-	elif ledstate == "0":
-		bus.write_byte(addr, 0x0) # switch light OFF
-	else: 
-		numb = 0
 ```
