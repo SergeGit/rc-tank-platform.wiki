@@ -24,6 +24,7 @@ Automation:
 * [[Auto mode |link]]
 * [[Computer vision |link]]
 * [[Object detection|link]] with auto-aim
+* [[Auto aim|
 * [[Deep sleep mode |link]]
 * [[Finite state machine |link]] [link](https://arduino.stackexchange.com/questions/63488/wanted-to-control-2-servos-with-serial-read/63491#63491)
 
