@@ -142,6 +142,8 @@ While charging, the PS3 controller lights are blinking. This however means that 
 
 # Functions
 ## Examples
+Add class object interface for PS3 controller as in [link](https://stackoverflow.com/questions/62568024/pygame-raspberrypi-3b-with-a-ps3-controller)
+
 
 Get the PS3 controller battery level:
 ```bash
