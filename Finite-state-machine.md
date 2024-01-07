@@ -1,5 +1,5 @@
 # Links
-[link](https://arduino.stackexchange.com/questions/63488/wanted-to-control-2-servos-with-serial-read/63491#63491)
+[Visualisation example](https://arduino.stackexchange.com/questions/63488/wanted-to-control-2-servos-with-serial-read/63491#63491)
 
 # Example Arduino
 
