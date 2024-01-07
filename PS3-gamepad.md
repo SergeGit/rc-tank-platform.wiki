@@ -7,7 +7,7 @@ Setting up PS3 Six-Axis controller
 https://pythonhosted.org/triangula/sixaxis.html
 https://pimylifeup.com/raspberry-pi-playstation-controllers/
 
-# PS3 SixAxis controller 
+# Bluetooth - PS3 SixAxis controller 
 ## Installation
 You’ll need to install some packages on your Pi first, and enable the bluetooth services:
 ```bash
