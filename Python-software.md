@@ -1,8 +1,10 @@
 # Code
-**main.py**
-```python
+# This is the main function of project
+
+from test import tekstfunction
+
 if __name__ == "__main__":
-    main()
+    tekstfunction()
 ```
 
 **function.py**
