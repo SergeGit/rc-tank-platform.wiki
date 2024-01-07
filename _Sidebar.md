@@ -20,6 +20,7 @@ Tank functions:
 * [[I2C communication|I2C communication]]
 
 Automation:
+* [[Software structure | Python software]]
 * [[PS3 controller |PS3 gamepad]]
 * [[Auto mode |link]]
 * [[Computer vision |link]]
