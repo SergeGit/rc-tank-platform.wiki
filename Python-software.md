@@ -3,7 +3,8 @@
 ```python
 # This is the main function of project
 
-from test import tekstfunction
+from test import tekstfunction, tekstmain # from test.py import functions
+#from test import *
 
 if __name__ == "__main__":
     tekstfunction()
