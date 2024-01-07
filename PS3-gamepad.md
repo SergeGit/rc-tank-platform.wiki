@@ -5,7 +5,9 @@ https://github.com/CS326-PiTank/pitank/blob/main/controller.py
 https://gist.github.com/effedebe/6cae2a5849923fb373ab749594b9ed50
 
 # Layout
-[Layout](https://wiki.ros.org/ps3joy)
+* [Layout](https://wiki.ros.org/ps3joy)
+* [Button mapping](https://github.com/balthisar/cncjs-pendant-gamepad)
+
 
 ```cpp
 // note on plain values:
@@ -52,7 +54,32 @@ https://gist.github.com/effedebe/6cae2a5849923fb373ab749594b9ed50
 #define PS3_AXIS_ACCELEROMETER_UP        18
 #define PS3_AXIS_GYRO_YAW                19
 ```
+```python
+self.a_joystick_left_x = button_analog[0]
+self.a_joystick_left_y = button_analog[1]
+self.a_joystick_right_x = button_analog[3]
+self.a_joystick_right_y = button_analog[4]
+self.a_joystick_L2 = button_analog[2]
+self.a_joystick_R2 = button_analog[5]
 
+self.cross = button_state[0]
+self.circle = button_state[1]
+self.triangle = button_state[2]
+self.square = button_state[3]
+self.l1 = button_state[4]
+self.r1 = button_state[5]
+self.l2 = button_state[6]
+self.r2 = button_state[7]
+self.select = button_state[8]
+self.start = button_state[9]
+self.ps = button_state[10]
+self.l3 = button_state[11]
+self.r3 = button_state[12]
+self.up = button_state[13]
+self.down = button_state[14]
+self.left = button_state[15]
+self.right = button_state[16]
+```
 # Set up 
 Setting up PS3 Six-Axis controller
 https://pythonhosted.org/triangula/sixaxis.html
