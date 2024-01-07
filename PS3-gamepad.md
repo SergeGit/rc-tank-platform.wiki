@@ -1,14 +1,65 @@
 # Links 
+* [PS4 controller](https://github.com/frankyrumple/pitank/blob/main/pitank.py) and [module](https://pypi.org/project/pyPS4Controller/)
+
 https://github.com/CS326-PiTank/pitank/blob/main/controller.py
 https://gist.github.com/effedebe/6cae2a5849923fb373ab749594b9ed50
+
+# Layout
+[Layout](https://wiki.ros.org/ps3joy)
+
+```cpp
+// note on plain values:
+// buttons are either 0 or 1
+// button axes go from 0 to -1
+// stick axes go from 0 to +/-1
+
+#define PS3_BUTTON_SELECT            0
+#define PS3_BUTTON_STICK_LEFT        1
+#define PS3_BUTTON_STICK_RIGHT       2
+#define PS3_BUTTON_START             3
+#define PS3_BUTTON_CROSS_UP          4
+#define PS3_BUTTON_CROSS_RIGHT       5
+#define PS3_BUTTON_CROSS_DOWN        6
+#define PS3_BUTTON_CROSS_LEFT        7
+#define PS3_BUTTON_REAR_LEFT_2       8
+#define PS3_BUTTON_REAR_RIGHT_2      9
+#define PS3_BUTTON_REAR_LEFT_1       10
+#define PS3_BUTTON_REAR_RIGHT_1      11
+#define PS3_BUTTON_ACTION_TRIANGLE   12
+#define PS3_BUTTON_ACTION_CIRCLE     13
+#define PS3_BUTTON_ACTION_CROSS      14
+#define PS3_BUTTON_ACTION_SQUARE     15
+#define PS3_BUTTON_PAIRING           16
+
+#define PS3_AXIS_STICK_LEFT_LEFTWARDS    0
+#define PS3_AXIS_STICK_LEFT_UPWARDS      1
+#define PS3_AXIS_STICK_RIGHT_LEFTWARDS   2
+#define PS3_AXIS_STICK_RIGHT_UPWARDS     3
+#define PS3_AXIS_BUTTON_CROSS_UP         4
+#define PS3_AXIS_BUTTON_CROSS_RIGHT      5
+#define PS3_AXIS_BUTTON_CROSS_DOWN       6
+#define PS3_AXIS_BUTTON_CROSS_LEFT       7
+#define PS3_AXIS_BUTTON_REAR_LEFT_2      8
+#define PS3_AXIS_BUTTON_REAR_RIGHT_2     9
+#define PS3_AXIS_BUTTON_REAR_LEFT_1      10
+#define PS3_AXIS_BUTTON_REAR_RIGHT_1     11
+#define PS3_AXIS_BUTTON_ACTION_TRIANGLE  12
+#define PS3_AXIS_BUTTON_ACTION_CIRCLE    13
+#define PS3_AXIS_BUTTON_ACTION_CROSS     14
+#define PS3_AXIS_BUTTON_ACTION_SQUARE    15
+#define PS3_AXIS_ACCELEROMETER_LEFT      16
+#define PS3_AXIS_ACCELEROMETER_FORWARD   17
+#define PS3_AXIS_ACCELEROMETER_UP        18
+#define PS3_AXIS_GYRO_YAW                19
+```
 
 # Set up 
 Setting up PS3 Six-Axis controller
 https://pythonhosted.org/triangula/sixaxis.html
 https://pimylifeup.com/raspberry-pi-playstation-controllers/
 
-# Bluetooth - PS3 SixAxis controller 
-## Installation
+## Bluetooth - PS3 SixAxis controller 
+### Installation
 You’ll need to install some packages on your Pi first, and enable the bluetooth services:
 ```bash
 pi@piTank ~ $ sudo apt-get install bluetooth libbluetooth3 libusb-dev
@@ -20,7 +71,7 @@ pi@piTank ~ $ sudo usermod -G bluetooth -a pi
 ```
 You must now **power cycle** your Pi. Pull the power, wait a few seconds and reconnect. 
 
-## Pairing
+### Pairing
 Get and build the command line pairing tool:
 ```bash
 pi@piTank ~ $ wget http://www.pabr.org/sixlinux/sixpair.c
@@ -80,7 +131,64 @@ mice
 
 If a new device has appeared here then congratulations, you have successfully paired your dongle and SixAxis controller. This will persist across reboots, so from now on you can just connect by pressing the PS button on the controller. Pressing and holding this button will shut the controller down - at the moment there’s no timeout so be sure to turn the controller off when you’re not going to be using it for a while.
 
+## Wired PS3 controller
+Connecting the PS3 controller to the Raspberry Pi has it charging the PS3 controller. The controller is already detected and can be seen in the devices as: 
+```bash
+pi@piTank:~/code/PS3control $ ls /dev/input
+by-id  by-path  event0  event1  js0  mice
+```
+
+While charging, the PS3 controller lights are blinking. This however means that the controller is not connected. Pressing the `PS3`button should see the controller light `1` stay on. The controller will have events available.
+
+# Functions
+## Examples
+
+Get the PS3 controller battery level:
+```bash
+pi@piTank:~ $ cat "/sys/class/power_supply/sony_controller_battery_00:06:f7:4f:f2:b1/capacity"
+100
+```
 # Code
+**testcontroller.py**
+```python
+import pygame
+import sys
+import os
+
+os.environ["SDL_AUDIODRIVER"] = "dsp"
+os.environ["DISPLAY"] = ":0"                 #Headerless setup
+
+def main():
+    pygame.init()
+    pygame.joystick.init()
+
+    try:
+        joystick = pygame.joystick.Joystick(0)
+        joystick.init()
+        print(f"Initialized Joystick: {joystick.get_name()}")
+
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+
+                if event.type == pygame.JOYBUTTONDOWN:
+                    print(f"Button {event.button} pressed")
+
+#                if event.type == pygame.JOYBUTTONUP:
+#                    print(f"Button {event.button} released")
+
+    except KeyboardInterrupt:
+        print("Program terminated by user.")
+
+    finally:
+        pygame.quit()
+
+if __name__ == "__main__":
+    main()
+```
+
 **controller.py**
 ```python
 
