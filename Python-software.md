@@ -1,4 +1,5 @@
 # Code
+```python
 # This is the main function of project
 
 from test import tekstfunction
