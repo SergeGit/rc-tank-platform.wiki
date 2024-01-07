@@ -41,14 +41,15 @@ pi@piTank ~ $ bluetoothctl
 [NEW] Controller 5C:F3:70:66:5C:E2 raspberrypi [default]
 ... (other messages may appear here if you have other bluetooth hardware)
 ```
-
-Now re-connect controller with the USB cable. You should see messages in the terminal indicating that something has connected.
-
-Type `devices` in the terminal. You will see a list of possible devices, including at least your SixAxis controller. You need to take note of the MAC address of the controller for the next step:
-pi@piTank:~ $ bluetoothctl
+```bash
+pi@piTank:~ $ sudo bluetoothctl
 Agent registered
 [CHG] Device 00:06:F7:4F:F2:B1 UUIDs: 00001124-0000-1000-8000-00805f9b34fb
 [CHG] Device 00:06:F7:4F:F2:B1 UUIDs: 00001200-0000-1000-8000-00805f9b34fb
+```
+Now re-connect controller with the USB cable. You should see messages in the terminal indicating that something has connected.
+
+Type `devices` in the terminal. You will see a list of possible devices, including at least your SixAxis controller. You need to take note of the MAC address of the controller for the next step:
 
 ```bash
 [bluetooth]# devices
@@ -56,6 +57,8 @@ Device 00:06:F7:4F:F2:B1 Sony PLAYSTATION(R)3 Controller
 ```
 Type `agent on` and then `Trust MAC`, replacing MAC with the MAC address you noted in the previous step (they won’t be the same as mine!). Quit the tool once you’re done.
 ```bash
+[bluetooth]# discoverable on
+Changing discoverable on succeeded
 [bluetooth]# agent on
 Agent registered
 [bluetooth]# trust 00:06:F7:4F:F2:B1
@@ -65,14 +68,16 @@ Changing 00:06:F7:4F:F2:B1 trust succeeded
 Disconnect your controller, you should now be able to connect wirelessly. To check this, first list everything in `/dev/input`:
 ```bash
 pi@raspberrypi ~ $ ls /dev/input
-by-id  by-path  event0  event1  event2  event3  event5  mice  mouse0
+mice
 ```
 Now press the PS button, the lights on the front of the controller should flash for a couple of seconds then stop, leaving a single light on. If you now look again at the contents of `/dev/input` you should see a new device, probably called something like `js0`:
-```bahs
+```bash
 pi@raspberrypi ~ $ ls /dev/input
-by-id    event0  event2  event4  js0   mouse0
-by-path  event1  event3  event5  mice
+mice
 ```
+> This step is not working on the `Raspberry Pi Zero W`
+
+
 If a new device has appeared here then congratulations, you have successfully paired your dongle and SixAxis controller. This will persist across reboots, so from now on you can just connect by pressing the PS button on the controller. Pressing and holding this button will shut the controller down - at the moment there’s no timeout so be sure to turn the controller off when you’re not going to be using it for a while.
 
 # Code
