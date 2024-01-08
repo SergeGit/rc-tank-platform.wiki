@@ -4,6 +4,8 @@
 
 
 # Webserver
+**Example Google BARD**
+
 To implement a Python web server with Flask and Raspberry Pi to visualize information of an RC tank, follow these steps:
 
 1. Install Flask and Dependencies
