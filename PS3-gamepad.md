@@ -4,6 +4,15 @@
 - [ ] Update the PS class object to similar as [previous](https://github.com/SergeGit/rc-tank-platform/blob/main/Testing/Python/PS3Controller/ps3_lib.py)
 - [ ] Add Threading to PS3 control as show in this [example](https://github.com/CS326-PiTank/pitank/blob/main/Stream_publisher.py)
 
+```
+**ChatGPT**
+Joystick Initialization:
+The code waits for the joystick to connect in the __init__ method. It might be better to move this logic to a separate function and call it when needed, allowing you to handle joystick reconnections if they occur.
+
+Consider Threaded Approach:
+If you want to implement more complex logic or need to run multiple tasks concurrently (e.g., joystick reading and turret control), you might consider using threads. Pygame can sometimes be blocking, and threading can help with responsiveness.
+```
+
 # Links 
 * [PS4 controller](https://github.com/frankyrumple/pitank/blob/main/pitank.py) and [module](https://pypi.org/project/pyPS4Controller/)
 
