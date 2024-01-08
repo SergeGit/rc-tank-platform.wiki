@@ -27,4 +27,4 @@ This is the project wiki explaining the work done on an RC controlled tank with 
 
 - [ ] **State machine**  
   - [ ] **Python** (Off | No control | Local control | Remote control | Auto mode | Auto fire | Aim assistance)
-  - [ ] **Arduino**
+  - [ ] **Arduino** (Deep sleep mode | Backup power | Normal power) 
