@@ -1,4 +1,6 @@
 # TODO
+
+- [ ] Follow instructions of PS3 install according to [this](https://pimylifeup.com/raspberry-pi-playstation-controllers/) link
 - [ ] Update the PS class object to similar as [previous](https://github.com/SergeGit/rc-tank-platform/blob/main/Testing/Python/PS3Controller/ps3_lib.py)
 - [ ] Add Threading to PS3 control as show in this [example](https://github.com/CS326-PiTank/pitank/blob/main/Stream_publisher.py)
 
