@@ -8,3 +8,23 @@ This is the project wiki explaining the work done on an RC controlled tank with 
 [[Mechanical configuration|Mechanical configuration]]
 
 # Software
+
+# Progress
+- [ ] **PS3 controller** (40%)
+- [ ] **Gamepad control** 
+  - [ ] **I<sup>2</sup>C communication**
+  - [ ] **Track control**
+  - [ ] **Turret rotation control** 
+- [ ] **Slipring installation**
+- [ ] **Gamepad control**
+  - [ ] **Turret elevation**
+  - [ ] **Fire control** 
+  - [ ] **Light control** (Laser installation | IR test)
+
+- [ ] **Computer vision**
+  - [ ] **Stream**
+  - [ ] **Auto aim** 
+
+- [ ] **State machine**  
+  - [ ] **Python** (Off | No control | Local control | Remote control | Auto mode | Auto fire | Aim assistance)
+  - [ ] **Arduino**
