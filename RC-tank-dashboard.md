@@ -8,27 +8,21 @@
 
 To implement a Python web server with Flask and Raspberry Pi to visualize information of an RC tank, follow these steps:
 
-1. Install Flask and Dependencies
-
-Install Flask and any necessary dependencies using pip:
-
+1. Install Flask and Dependencies  
+Install Flask and any necessary dependencies using pip:  
 ```Bash
 pip install Flask pyserial
 ```
-2. Connect to the RC Tank
-
-Use a serial communication library like pyserial to establish a connection to the RC tank's controller. This will allow you to read data from the tank's sensors and send commands to control its movement.
-
+2. Connect to the RC Tank  
+Use a serial communication library like pyserial to establish a connection to the RC tank's controller. This will allow you to read data from the tank's sensors and send commands to control its movement.  
 ```Python
 import serial
 
 # Open the serial port to communicate with the RC tank's controller
 ser = serial.Serial('/dev/ttyUSB0', 9600)
 ```` 
-3. Create the Flask Web Server
-
-Initialize the Flask application and define routes to handle incoming requests from the web browser. These routes will retrieve data from the RC tank and send it to the browser for visualization.
-
+3. Create the Flask Web Server  
+Initialize the Flask application and define routes to handle incoming requests from the web browser. These routes will retrieve data from the RC tank and send it to the browser for visualization.  
 ```Python
 from flask import Flask, render_template, request
 
@@ -62,18 +56,14 @@ def set_speed():
     return 'Speed command sent successfully'
 ```
 4. Run the Web Server
-
-Run the Flask web server to make it listen for incoming requests. You can access the web server from any device connected to the same network as the Raspberry Pi.
-
+Run the Flask web server to make it listen for incoming requests. You can access the web server from any device connected to the same network as the Raspberry Pi.  
 ```Bash
 python server.py
 ```
-5. Create the Visualization Page
-
+5. Create the Visualization Page  
 Create an HTML page to display the received tank information, such as speed, heading, and battery level. Use JavaScript to make the page interactive and allow the user to control the tank's speed.
 
-6. Connect the Web Page and the Web Server
-
-Modify the HTML page to send speed commands to the web server using AJAX or other JavaScript methods. The web server will then handle these commands and send them to the RC tank's controller accordingly.
+6. Connect the Web Page and the Web Server  
+Modify the HTML page to send speed commands to the web server using AJAX or other JavaScript methods. The web server will then handle these commands and send them to the RC tank's controller accordingly.  
 
 This basic framework provides a starting point for implementing a web server to visualize the information of an RC tank using Flask and Raspberry Pi. You can further enhance the functionality by adding more sensors, integrating maps for displaying the tank's position, and implementing more interactive features.
