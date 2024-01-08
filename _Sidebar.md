@@ -30,7 +30,7 @@ Automation:
 * [[Control states |Finite state machine]]
 
 Visualisation:
-* [[Dashboard|link]]
+* [[Dashboard|RC tank dashboard]]
 
 
 
