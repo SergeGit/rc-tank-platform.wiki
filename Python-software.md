@@ -1,3 +1,5 @@
+Auto start of program, maybe as: [Shell link](https://www.instructables.com/Remote-Raspberry-Pi-Robot-PS3-Controller-Fablab-Ne/)
+
 # Code
 **main.py**
 ```python
