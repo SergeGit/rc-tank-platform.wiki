@@ -23,7 +23,7 @@ Automation:
 * [[Software structure | Python software]]
 * [[PS3 controller |PS3 gamepad]]
 * [[Auto mode |link]]
-* [[Computer vision |link]]
+* [[Computer vision | Computer vision]]
 * [[Object detection|link]] with auto-aim
 * [[Auto aim| Auto aim control]]
 * [[Deep sleep mode |link]]
