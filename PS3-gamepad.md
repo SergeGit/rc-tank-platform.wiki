@@ -390,7 +390,7 @@ def main():
 
                 print(f"Right joystick: ({Track_X},{Track_Y})")
 
-
+            # --------- FUNCTIONS-----------
             # Auto mode
             if p.select and p.up:  # Enable auto mode
                 AutomaticMode = True
@@ -444,7 +444,7 @@ def main():
 
             string_Turret = "<Turret," + str(Turret_X * 100) + "," + str(Turret_Y * 100) + ">"
 
-            time.sleep(0.05) # Introduce a delay for loop rate
+            time.sleep(0.01) # Introduce a delay for loop rate
 
     except KeyboardInterrupt:
         # CTRL+C exit on keyboard interrupt
@@ -454,7 +454,7 @@ def main():
     finally:
         print("End of the line")
         pygame.quit()
-        # sys.exit()
+        sys.exit() # Add sys.exit() to ensure proper exit
 
 if __name__ == "__main__":
     main()
