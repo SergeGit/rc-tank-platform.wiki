@@ -1,3 +1,7 @@
+# TODO
+- [ ] Update the PS class object to similar as [previous](https://github.com/SergeGit/rc-tank-platform/blob/main/Testing/Python/PS3Controller/ps3_lib.py)
+- [ ] Add Threading to PS3 control as show in this [example](https://github.com/CS326-PiTank/pitank/blob/main/Stream_publisher.py)
+
 # Links 
 * [PS4 controller](https://github.com/frankyrumple/pitank/blob/main/pitank.py) and [module](https://pypi.org/project/pyPS4Controller/)
 
@@ -138,7 +142,7 @@ pi@piTank:~ $ cat "/sys/class/power_supply/sony_controller_battery_00:06:f7:4f:f
 100
 ```
 # Code
-**testcontroller.py**
+**Test1_ButtonpressController.py**
 ```python
 import pygame
 import sys
@@ -177,6 +181,66 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+**Test2_ClassController.py**
+```python
+import pygame
+import sys
+import os
+
+os.environ["SDL_AUDIODRIVER"] = "dsp"
+os.environ["DISPLAY"] = ":0"                 #Headerless setup
+
+class Controller:
+    """ Class to interface with a Joystick """
+    def __init__( self, joy_index=0 ):
+        pygame.joystick.init()
+        self.joystick = pygame.joystick.Joystick( joy_index )
+        self.joystick.init()
+        print(f"Initialized Joystick: {self.joystick.get_name()}") # added serge
+
+    def getAxisValue( self, axis ):
+        value = self.joystick.get_axis( axis )
+        return value
+
+    def getButtonPress( self, button ):
+        value = self.joystick.get_button( button)
+        return value
+
+def main():
+    pygame.init() # This can be added to a pygame controller function
+
+    try:
+        # Talk to joystick
+        gamepad = Controller()
+
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+
+                if event.type == pygame.JOYBUTTONDOWN:
+                    print(f"Button {event.button} pressed")
+                    # Query pressed button
+                    val_button = gamepad.getButtonPress(0) # 0 = X |
+                    print("Button values: " + str(val_button))
+
+            # Query the joystick
+            val_axis = gamepad.getAxisValue(0)
+            print("Joystick Axis: " + str(val_axis))
+
+    except KeyboardInterrupt:
+        print("Program terminated by user.")
+
+    finally:
+        pygame.quit()
+
+if __name__ == "__main__":
+    main()
+```
+**Test3_ThreadingController.py**
+https://github.com/CS326-PiTank/pitank/blob/main/controller.py
 
 **controller.py**
 ```python
