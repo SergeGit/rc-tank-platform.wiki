@@ -60,7 +60,7 @@ Pin Number | Pin Name | Description | Alternative Functions
 24 | A5 | Analog Input 5 | I2C (SCL)
 25 | A6 | Analog Input 6 |  
 26 | A7 | Analog Input 7 |  
-27 | 5V | +5V Output from regulator or +5V regulated Input |  
+27 | 5V | +5V Input / Output (regulated) |  
 28 | RST | Reset (Active LOW) |  
 29 | GND | Ground |  
 30 | VIN | Unregulated Supply |  
@@ -115,17 +115,17 @@ The following wiring is used for the functions of the tank
 |16 | D13 | Digital IO Pin 13 | **Fire ctrl** Fire status | Slip ring
 |17 | 3V3 | Power |  
 |18 | AREF | Analog Reference |  
-|19 | A0 | Analog Pin 0 | Relay control (digital) | Power board
-|20 | A1 | Analog Pin 1 | Battery measurement | Power board
+|19 | A0 | Analog Pin 0 | **Relay control** (digital) | Power board
+|20 | A1 | Analog Pin 1 | **Battery measurement** | Power board
 |21 | A2 | Analog Pin 2 |  
 |22 | A3 | Analog Pin 3 |  
-|23 | A4 | Analog Pin 4 | I2C (SDA) | Slip ring
-|24 | A5 | Analog Pin 5 | I2C (SCL) | Slip ring
+|23 | A4 | Analog Pin 4 | **I2C** (SDA) | Slip ring
+|24 | A5 | Analog Pin 5 | **I2C** (SCL) | Slip ring
 |25 | A6 | Analog Pin 6 |  
 |26 | A7 | Analog Pin 7 |  
-|27 | 5V | +5V Input / Output (regulated) |  UBEC: +5V regulated
+|27 | 5V | +5V Input / Output (regulated) |  **UBEC** +5V regulated
 |28 | RST | Reset (Active LOW) |  
-|29 | GND | Ground | UBEC: GND 
+|29 | GND | Ground | **UBEC** GND 
 |30 | VIN | Unregulated Supply |  
 
 
