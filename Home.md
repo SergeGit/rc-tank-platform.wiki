@@ -10,7 +10,7 @@ This is the project wiki explaining the work done on an RC controlled tank with 
 # Software
 
 # Progress
-- [ ] **PS3 controller** (40%)
+- [ ] **PS3 controller** (70%)
 - [ ] **Gamepad control** 
   - [ ] **I<sup>2</sup>C communication**
   - [ ] **Track control**
