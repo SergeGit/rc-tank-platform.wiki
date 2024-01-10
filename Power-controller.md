@@ -97,22 +97,22 @@ The following wiring is used for the functions of the tank
 
 |Pin Number | Pin Name | Description | RC Tank Functions | Location
 |-- | -- | -- | -- | --
-|1 | TX / D1 | Digital IO Pin 1 Serial TX Pin | Generally used as TX
-|2 | RX / D0 | Digital IO Pin 0 Serial RX Pin | Generally used as RX
+|1 | TX / D1 | Digital IO Pin 1 Serial TX Pin | 
+|2 | RX / D0 | Digital IO Pin 0 Serial RX Pin | 
 |3 | RST | Reset (Active LOW) |  
 |4 | GND | Ground |  
-|5 | D2 | Digital IO Pin 2 | Turret rotation: In1 
-|6 | D3 | Digital IO Pin 3 | Track ctrl: PWM M1A - Track L
-|7 | D4 | Digital IO Pin 4 | Turret rotation: In2
-|8 | D5 | Digital IO Pin 5 | Turret rotation: PWM ENA
-|9 | D6 | Digital IO Pin 6 | Turret elevation: PWM ENB 
-|10 | D7 | Digital IO Pin 7 | Turret elevation: In3 
-|11 | D8 | Digital IO Pin 8 | Turret elevation: In4
-|12 | D9 | Digital IO Pin 9 | Track ctrl: PWM M1B - Track L
-|13 | D10 | Digital IO Pin 10 | Track ctrl: PWM M2A - Track R
-|14 | D11 | Digital IO Pin 11 | Track ctrl: PWM M2B - Track R
-|15 | D12 | Digital IO Pin 12 | Fire ctrl: Fire cmd
-|16 | D13 | Digital IO Pin 13 | Fire ctrl: Fire status | Slip ring
+|5 | D2 | Digital IO Pin 2 | **Turret rotation** In1 
+|6 | D3 | Digital IO Pin 3 | **Track L ctrl** PWM M1A
+|7 | D4 | Digital IO Pin 4 | **Turret rotation** In2
+|8 | D5 | Digital IO Pin 5 | **Turret rotation** PWM ENA
+|9 | D6 | Digital IO Pin 6 | **Turret elevation** PWM ENB 
+|10 | D7 | Digital IO Pin 7 | **Turret elevation** In3 
+|11 | D8 | Digital IO Pin 8 | **Turret elevation** In4
+|12 | D9 | Digital IO Pin 9 | **Track L ctrl** PWM M1B
+|13 | D10 | Digital IO Pin 10 | **Track R ctrl** PWM M2A
+|14 | D11 | Digital IO Pin 11 | **Track R ctrl** PWM M2B
+|15 | D12 | Digital IO Pin 12 | **Fire ctrl** Fire cmd | Slip ring
+|16 | D13 | Digital IO Pin 13 | **Fire ctrl** Fire status | Slip ring
 |17 | 3V3 | Power |  
 |18 | AREF | Analog Reference |  
 |19 | A0 | Analog Pin 0 | Relay control (digital) | Power board
