@@ -123,7 +123,7 @@ The following wiring is used for the functions of the tank
 |24 | A5 | Analog Pin 5 | I2C (SCL) | Slip ring
 |25 | A6 | Analog Pin 6 |  
 |26 | A7 | Analog Pin 7 |  
-|27 | 5V | +5V Output from regulator / +5V regulated Input |  UBEC: +5V regulated
+|27 | 5V | +5V Input / Output (regulated) |  UBEC: +5V regulated
 |28 | RST | Reset (Active LOW) |  
 |29 | GND | Ground | UBEC: GND 
 |30 | VIN | Unregulated Supply |  
