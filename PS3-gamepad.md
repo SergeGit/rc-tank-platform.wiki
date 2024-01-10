@@ -153,47 +153,13 @@ pi@piTank:~ $ cat "/sys/class/power_supply/sony_controller_battery_00:06:f7:4f:f
 100
 ```
 # Code
-**Test1_ButtonpressController.py**
-```python
-import pygame
-import sys
-import os
-
-os.environ["SDL_AUDIODRIVER"] = "dsp"
-os.environ["DISPLAY"] = ":0"                 #Headerless setup
-
-def main():
-    pygame.init()
-    pygame.joystick.init()
-
-    try:
-        joystick = pygame.joystick.Joystick(0)
-        joystick.init()
-        print(f"Initialized Joystick: {joystick.get_name()}")
-
-        while True:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    pygame.quit()
-                    sys.exit()
-
-                if event.type == pygame.JOYBUTTONDOWN:
-                    print(f"Button {event.button} pressed")
-
-#                if event.type == pygame.JOYBUTTONUP:
-#                    print(f"Button {event.button} released")
-
-    except KeyboardInterrupt:
-        print("Program terminated by user.")
-
-    finally:
-        pygame.quit()
-
-if __name__ == "__main__":
-    main()
+Copy from Raspberry pi using `scp`
+```bash
+$ scp pi@192.168.5.114:/home/pi/code/PS3control/Test4_ClassController.py C:\Users\Gebruiker\Desktop
 ```
+In this ClassController.py, the controller update on reconnect is not working as it should yet.
 
-**Test2_ClassController.py**
+**ClassController.py**
 ```python
 #!/usr/bin/env python
 ########################################################################
@@ -202,7 +168,7 @@ if __name__ == "__main__":
 # History
 # ------------------------------------------------
 # Author        Date            Comments
-# Serge B       07 Aug 20       Initial Authoring
+# Serge B       10 Jan 2024     Initial Authoring
 #
 # Dependencies- pygame
 # Pairing the controller using bluetooth
@@ -229,11 +195,13 @@ class Controller:
         os.environ["DISPLAY"] = ":0"        # For headerless operation
         os.environ["SDL_AUDIODRIVER"] = "dsp"
 
-        pygame.joystick.init()              # Initialize pygame
+    def initialize_joystick(self):
+        pygame.joystick.quit()  # Clean up resources
+        pygame.joystick.init()
 
         # Wait for joystick to connect
         while pygame.joystick.get_count() == 0:
-            print("waiting for joystick count = %i" % pygame.joystick.get_count())
+            print("Waiting for joystick count = %i" % pygame.joystick.get_count())
             time.sleep(10)
             pygame.joystick.quit()
             pygame.joystick.init()
@@ -242,13 +210,12 @@ class Controller:
         self.joystick = pygame.joystick.Joystick(0)     # Assume joystick always first
         self.joystick.init()                            # Initialize joystick
         print(f"Initialized Joystick: {self.joystick.get_name()}")
-
         # Print information on connected joystick
         self.numaxes = self.joystick.get_numaxes()
         self.numbuttons = self.joystick.get_numbuttons()
-        print("joystick count: " + str(self.joystick_count))
-        print("number axes: " + str(self.numaxes))
-        print("number buttons: " + str(self.numbuttons))
+        print("Joystick count:", self.joystick_count)
+        print("Number of axes:", self.numaxes)
+        print("Number of buttons:", self.numbuttons)
         # count of joysticks=1, axes=27, buttons=19 for DualShock 3
 
     # Update button values
@@ -264,8 +231,8 @@ class Controller:
         self.a_joystick_left_y = button_analog[1]   # Joystick L - y direction      - Turret rotation
         self.a_joystick_right_x = button_analog[3]  # Joystick R - x direction      - Track FWD direction
         self.a_joystick_right_y = button_analog[4]  # Joystick R - y direction      - Track L-R direction
-        self.a_joystick_L2 = button_analog[2]       # Trigger L2                    - Acceleration Forward
-        self.a_joystick_R2 = button_analog[5]       # Trigger R2                    - Acceleration Reverse
+        self.a_trigger_l2 = button_analog[2]        # Trigger L2                    - Acceleration Forward
+        self.a_trigger_r2 = button_analog[5]        # Trigger R2                    - Acceleration Reverse
 
 
         # Read digital values
@@ -292,9 +259,7 @@ class Controller:
         self.right = button_state[16]
 
         # refresh
-        pygame.event.get()  #what does this do
-        # return button_analog, button_state
-        return button_analog
+        pygame.event.get()
 
     def getAxisValue( self, axis ):
         value = self.joystick.get_axis( axis )
@@ -321,11 +286,14 @@ def main():
 
     try:
         # Talk to joystick
-        p = Controller()    # Create a PS3 object
+        p = Controller()    # Create a PS3 
+        p.initialize_joystick()  # Initialize the joystick
+
 
         print("Press [ESC] or Press PS3 O button to quit")
         # Loop indefinitely
         while True:
+            # pygame.event.get()  # Handle events
             p.update()  # Read the ps3 values
 
             # Button test
@@ -356,15 +324,15 @@ def main():
 
             if p.l1:  # If L1 is pressed
                 print("Button L1")
-            elif p.l2:  # If L2 is pressed
-                print("Button L2")
+            #elif p.l2:  # If L2 is pressed
+            #    print("Button L2")
             elif p.l3:  # If L3 is pressed
                 print("Button L3")
 
             if p.r1:  # If R1 is pressed
                 print("Button R1")
-            elif p.r2:  # If R2 is pressed
-                print("Button R2")
+            #elif p.r2:  # If R2 is pressed
+            #    print("Button R2")
             elif p.r3:  # If R3 is pressed
                 print("Button R3")
 
@@ -399,6 +367,17 @@ def main():
 
                 print(f"Right joystick: ({Track_X},{Track_Y})")
 
+            # Left trigger
+            if p.l2:
+                print("L2 pressed")
+                Trigger_L = p.a_trigger_l2
+                print(f"Trigger Left: {Trigger_L}")
+            # Right trigger
+            if p.r2:
+                print("R2 pressed")
+                Trigger_R = p.a_trigger_r2
+                print(f"Trigger Right: {Trigger_R}")
+
             # --------- FUNCTIONS-----------
             # Auto mode
             if p.select and p.up:  # Enable auto mode
@@ -427,15 +406,15 @@ def main():
                 #             print (remap(p.a_joystick_L2, -1, 1, 0, 1))
                 #             print ("+ LR: ")
                 #             print (p.a_joystick_right_x)
-                Track_X = p.a_joystick_right_x
-                Track_Y = remap(p.a_joystick_L2, -1, 1, 0, 1)
+                Track_X = -p.a_trigger_l2
+                Track_Y = remap(p.a_joystick_right_y, -1, 1, 0, 1)
             elif p.r2:
                 #             print ("Forward: ")
                 #             print (remap(p.a_joystick_R2, -1, 1, 0, 1))
                 #             print ("+ LR: ")
                 #             print (p.a_joystick_right_x)
-                Track_X = p.a_joystick_right_x
-                Track_Y = -remap(p.a_joystick_R2, -1, 1, 0, 1)
+                Track_X = p.a_trigger_r2
+                Track_Y = -remap(p.a_joystick_right_y, -1, 1, 0, 1)
 
             string_Track = "<Track," + str(Track_X * 100) + "," + str(Track_Y * 100) + ">"
 
@@ -453,7 +432,7 @@ def main():
 
             string_Turret = "<Turret," + str(Turret_X * 100) + "," + str(Turret_Y * 100) + ">"
 
-            time.sleep(0.01) # Introduce a delay for loop rate
+            time.sleep(0.05) # Introduce a delay for loop rate
 
     except KeyboardInterrupt:
         # CTRL+C exit on keyboard interrupt
@@ -467,7 +446,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 ```
+
+
 **Test3_ThreadingController.py**
 https://github.com/CS326-PiTank/pitank/blob/main/controller.py
 
