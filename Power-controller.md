@@ -117,12 +117,12 @@ The following wiring is used for the functions of the tank
 |18 | AREF | Analog Reference |  
 |19 | A0 | Analog Pin 0 | **Relay control** (digital) | Power board
 |20 | A1 | Analog Pin 1 | **Battery measurement** | Power board
-|21 | A2 | Analog Pin 2 |  
+|21 | A2 | Analog Pin 2 | **Laser LED** (digital) | Slip ring 
 |22 | A3 | Analog Pin 3 |  
 |23 | A4 | Analog Pin 4 | **I2C** (SDA) | Slip ring
 |24 | A5 | Analog Pin 5 | **I2C** (SCL) | Slip ring
-|25 | A6 | Analog Pin 6 |  
-|26 | A7 | Analog Pin 7 |  
+|25 | A6 | Analog Pin 6 | **Lights** front (digital) 
+|26 | A7 | Analog Pin 7 | **Lights** back (digital) 
 |27 | 5V | +5V Input / Output (regulated) |  **UBEC** +5V regulated
 |28 | RST | Reset (Active LOW) |  
 |29 | GND | Ground | **UBEC** GND 
