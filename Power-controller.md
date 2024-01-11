@@ -121,7 +121,7 @@ The following wiring is used for the functions of the tank
 |22 | A3 | Analog Pin 3 | **Laser LED** (digital) | **Slip ring** 
 |23 | A4 | Analog Pin 4 | **I2C** (SDA) | **Slip ring**
 |24 | A5 | Analog Pin 5 | **I2C** (SCL) | **Slip ring**
-|25 | A6 | Analog Pin 6 | **Lights** front (digital) | **Slip ring** 
+|25 | A6 | Analog Pin 6 | spare | **Slip ring** 
 |26 | A7 | Analog Pin 7 | **Lights** back (digital) 
 |27 | 5V | +5V Input / Output (regulated) |  **UBEC** +5V regulated
 |28 | RST | Reset (Active LOW) |  
