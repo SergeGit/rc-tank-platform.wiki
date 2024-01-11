@@ -111,17 +111,17 @@ The following wiring is used for the functions of the tank
 |12 | D9 | Digital IO Pin 9 | **Track L ctrl** PWM M1B
 |13 | D10 | Digital IO Pin 10 | **Track R ctrl** PWM M2A
 |14 | D11 | Digital IO Pin 11 | **Track R ctrl** PWM M2B
-|15 | D12 | Digital IO Pin 12 | **Fire ctrl** Fire cmd | Slip ring
-|16 | D13 | Digital IO Pin 13 | **Fire ctrl** Fire status | Slip ring
+|15 | D12 | Digital IO Pin 12 | **Fire ctrl** Fire cmd | ~Slip ring~
+|16 | D13 | Digital IO Pin 13 | **Fire ctrl** Fire status | **Slip ring**
 |17 | 3V3 | Power |  
 |18 | AREF | Analog Reference |  
 |19 | A0 | Analog Pin 0 | **Relay control** (digital) | Power board
 |20 | A1 | Analog Pin 1 | **Battery measurement** | Power board
-|21 | A2 | Analog Pin 2 | **Laser LED** (digital) | Slip ring 
-|22 | A3 | Analog Pin 3 |  
-|23 | A4 | Analog Pin 4 | **I2C** (SDA) | Slip ring
-|24 | A5 | Analog Pin 5 | **I2C** (SCL) | Slip ring
-|25 | A6 | Analog Pin 6 | **Lights** front (digital) 
+|21 | A2 | Analog Pin 2 | **Lights** front (digital) 
+|22 | A3 | Analog Pin 3 | **Laser LED** (digital) | **Slip ring** 
+|23 | A4 | Analog Pin 4 | **I2C** (SDA) | **Slip ring**
+|24 | A5 | Analog Pin 5 | **I2C** (SCL) | **Slip ring**
+|25 | A6 | Analog Pin 6 | **Lights** front (digital) | **Slip ring** 
 |26 | A7 | Analog Pin 7 | **Lights** back (digital) 
 |27 | 5V | +5V Input / Output (regulated) |  **UBEC** +5V regulated
 |28 | RST | Reset (Active LOW) |  
