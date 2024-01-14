@@ -5,6 +5,7 @@ Hardware:
 * [[Hardware setup|Mechanical configuration]]
 * [[Battery circuit|Battery control circuit]]
 * [[Power controller|Power controller]]
+* [[Motor controllers|DC motor control]]
 
 Protection functions:
 * [[Battery supervision|Battery supervision]]
