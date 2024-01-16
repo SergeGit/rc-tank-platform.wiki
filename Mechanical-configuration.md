@@ -56,12 +56,12 @@ Wire no. | Function | Note | Location
 2 | GND |  | Distribution board GND
 3 | Turret elevation + | Driver out1 | Distribution board - Turret motor
 4 | Turret elevation - | Driver out2 | Distribution board - Turret motor
-5 | Fire Ctrl + | Control supply (Can be left out!)
-6 | Fire Ctrl - | Control GND (cannot be left out) - Distribution board - Turret 
-7 | Fire status (- GND) | 
-8 | External connection + | Possibly GPS module
-9 | External connection - | Possibly GPS module
-10 | IR led (- GND) | Can the IR led be used for Night vision?
-11 | Raspi-Arduino link + | i2c
-12 | Raspi-Arduino link - | i2c
+5 | Fire Ctrl + | Control supply (Can be left out!) | Spare
+6 | Fire Ctrl - | Control GND (cannot be left out) | Distribution board - Fire control
+7 | Fire status (- GND) | | Arduino
+8 | External connection + | Possibly GPS module | Spare
+9 | External connection - | Possibly GPS module | Spare
+10 | Laser led (- GND) | - | Arduino
+11 | Raspi-Arduino link + | i2c | Arduino
+12 | Raspi-Arduino link - | i2c | Arduino
 
