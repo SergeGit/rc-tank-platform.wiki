@@ -83,8 +83,8 @@ Wire no. / color | Function | Note | Location
 12 | Spare | - | 
 
 
-**Level converter**
-No. | Input | Note | Location
+**4-channel Logic Level converter**
+HV input| HV Input | LV Input | Location
 -- | -- | -- | -- |
 1 | Fire c|  | Distribution board +5V
 2 | Supply |  | Distribution board GND
@@ -92,6 +92,7 @@ No. | Input | Note | Location
 4 | Turret elevation | Direct | Out2 - Turret motor
 
 
+**Level converter**
 
 Input | ULN2001AN | ULN2001AN | Output
 -- | -- | -- | -- |
