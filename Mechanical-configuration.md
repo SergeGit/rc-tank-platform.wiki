@@ -93,14 +93,14 @@ No. | Input | Note | Location
 
 
 
-Input | ULN2001AN - IN | ULN2001AN - OUT | Fire control motor
+Input | ULN2001AN | ULN2001AN | Output
 -- | -- | -- | -- |
-Fire ctrl - D12 (800Ω)  | Input Pin 1B | Output Pin 1C | Motor - (White)
+Fire ctrl(D12) - 800Ω | Input Pin 1B | Output Pin 1C | Motor(-) (White)
 "| Input Pin 2B | Output Pin 2C | "
 " | Input Pin 3B | Output Pin 3C | "
-  | Input Pin 4B | Output Pin 4C | 
-Laser ctrl - A3 (2.2kΩ)  | Input Pin 5B | Output Pin 5C |  220Ω
-IR ctrl - GPIO(2.2kΩ)  | Input Pin 6B | Output Pin 6C | 330Ω
-Turret led - GPIO(2.2kΩ)  | Input Pin 7B | Output Pin 7C | 330Ω
+(spare) | Input Pin 4B | Output Pin 4C | -
+Laser ctrl (A3) - 2.2kΩ | Input Pin 5B | Output Pin 5C | LED(-) 220Ω
+IR ctrl (GPIO) - 2.2kΩ | Input Pin 6B | Output Pin 6C | LED(-) 330Ω
+Turret led (GPIO) - 2.2kΩ)  | Input Pin 7B | Output Pin 7C | LED(-) 330Ω
 GND | E (Enable Pin) | COM (Common pin) | +5V (UBEC)
 
