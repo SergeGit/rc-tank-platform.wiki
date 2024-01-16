@@ -69,18 +69,19 @@ Wire no. / color | Function | Note | Location
 
 Wire no. / color | Function | Note | Location
 -- | -- | -- | -- |
-1 | Supply |  | Distribution board +5V
-2 | Supply |  | Distribution board GND
-3 | Turret elevation | Direct | Out1- Turret motor
-4 | Turret elevation | Direct | Out2 - Turret motor
-5 | Fire ctrl | ULN2001AN | Arduino D12
-6 | Fire status | Direct | Arduino D13
-7 | Laser control| ULN2001AN | Arduino A3
-8 | I<sup>2</sup>C SDL | Level converter | Arduino A4
-9 | I<sup>2</sup>C SDA | Level converter | Arduino A5
-10 | Spare | - | Arduino A6
-11 | Spare | - | 
-12 | Spare | - | 
+1/rood (1) | Supply |  | Distribution board +5V
+2/wit (1) | Supply |  | Distribution board GND
+3/bruin (2) | Turret elevation | Direct | Out1- Turret motor
+4/geel (2) | Turret elevation | Direct | Out2 - Turret motor
+5/l_blauw (2) | Spare | - | 
+6/grijs (2) | Spare | - | 
+7/bruin (3) | Fire ctrl | ULN2001AN | Arduino D12
+8/oranje (3) | Fire status | Direct | Arduino D13
+9/zwart (4) | Laser control| ULN2001AN | Arduino A3
+10/paars (4) | I<sup>2</sup>C SDL | Level converter | Arduino A4
+11/groen (4) | I<sup>2</sup>C SDA | Level converter | Arduino A5
+12/blauw (4) | Spare | - | Arduino A6
+
 
 
 **4-channel Logic Level converter**
