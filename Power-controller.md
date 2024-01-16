@@ -111,7 +111,7 @@ The following wiring is used for the functions of the tank
 |12 | D9 | Digital IO Pin 9 | **Track L ctrl** PWM M1B
 |13 | D10 | Digital IO Pin 10 | **Track R ctrl** PWM M2A
 |14 | D11 | Digital IO Pin 11 | **Track R ctrl** PWM M2B
-|15 | D12 | Digital IO Pin 12 | **Fire ctrl** Fire cmd | ~Slip ring~
+|15 | D12 | Digital IO Pin 12 | **Fire ctrl** Fire cmd | **Slip ring**
 |16 | D13 | Digital IO Pin 13 | **Fire ctrl** Fire status | **Slip ring**
 |17 | 3V3 | Power |  
 |18 | AREF | Analog Reference |  
