@@ -65,6 +65,7 @@ Wire no. / color | Function | Note | Location
 11 | Raspi-Arduino link + | I<sup>2</sup>C SDL | Arduino A4
 12 | Raspi-Arduino link - | I<sup>2</sup>C SDA | Arduino A5
 
+**Slip ring**
 
 Wire no. / color | Function | Note | Location
 -- | -- | -- | -- |
@@ -80,4 +81,26 @@ Wire no. / color | Function | Note | Location
 10 | Spare | - | Arduino A6
 11 | Spare | - | 
 12 | Spare | - | 
+
+
+**Level converter**
+No. | Input | Note | Location
+-- | -- | -- | -- |
+1 | Fire c|  | Distribution board +5V
+2 | Supply |  | Distribution board GND
+3 | Turret elevation | Direct | Out1- Turret motor
+4 | Turret elevation | Direct | Out2 - Turret motor
+
+
+
+Input | ULN2001AN - IN | ULN2001AN - OUT | Fire control motor
+-- | -- | -- | -- |
+Fire ctrl - D12 (800Ω)  | Input Pin 1B | Output Pin 1C | Motor - (White)
+"| Input Pin 2B | Output Pin 2C | "
+" | Input Pin 3B | Output Pin 3C | "
+  | Input Pin 4B | Output Pin 4C | 
+Laser ctrl - A3 (2.2kΩ)  | Input Pin 5B | Output Pin 5C |  220Ω
+IR ctrl - GPIO(2.2kΩ)  | Input Pin 6B | Output Pin 6C | 330Ω
+Turret led - GPIO(2.2kΩ)  | Input Pin 7B | Output Pin 7C | 330Ω
+GND | E (Enable Pin) | COM (Common pin) | +5V (UBEC)
 
