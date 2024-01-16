@@ -71,8 +71,8 @@ Wire no. / color | Function | Note | Location
 -- | -- | -- | -- |
 1/rood (1) | Supply |  | Distribution board +5V
 2/wit (1) | Supply |  | Distribution board GND
-3/bruin (2) | Turret elevation | Direct | Out1- Turret motor
-4/geel (2) | Turret elevation | Direct | Out2 - Turret motor
+3/bruin (2) | Turret elevation | Direct | Out1- Turret motor Rd
+4/geel (2) | Turret elevation | Direct | Out2 - Turret motor Bl
 5/l_blauw (2) | Spare | - | 
 6/grijs (2) | Spare | - | 
 7/bruin (3) | Fire ctrl | ULN2001AN | Arduino D12
