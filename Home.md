@@ -15,7 +15,7 @@ This is the project wiki explaining the work done on an RC controlled tank with 
   - [ ] **I<sup>2</sup>C communication**
   - [ ] **Track control**
   - [ ] **Turret rotation control** 
-- [ ] **Slipring installation**
+- [x] **Slipring installation**
 - [ ] **Gamepad control**
   - [ ] **Turret elevation**
   - [ ] **Fire control** 
