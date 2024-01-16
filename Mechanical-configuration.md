@@ -50,18 +50,18 @@ The turret has the following components:
 The slip ring is of type _Sleepring met flens - 22mm diameter, 12 draden, max 240V @ 2A_.
 The following connections are foreseen:
 
-Wire no. | Function | Note | Location
+Wire no. / color | Function | Note | Location
 -- | -- | -- | -- |
 1 | +5V |  | Distribution board +5V
 2 | GND |  | Distribution board GND
 3 | Turret elevation + | Driver out1 | Distribution board - Turret motor
 4 | Turret elevation - | Driver out2 | Distribution board - Turret motor
-5 | Fire Ctrl + | Control supply (Can be left out!) | Spare
+5 | ~Fire Ctrl +~ | ~Control supply (Can be left out!)~ | -- (Arduino A6)
 6 | Fire Ctrl - | Control GND (cannot be left out) | Distribution board - Fire control
-7 | Fire status (- GND) | | Arduino
-8 | External connection + | Possibly GPS module | Spare
-9 | External connection - | Possibly GPS module | Spare
-10 | Laser led (- GND) | - | Arduino
-11 | Raspi-Arduino link + | i2c | Arduino
-12 | Raspi-Arduino link - | i2c | Arduino
+7 | Fire status (- GND) | | Arduino D13
+8 | External connection + | Possibly GPS module | --
+9 | External connection - | Possibly GPS module | --
+10 | Laser led (- GND) | - | Arduino A3
+11 | Raspi-Arduino link + | I<sup>2</sup>C SDL | Arduino A4
+12 | Raspi-Arduino link - | I<sup>2</sup>C SDA | Arduino A5
 
