@@ -97,12 +97,12 @@ HV input| HV Input | LV Input | Location
 
 Input | ULN2001AN | ULN2001AN | Output
 -- | -- | -- | -- |
-Fire ctrl(D12) - 800Ω | Input Pin 1B | Output Pin 1C | Motor(-) (White)
-"| Input Pin 2B | Output Pin 2C | "
-" | Input Pin 3B | Output Pin 3C | "
-(spare) | Input Pin 4B | Output Pin 4C | -
-Laser ctrl (A3) - 2.2kΩ | Input Pin 5B | Output Pin 5C | LED(-) 220Ω
-IR ctrl (GPIO) - 2.2kΩ | Input Pin 6B | Output Pin 6C | LED(-) 330Ω
-Turret led (GPIO) - 2.2kΩ)  | Input Pin 7B | Output Pin 7C | LED(-) 330Ω
+IR ctrl (GPIO) - 2.2kΩ | Input Pin 1B | Output Pin 1C | LED(-) ~330Ω~
+Turret led (GPIO) - 2.2kΩ  | Input Pin 2B | Output Pin 2C | LED(-) ~330Ω~
+(spare) (GPIO) - 2.2kΩ | Input Pin 3B | Output Pin 3C | -
+Fire ctrl(D12) - 800Ω | Input Pin 4B | Output Pin 4C | Motor(-) (White)
+"| Input Pin 5B | Output Pin 5C | "
+" | Input Pin 6B | Output Pin 6C | "
+Laser ctrl (A3) - 2.2kΩ | Input Pin 7B | Output Pin 7C | LED(-) ~220Ω~
 GND | E (Enable Pin) | COM (Common pin) | +5V (UBEC)
 
