@@ -27,7 +27,7 @@ Automation:
 * [[Computer vision | Computer vision]]
 * [[Object detection|link]] with auto-aim
 * [[Auto aim| Auto aim control]]
-* [[Deep sleep mode |link]]
+* [[Deep sleep mode |Sleep mode]]
 * [[Control states |Finite state machine]]
 
 Visualisation:
