@@ -1,3 +1,6 @@
+# TODO
+Add pictures and schematic overview of Electrical configuration
+
 # Introduction 
 The RC tank can be separated into two main spaces. These are the:
 * Hull
