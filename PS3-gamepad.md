@@ -4,6 +4,8 @@
 - [x] Update the PS class object to similar as [previous](https://github.com/SergeGit/rc-tank-platform/blob/main/Testing/Python/PS3Controller/ps3_lib.py)
 - [ ] Add Threading to PS3 control as show in this [example](https://github.com/CS326-PiTank/pitank/blob/main/Stream_publisher.py)
 
+
+
 ```
 **ChatGPT**
 Joystick Initialization:
@@ -18,6 +20,7 @@ If you want to implement more complex logic or need to run multiple tasks concur
 
 https://github.com/CS326-PiTank/pitank/blob/main/controller.py
 https://gist.github.com/effedebe/6cae2a5849923fb373ab749594b9ed50
+https://docs.google.com/document/d/1zMlKfshKOKyTrip_NqSnS24qzly-iuWKy2LsFhi3xTM/edit
 
 # Layout
 * [Layout](https://wiki.ros.org/ps3joy)
