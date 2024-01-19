@@ -32,6 +32,75 @@ GND (UBEC)| E (Enable Pin) |
 The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D13 and the other side to  GND.
 
 # Code
+**Fire control**
+This code will create two threads: one for controlling the cannon motor and one for checking the fired pin. The cannon motor thread will run every 10 milliseconds and continuously output a high signal to the cannonMotorPin while the motor is running. The checkFiredPin thread will also run every 10 milliseconds and check the status of the firedPin. If the firedPin is high, it means that the cannon has fired and the thread will stop the motor.
+
+
+The motor will not start running immediately on initialization. The motor will only start running after receiving a fire command. This is because the fire command starts the cannonMotorThread, which is responsible for controlling the motor. The cannonMotorThread only starts running after it is started by the fireCannon() function.
+
+```c
+#include <ArduinoThread.h>
+
+// Define pins
+const int cannonMotorPin = 12;
+const int fireCommandPin = 2;
+const int firedPin = 13;
+
+// Flag to indicate if the cannon has fired
+bool hasFired = false;
+
+// Thread for controlling the cannon motor
+Thread cannonMotorThread;
+
+void startMotor() {
+  digitalWrite(cannonMotorPin, HIGH);
+}
+
+void stopMotor() {
+  digitalWrite(cannonMotorPin, LOW);
+}
+
+void checkFiredPin() {
+  if (digitalRead(firedPin) == HIGH) {
+    hasFired = true;
+    stopMotor();
+  }
+}
+
+void fireCannon() {
+  cannonMotorThread.start(startMotor);
+}
+
+void receiveFireCommand() {
+  int fireCmd = digitalRead(fireCommandPin);
+  if (fireCmd == HIGH) {
+    fireCannon();
+  }
+}
+
+void setup() {
+  pinMode(cannonMotorPin, OUTPUT);
+  pinMode(fireCommandPin, INPUT);
+  pinMode(firedPin, INPUT);
+
+  // Start the threads
+  cannonMotorThread.onRun(startMotor);
+  cannonMotorThread.setInterval(10);  // Check fired pin every 10 milliseconds
+
+  Serial.begin(9600);
+}
+
+void loop() {
+  receiveFireCommand();
+  checkFiredPin();
+}
+```
+
+
+
+
+
+
 **Threading example**
 
 ```c
