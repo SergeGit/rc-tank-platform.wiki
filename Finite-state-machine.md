@@ -1,6 +1,10 @@
 # Links
 [Visualisation example](https://arduino.stackexchange.com/questions/63488/wanted-to-control-2-servos-with-serial-read/63491#63491)
 
+Arduino state machines
+https://arduino.stackexchange.com/questions/63488/wanted-to-control-2-servos-with-serial-read/63491#63491  
+https://www.teachmemicro.com/arduino-state-machine-tutorial/
+
 # Example Arduino
 
 As example of the general structure:
