@@ -1,72 +1,49 @@
+# Introduction 
+The RC tank can be separated into two main spaces. These are the:
+* Hull
+* Turret
+
+The hull is the main body of the tank in which the most space is available for placement of the electronics. The Turret sits on top of the hull connected via a turret ring. The turret houses the main gun and as a result has limited space available inside. 
+
+The turret can rotate independently from the Hull. The wiring of the control and power signals are routed via a slip ring to allow 360 degrees of rotation.
+
 # Hull
-The hull of the tank houses the:
+The tank components in the hull of the tank are:
+* Tank track motors (2x DC motor)
+* Turret rotation motor
+* Tank lights (Front lights, back lights)
 
-## Battery control circuit
-The circuitry consists of:
-  * Main battery (11.1V LiPo)
-  * Backup battery (7.2V NiMh)
-  * Battery voltage measurement  
-  * Battery protection circuit
-  * Battery selection circuit
-
-These are all connected to the battery control circuit board. 
-
-## Control supply circuit
-The control supply circuit consists of:
-  * Battery Elimination circuit (UBEC)
+The added electronics are: 
+* Main battery / backup battery
+* Battery control board
+* Battery elimination circuit (UBEC)
+* [[Power control board | Power controller]]
+* Tank track 2-channel motor driver
+* Slip ring 
 
 The control supply circuitry generates a stable control supply voltage of +5V from the batteries for the different controllers and the LV components.
 The battery supply can be either from the main battery or the backup battery as long as the battery voltage is > 6V.  
 
-## Power control circuit
-The power control circuitry has the function to control the different movements and lights in the tank. It does this by controlling the battery voltage and the control voltage to the different applications. The components consist of:
- * Arduino Nano (hardware controller)
- * L293D motor drivers (Turret rotation and elevation)
- * ULN2001 Darlington transistor array (Motor fire control)
-
-## Tank track setup
-  * Track motors (2x DC motors)
-  * 2-channel motor driver Cytron MDD3A
-
-## Turret rotation setup
-  * Turret rotation motor
-
-## Lights
-  * Front lights (white leds)
-  * Back lights (red leds)
-
 # Turret
-The turret can rotate independently from the Hull. The wiring of the control and power signals are routed via a slip ring to allow 360 degrees of rotation.
-The turret has the following components:
-* Raspberry pi 3
-* Camera + mount of computer vision
-* Laser indicator
-* Control circuit extension board
-* Turret elevation motor 
+The turret has the following tank components:
+* Gun elevation motor
 * Fire control motor
-* (Standby battery)
+* Fire feedback sensor
+* Turret IR LED
+* Turret IR sensor
+* Gun light (Red LED)
+
+The added electronics to the turret are: 
+* Turret circuit board
+* Raspberry pi (zero W/ 3B+)
+* Camera 
+* Laser indicator (Laser LED)
 
 # Slip ring
-The slip ring is of type _Sleepring met flens - 22mm diameter, 12 draden, max 240V @ 2A_.
+The slip ring is of type _12 wires, 22mm diameter, max 240V @ 2A_.
 The following connections are foreseen:
 
-Wire no. / color | Function | Note | Location
--- | -- | -- | -- |
-1 | +5V |  | Distribution board +5V
-2 | GND |  | Distribution board GND
-3 | Turret elevation + | Driver out1 | Distribution board - Turret motor
-4 | Turret elevation - | Driver out2 | Distribution board - Turret motor
-5 | ~Fire Ctrl +~ | ~Control supply (Can be left out!)~ | -- (Arduino A6)
-6 | Fire Ctrl - | Control GND (cannot be left out) | Distribution board - Fire control
-7 | Fire status (- GND) | | Arduino D13
-8 | External connection + | Possibly GPS module | --
-9 | External connection - | Possibly GPS module | --
-10 | Laser led (- GND) | - | Arduino A3
-11 | Raspi-Arduino link + | I<sup>2</sup>C SDL | Arduino A4
-12 | Raspi-Arduino link - | I<sup>2</sup>C SDA | Arduino A5
-
 **Slip ring**
-
 Wire no. / color | Function | Note | Location
 -- | -- | -- | -- |
 1/rood (1) | Supply |  | Distribution board +5V
