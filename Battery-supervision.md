@@ -1,3 +1,15 @@
+hull of the tank houses the:
+
+### Battery control circuit
+The circuitry consists of:
+  * Main battery (11.1V LiPo)
+  * Backup battery (7.2V NiMh)
+  * Battery voltage measurement  
+  * Battery protection circuit
+  * Battery selection circuit
+
+
+
 # Battery specifications
 The supply of the tank consists of a main battery for the main supply. In addition there is a backup supply in the form of a battery.
 The main battery can be switched off in low power mode.
