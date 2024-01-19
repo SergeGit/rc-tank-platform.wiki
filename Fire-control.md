@@ -34,7 +34,7 @@ The Firing control status can be measured via a low resistance circuit via **D13
 # Code
 **Threading example**
 
-```cpp
+```c
 #include <Arduino.h>
 #include <Thread.h>
 
