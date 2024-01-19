@@ -10,6 +10,7 @@ Hardware:
 Protection functions:
 * [[Battery supervision|Battery supervision]]
 * [[Pre-shutdown|link]]
+* [[Deep sleep mode |Sleep mode]]
 
 Tank functions:
 * [[Track control|Track control]]
@@ -27,7 +28,6 @@ Automation:
 * [[Computer vision | Computer vision]]
 * [[Object detection|link]] with auto-aim
 * [[Auto aim| Auto aim control]]
-* [[Deep sleep mode |Sleep mode]]
 * [[Control states |Finite state machine]]
 
 Visualisation:
