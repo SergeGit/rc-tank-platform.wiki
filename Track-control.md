@@ -1,3 +1,7 @@
+# Tank track setup
+  * Track motors (2x DC motors)
+  * 2-channel motor driver Cytron MDD3A
+
 # Code
 ```c
 /*******************************************************************************
