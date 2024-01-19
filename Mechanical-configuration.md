@@ -82,19 +82,17 @@ Wire no. / color | Function | Note | Location
 11/groen (4) | I<sup>2</sup>C SDA | Level converter | Arduino A5
 12/blauw (4) | Spare | - | Arduino A6
 
-
-
 **4-channel Logic Level converter**
-HV input| HV Input | LV Input | Location
+HV pin| HV | LV | LV pin
 -- | -- | -- | -- |
-1 | Fire c|  | Distribution board +5V
-2 | Supply |  | Distribution board GND
-3 | Turret elevation | Direct | Out1- Turret motor
-4 | Turret elevation | Direct | Out2 - Turret motor
-
+-- | HV1 | LV1 | --
+-- | HV2 | LV2 | --
+UBEC +5V | HV | LV | pin #17 - DC power 3V3 
+UBEC GND | GND (HV) | GND (LV) | pin #20 - Ground
+SDA (A4) | HV3 | LV3 | pin #3 - SDA1, I<sup>2</sup>C
+SDL (A5) | HV4 | LV4 | pin #5 - SCL1, I<sup>2</sup>C
 
 **Level converter**
-
 Input | ULN2001AN | ULN2001AN | Output
 -- | -- | -- | -- |
 IR ctrl (GPIO) - 2.2kΩ | Input Pin 1B | Output Pin 1C | LED(-) ~330Ω~
