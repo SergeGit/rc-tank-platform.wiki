@@ -4,7 +4,8 @@ Content:
 Hardware: 
 * [[Hardware setup|Mechanical configuration]]
 * [[Battery circuit|Battery control circuit]]
-* [[Power controller|Power controller]]
+* [[Hull power controller|Power controller]]
+* [[Turret power controller|Turret control board]]
 * [[Motor controllers|DC motor control]]
 
 Protection functions:
