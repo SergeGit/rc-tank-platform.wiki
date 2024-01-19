@@ -95,12 +95,12 @@ SDL (A5) | HV4 | LV4 | pin #5 - SCL1, I<sup>2</sup>C
 **Level converter**
 Input | ULN2001AN | ULN2001AN | Output
 -- | -- | -- | -- |
-IR ctrl (GPIO) - 2.2kΩ | Input Pin 1B | Output Pin 1C | LED(-) ~330Ω~
-Turret led (GPIO) - 2.2kΩ  | Input Pin 2B | Output Pin 2C | LED(-) ~330Ω~
+IR ctrl (GPIO) - 2.2kΩ | Input Pin 1B | Output Pin 1C | LED(-) 330Ω
+Turret led (GPIO) - 2.2kΩ  | Input Pin 2B | Output Pin 2C | LED(-) 330Ω
 (spare) (GPIO) - 2.2kΩ | Input Pin 3B | Output Pin 3C | -
 Fire ctrl(D12) - 800Ω | Input Pin 4B | Output Pin 4C | Motor(-) (White)
 "| Input Pin 5B | Output Pin 5C | "
 " | Input Pin 6B | Output Pin 6C | "
-Laser ctrl (A3) - 2.2kΩ | Input Pin 7B | Output Pin 7C | LED(-) ~220Ω~
+Laser ctrl (A3) - 2.2kΩ | Input Pin 7B | Output Pin 7C | LED(-) 100Ω
 GND | E (Enable Pin) | COM (Common pin) | +5V (UBEC)
 
