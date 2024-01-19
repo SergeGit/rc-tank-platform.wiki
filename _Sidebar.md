@@ -38,8 +38,7 @@ Visualisation:
 Testing
 * [[Test code|Test page]]
 
+Links
+* [Circuitlab](https://www.circuitlab.com/)
 
-[Circuitlab](https://www.circuitlab.com/)
-
-[[my internal link|Track control]]
 
