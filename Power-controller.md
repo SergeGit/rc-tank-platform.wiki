@@ -130,3 +130,10 @@ The following wiring is used for the functions of the tank
 
 
 ![image](https://user-images.githubusercontent.com/22202747/230421238-d5337bff-945d-47d2-a740-ac0b6732fc66.png)
+
+
+## Power control circuit
+The power control circuitry has the function to control the different movements and lights in the tank. It does this by controlling the battery voltage and the control voltage to the different applications. The components consist of:
+ * Arduino Nano (hardware controller)
+ * L293D motor drivers (Turret rotation and elevation)
+ * ULN2001 Darlington transistor array (Motor fire control)
