@@ -4,6 +4,11 @@ Threading
 * [Arduino Threading](https://www.arduino.cc/reference/en/libraries/arduinothread/)
 * [Blinking in back](https://forum.arduino.cc/t/blinking-led-in-background/454457/2)
 
+## Lights
+  * Front lights (white leds)
+  * Back lights (red leds)
+
+
 # Tank lights
 Voltage drop of LEDs
 
