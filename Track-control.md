@@ -137,12 +137,11 @@ void loop() {
   // press q to cancel and exit
   while (byte != 'z') {
     Serial.readBytes(&byte, 1);
-    
-    BatteryCheck();     //Check battery 
 
+    // TRACK MOVEMENT VIA KEYBOARD CONTROL  
+    // -----------------------------------
     // press s stop Track
     if (byte == TRACK_STOP) {
-
       //Set Track speed
       Serial.print("Track full stop \n");
       Trackspeed_ctrl(0, 0);
@@ -151,7 +150,6 @@ void loop() {
 
     // press w to move Track forward
     if (byte == TRACK_FORWARD) {
-
       //Set Track speed
       Serial.print("Track full forward \n");
       Trackspeed_ctrl(0, -100);
@@ -160,7 +158,6 @@ void loop() {
 
     // press s to move Track in reverse
     if (byte == TRACK_REVERSE) {
-
       //Set Track speed
       Serial.print("Track full reverse \n");
       Trackspeed_ctrl(0, 100);
@@ -169,7 +166,6 @@ void loop() {
 
     // press a to rotate Track left on the spot
     if (byte == TRACK_ROTATE_LEFT) {
-
       //Set Track speed
       Serial.print("Track rotate left \n");
       Trackspeed_ctrl(-100, 0);
@@ -178,7 +174,6 @@ void loop() {
 
     // press d to rotate Track right on the spot
     if (byte == TRACK_ROTATE_RIGHT) {
-
       //Set Track speed
       Serial.print("Track rotate right \n");
       Trackspeed_ctrl(100, 0);
@@ -187,7 +182,6 @@ void loop() {
 
     // press e to move Track FWD & right
     if (byte == TRACK_FWDRIGHT) {
-
       //Set Track speed
       Serial.print("Track move forward + right \n");
       Trackspeed_ctrl(50, -50);
@@ -196,60 +190,13 @@ void loop() {
 
     // press q to move Track FWD & left
     if (byte == TRACK_FWDRIGHT) {
-
       //Set Track speed
       Serial.print("Track move forward + left \n");
       Trackspeed_ctrl(-50, -50);
       byte = 0;
     }
 
-    // press 5 to stop turret
-    if (byte == TURRET_STOP) {
-
-      //Set Turret speed
-      Serial.print("Turret stop \n");
-      turretSpd_ctrl(0, 0);
-      byte = 0;
-    }
-
-    // press 4 to move turret left
-    if (byte == TURRET_LEFT) {
-
-      //Set Turret speed
-      Serial.print("Turret move left \n");
-      turretSpd_ctrl(-100, 0);
-      byte = 0;
-    }
-
-    // press 6 to move turret right
-    if (byte == TURRET_RIGHT) {
-
-      //Set Turret speed
-      Serial.print("Turret move right \n");
-      turretSpd_ctrl(100, 0);
-      byte = 0;
-    }
-
-    // press 8 to move turret up
-    if (byte == TURRET_DOWN) {
-
-      //Set Turret speed
-      Serial.print("Turret move DOWN \n");
-      turretSpd_ctrl(0, -100);
-      byte = 0;
-    }
-
-    // press 2 to move turret up
-    if (byte == TURRET_UP) {
-
-      //Set Turret speed
-      Serial.print("Turret move UP \n");
-      turretSpd_ctrl(0, 100);
-      byte = 0;
-    }
-
   }
-
   Serial.print("Done \n");
   Serial.end();
 }
