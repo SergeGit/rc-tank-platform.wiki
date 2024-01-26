@@ -37,6 +37,11 @@ CytronMD TrackMotorR(PWM_PWM, 10, 11);  // PWM 2A = Pin D10,  PWM 2B = Pin D11
 const int track_deadzone = 20;      // Deadzone for joystick control input of [-20 to 20]
 //int track_SpeedThreshold = 100;   // PWM range 0-255 to full battery voltage. Track motor has max voltage = 4V
 
+void setup_Track_ctrl() {
+  // Initialization of Track_ctrl - not necessary
+}
+
+
 // Function to calculate the track PWM speed based on input via joystick/i2c
 void Trackspeed_ctrl(int joystickX, int joystickY) {
 
@@ -49,7 +54,7 @@ void Trackspeed_ctrl(int joystickX, int joystickY) {
   int trackPWMRight = joystickY - joystickX;
 
   // Drive motor (left track / right track)
-  trackdrive(trackPWMLeft, trackSpeedRight);
+  trackdrive(trackPWMLeft, trackPWMRight);
 }
 
 
@@ -121,9 +126,8 @@ int track_SpeedThreshold = 92;    // PMW_max = 255 * (Vmotor_max/Vbat) = 255*(4V
 void setup() {
   Serial.begin(9600);
 
-  setup_Track_ctrl();               // Setting up motor control MDD3A for Tracks 
-  track_Speedthreshold = 92;       // Set calculated value speed threshold if battery voltage is known!
-
+  track_SpeedThreshold = 92;      // Set calculated value speed threshold if battery voltage is known!
+  setup_Track_ctrl();             // Setting up motor control MDD3A for Tracks 
 }
 
 void loop() {
