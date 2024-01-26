@@ -99,17 +99,11 @@ int track_pulseToPWM(int pulse) {
  ********************************************************************************
    DESCRIPTION:
    This is the test code for testing the Track control function.
-   The function shows how to set up track control and use the function
+   The function shows how to set up track control and use the functions for movement.
+   **Please note that the battery voltage is assumed 11.1V**
 
    CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
  *******************************************************************************/
-
-// RC tank control via keyboard
-// Copyright:  Serge Bluf
-// Jan. 10, 2023
-// This code is allowed to be altered and used
-// for non-profit purposes by hobbyists and is
-// intended to remain free for all to share.
 
 // Keyboard WASD movement for track control
 #define TRACK_FORWARD 'w'
@@ -121,14 +115,14 @@ int track_pulseToPWM(int pulse) {
 #define TRACK_FWDLEFT 'q'
 
 // Parameters
-int track_SpeedThreshold = 100;    // PMW_max = 255 * (Vmotor_max/Vbat) = 255*(4V/10.2V)
+int track_SpeedThreshold = 92;    // PMW_max = 255 * (Vmotor_max/Vbat) = 255*(4V/11.1V)
 
 // Initialisation
 void setup() {
   Serial.begin(9600);
 
   setup_Track_ctrl();               // Setting up motor control MDD3A for Tracks 
-  track_Speedthreshold = 100;       // Set calculated value speed threshold if battery voltage is known!
+  track_Speedthreshold = 92;       // Set calculated value speed threshold if battery voltage is known!
 
 }
 
