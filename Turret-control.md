@@ -73,8 +73,8 @@ void turretSpd_ctrl(int joystickX, int joystickY) {
 void turretDrive(int speed_x, int speed_y) {
 
   // Limit PWM speed to MIN/MAX motor voltage
-  speed_x = constrain(speed_x, -turret_SpeedThreshold, turret_SpeedThreshold);
-  speed_y = constrain(speed_y, -turret_SpeedThreshold, turret_SpeedThreshold);
+  speed_x = constrain(speed_x, -(turret_SpeedThreshold), turret_SpeedThreshold);
+  speed_y = constrain(speed_y, -(turret_SpeedThreshold), turret_SpeedThreshold);
 
   // Set direction for Turret rotation
   if ( speed_x == 0 ) {
@@ -164,9 +164,9 @@ int turret_SpeedThreshold = 92;      // PMW_max = 255 * (Vmotor_max/Vbat) = 255*
 // Initialisation
 void setup() {
   Serial.begin(9600);
-
-  setup_Turret_ctrl();              // Setting up motor control L253D for Turret rotate and elevate 
+  
   turret_SpeedThreshold = 92;      // Set calculated value speed threshold if battery voltage is known!
+  setup_Turret_ctrl();              // Setting up motor control L253D for Turret rotate and elevate 
 }
 
 void loop() {
