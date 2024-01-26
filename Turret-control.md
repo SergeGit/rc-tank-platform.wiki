@@ -146,13 +146,10 @@ int turret_pulseToPWM(int pulse) {
    DESCRIPTION:
    This is the test code for testing the Turret control function.
    The function shows how to set up turret control and use the functions for movement.
+   **Please note that the battery voltage is assumed 11.1V**
 
    CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
  *******************************************************************************/
-
-// RC tank control via keyboard
-// Copyright:  Serge Bluf
-// Jan. 10, 2023
 
 // Keyboard 456-258 for turret control
 #define TURRET_LEFT '4'
@@ -162,14 +159,14 @@ int turret_pulseToPWM(int pulse) {
 #define TURRET_DOWN '2'
 
 // parameters
-int turret_SpeedThreshold = 100;      // PMW_max = 255 * (Vmotor_max/Vbat) = 255*(4V/10.2V)
+int turret_SpeedThreshold = 92;      // PMW_max = 255 * (Vmotor_max/Vbat) = 255*(4V/11.1V)
 
 // Initialisation
 void setup() {
   Serial.begin(9600);
 
   setup_Turret_ctrl();              // Setting up motor control L253D for Turret rotate and elevate 
-  turret_SpeedThreshold = 100;      // Set calculated value speed threshold if battery voltage is known!
+  turret_SpeedThreshold = 92;      // Set calculated value speed threshold if battery voltage is known!
 }
 
 void loop() {
