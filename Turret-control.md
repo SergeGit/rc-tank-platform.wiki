@@ -2,6 +2,7 @@
   * Turret rotation motor
 
 # Code
+**Turret_control.ino**
 ```c
 /*******************************************************************************
    THIS SOFTWARE IS PROVIDED IN AN "AS IS" CONDITION. NO WARRANTY AND SUPPORT
@@ -35,9 +36,11 @@ const int in4 = 8;
 
 // Parameters
 const int turret_deadzone = 20;       // Deadzone for control input of -20 and 20 is stop
-//int turret_SpeedThreshold = 255;    // PWM range 0-255 battery to motor voltage. Turret motor voltage is 4V max
+//int turret_SpeedThreshold = 255;    // PWM range 0-255 to full battery voltage. Turret motor has max voltage = 4V
 
+// Function to set up motor control pins
 void setup_Turret_ctrl() {
+
   // Set all the motor control pins to outputs
   pinMode(enA, OUTPUT);
   pinMode(enB, OUTPUT);
@@ -54,69 +57,176 @@ void setup_Turret_ctrl() {
 }
 
 
-void turretSpd_ctrl(int x, int y) {
-  // Convert to PWM value (-255 to 255)
-  y = turret_pulseToPWM(-y);  //motorspeed is inverse
-  x = turret_pulseToPWM(x);   //left right :: -100 - 100
+// Function to calculate the turret PWM speed based on input via joystick/i2c
+void turretSpd_ctrl(int joystickX, int joystickY) {
+
+  // Convert i2c pulse input to turret PWM value (-255 to 255)
+  joystickY = turret_pulseToPWM(-joystickY);  //motorspeed is inverse
+  joystickX = turret_pulseToPWM(joystickX);   //left right :: -100 - 100
 
   // Turret motor (Rotation / elevation)
-  turretDrive(x, y);
+  turretDrive(joystickX, joystickY);
 }
 
 
+// Function to drive the turret motors with speed input as PWM signal
 void turretDrive(int speed_x, int speed_y) {
-  // Limit speed between -255 and 255
+
+  // Limit PWM speed to MIN/MAX motor voltage
   speed_x = constrain(speed_x, -turret_SpeedThreshold, turret_SpeedThreshold);
   speed_y = constrain(speed_y, -turret_SpeedThreshold, turret_SpeedThreshold);
-  Serial.print("speed x = "); Serial.print(speed_x); Serial.print("speed y = "); Serial.print(speed_y);
 
   // Set direction for Turret rotation
   if ( speed_x == 0 ) {
 	digitalWrite(in1, LOW);
 	digitalWrite(in2, LOW);
-	  Serial.println("Rotate turret - stop ");
+	Serial.println("Rotate turret - stop ");
   } else if ( speed_x > 0 ) {
 	digitalWrite(in1, HIGH);
 	digitalWrite(in2, LOW);
-	  Serial.println("Rotate turret - right");
+	Serial.println("Rotate turret - right");
   } else {
 	digitalWrite(in1, LOW);
 	digitalWrite(in2, HIGH);
-	  Serial.println("Rotate turret - left");
+	Serial.println("Rotate turret - left");
   }
 
   // Set direction for Turret elevation
   if ( speed_y == 0 ) {
 	digitalWrite(in3, LOW);
 	digitalWrite(in4, LOW);
-	  Serial.println("Elevate turret - stop ");
+	Serial.println("Elevate turret - stop ");
   } else if ( speed_y > 0 ) {
 	digitalWrite(in3, LOW);
 	digitalWrite(in4, HIGH);
-	  Serial.println("Elevate turret - up ");
+	Serial.println("Elevate turret - up ");
   } else {
 	digitalWrite(in3, HIGH);
 	digitalWrite(in4, LOW);
-	  Serial.println("Elevate turret - down ");
+	Serial.println("Elevate turret - down ");
   }
 
   // Set speed Turret rotate & elevate
   analogWrite(enA, abs(speed_x));
   analogWrite(enB, abs(speed_y));
+
+  // Print output speeds of turret
+  Serial.print("Turret rotation: ");
+  Serial.println(speed_y);
+
+  Serial.print("Turret elevation: ");
+  Serial.println(speed_y);
 }
 
 
-// convert pulse signal to pwm
+// Convert controller input pulse value [-100,100] to motor PWM value [-255,255]
 int turret_pulseToPWM(int pulse) {
 
-  // If we're receiving numbers, convert them to motor PWM
+  // Map value from controller input range to Motor speed range
   pulse = map(pulse, -100, 100, turret_SpeedThreshold * -1, turret_SpeedThreshold);
-  pulse = constrain(pulse, turret_SpeedThreshold * -1, turret_SpeedThreshold);
 
-  // Anything in deadzone should stop the motor
+  // Low speeds in deadzone should be seen as stop for the motor
   if ( abs(pulse) <= turret_deadzone ) {
-	pulse = 0;
+    pulse = 0;
   }
+
   return pulse;
+}
+```
+
+## Test code
+**Test_main.ino**
+```c
+/*******************************************************************************
+   THIS SOFTWARE IS PROVIDED IN AN "AS IS" CONDITION. NO WARRANTY AND SUPPORT
+   IS APPLICABLE TO THIS SOFTWARE IN ANY FORM. CYTRON TECHNOLOGIES SHALL NOT,
+   IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL OR CONSEQUENTIAL
+   DAMAGES, FOR ANY REASON WHATSOEVER.
+ ********************************************************************************
+   DESCRIPTION:
+   This is the test code for testing the Turret control function.
+   The function shows how to set up turret control and use the functions for movement.
+
+   CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
+ *******************************************************************************/
+
+// RC tank control via keyboard
+// Copyright:  Serge Bluf
+// Jan. 10, 2023
+
+// Keyboard 456-258 for turret control
+#define TURRET_LEFT '4'
+#define TURRET_STOP '5'
+#define TURRET_RIGHT '6'
+#define TURRET_UP '8'
+#define TURRET_DOWN '2'
+
+// parameters
+int turret_SpeedThreshold = 100;      // PMW_max = 255 * (Vmotor_max/Vbat) = 255*(4V/10.2V)
+
+// Initialisation
+void setup() {
+  Serial.begin(9600);
+
+  setup_Turret_ctrl();              // Setting up motor control L253D for Turret rotate and elevate 
+  turret_SpeedThreshold = 100;      // Set calculated value speed threshold if battery voltage is known!
+}
+
+void loop() {
+  char byte = 0;
+  // press q to cancel and exit
+  while (byte != 'z') {
+    Serial.readBytes(&byte, 1);
+
+    // TURRET MOVEMENT VIA KEYBOARD CONTROL  
+    // -----------------------------------
+    // press 5 to stop turret
+    if (byte == TURRET_STOP) {
+
+      //Set Turret speed
+      Serial.print("Turret stop \n");
+      turretSpd_ctrl(0, 0);
+      byte = 0;
+    }
+
+    // press 4 to move turret left
+    if (byte == TURRET_LEFT) {
+
+      //Set Turret speed
+      Serial.print("Turret move left \n");
+      turretSpd_ctrl(-100, 0);
+      byte = 0;
+    }
+
+    // press 6 to move turret right
+    if (byte == TURRET_RIGHT) {
+
+      //Set Turret speed
+      Serial.print("Turret move right \n");
+      turretSpd_ctrl(100, 0);
+      byte = 0;
+    }
+
+    // press 8 to move turret up
+    if (byte == TURRET_DOWN) {
+
+      //Set Turret speed
+      Serial.print("Turret move DOWN \n");
+      turretSpd_ctrl(0, -100);
+      byte = 0;
+    }
+
+    // press 2 to move turret up
+    if (byte == TURRET_UP) {
+
+      //Set Turret speed
+      Serial.print("Turret move UP \n");
+      turretSpd_ctrl(0, 100);
+      byte = 0;
+    }
+
+  }
+  Serial.print("Done \n");
+  Serial.end();
 }
 ```
