@@ -16,7 +16,7 @@ The turret can rotate independently from the Hull. The wiring of the control and
 The tank components in the hull of the tank are:
 * Tank track motors (2x DC motor)
 * Turret rotation motor
-* Tank lights (Front lights, back lights)
+* Tank lights (Front lights, rear lights)
 
 The added electronics are: 
 * Main battery / backup battery
