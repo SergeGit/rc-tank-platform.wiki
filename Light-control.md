@@ -41,9 +41,13 @@ The driving voltage tested is 5V and a 330 Ohm resistor with mediocre result. Th
 * decrease resistor for white LEDs to 220Ohm (--> 10mA) 
 
 # Light control
-The following scenarios can be thought of for controlling the lights:
-* Turn on lights / turn off lights
-* Turn on blinking / turn off lights
+The following states are defined for light control: 
+* OFF
+* ON
+* BLINKING
+* (SOS)
+
+These can correspond with the following scenarios:
 * Blink during initialization no faults
 * Blink SOS if fault (Main battery low / other fault)
 
@@ -64,7 +68,7 @@ The following scenarios can be thought of for controlling the lights:
    The code controls the front and the rear lights in the hull of the tank. The front lights are
    white LEDs, and the rear lights are red LEDs. The LEDs are separately controlled by 
    two Arduino digital outputs (A2, A7) switching on the CTRL supply (+5V) via the ULN2001AN to the 
-   LEDs. The different modes for the lights are: OFF, ON, BLINK. The OFF and ON can be done separately 
+   LEDs. The different states for the lights are: OFF, ON, BLINK. The OFF and ON can be done separately 
    for the front- and rear lights. The blinking function has the front and rear lights operating simultaneously.
    The blinking should not interrupt the rest of the loop and is taken into a threading function. 
 
@@ -83,7 +87,14 @@ const int rearLightPin = A7;      // Rear LEDs connected on A7
 
 // Parameters
 Thread blinkThread;               // Create a thread for blinking
-bool blinkCmd = false;            // Variable to control blinking
+//bool blinkCmd = false;            // Variable to control blinking
+
+// Define states for the Light FSM
+enum LightState {
+  ON,
+  OFF,
+  BLINKING
+};
 
 void setup_Light_ctrl() {
   // Initialization of Light_ctrl 
@@ -92,21 +103,36 @@ void setup_Light_ctrl() {
   pinMode(frontLightPin, OUTPUT);   // Set the LED pin as an output
   pinMode(rearLightPin, OUTPUT);    // Set the LED pin as an output
 
+  // Set initial state for the lights
+  LightState currentState = OFF; // Initial state is OFF
+
   // Start blink/light thread
-  blinkThread.start(blink); // Start the blink thread
+  blinkThread.start(light_ctrl); // Start the thread for light control
 }
 
 
-// Function to calculate the track PWM speed based on input via joystick/i2c
-void blink() {
+// Function to control the lights based on states
+void light_ctrl() {
   while (true) {
-    if (blinkCmd) {
-      digitalWrite(frontLightPin, HIGH);   // Turn on Front lights
-      digitalWrite(rearLightPin, HIGH);    // Turn on Rear lights
-      delay(500); // Wait for 0.5 seconds
-      digitalWrite(frontLightPin, LOW);   // Turn on Front lights
-      digitalWrite(rearLightPin, LOW);    // Turn on Rear lights
-      delay(500); // Wait for 0.5 seconds
+    switch (currentState) {
+      case ON:
+        digitalWrite(frontLightPin, HIGH);   // Turn on Front lights
+        digitalWrite(rearLightPin, HIGH);    // Turn on Rear lights
+        break;
+
+      case OFF:
+        digitalWrite(frontLightPin, LOW);   // Turn on Front lights
+        digitalWrite(rearLightPin, LOW);    // Turn on Rear lights
+        break;
+
+      case BLINKING:
+        digitalWrite(frontLightPin, HIGH);   // Turn on Front lights
+        digitalWrite(rearLightPin, HIGH);    // Turn on Rear lights
+        delay(500); // Wait for 0.5 seconds
+        digitalWrite(frontLightPin, LOW);   // Turn on Front lights
+        digitalWrite(rearLightPin, LOW);    // Turn on Rear lights
+        delay(500); // Wait for 0.5 seconds
+        break;
     }
   }
 }
@@ -130,12 +156,8 @@ void blink() {
  *******************************************************************************/
 
 // Keyboard WASD movement for track control
-#define BLINK_ON '1'
-#define BLINK_OFF '2'
-#define FRONT_LIGHTS_ON '3'
-#define FRONT_LIGHTS_OFF '4'
-#define REAR_LIGHTS_ON '5'
-#define REAR_LIGHTS_OFF '6'
+#define LIGHTS_ON '1'
+#define LIGHTS_BLINK '2'
 #define LIGHTS_OFF '0'
 
 // Initialisation
@@ -151,63 +173,27 @@ void loop() {
   while (byte != 'z') {
     Serial.readBytes(&byte, 1);
 
-    // TRACK MOVEMENT VIA KEYBOARD CONTROL  
+    // LIGHT CONTROL VIA KEYBOARD CONTROL  
     // -----------------------------------
-    // press 1 start Blinking
-    if (byte == BLINK_ON) {
-      //Set Blink On
-      Serial.print("Front & rear - Start blinking \n");
-      blinkCmd = true;
-      frontLedOn = false;
-      rearLedOn = false;
+    // press 1 for Lights On
+    if (byte == LIGHTS_ON) {
+      //Set Light On
+      Serial.print("Front & rear - Light On \n");
+      currentState = ON;
     }
 
-    // press 2 to stop Blinking
-    if (byte == BLINK_OFF) {
-      //Set Blink Off
-      Serial.print("Front & rear - Stop blinking \n");
-      blinkCmd = false;
-    }
-
-    // press 3 Front light On
-    if (byte == FRONT_LIGHTS_ON) {
-      //Set Front Led On
-      Serial.print("Front - Light On \n");
-      blinkCmd = false;
-      frontLedOn = true;
-    }
-
-    // press 4 Front light Off
-    if (byte == FRONT_LIGHTS_OFF) {
-      //Set Front Led Off
-      Serial.print("Front - Light Off \n");
-      blinkCmd = false;
-      frontLedOn = false;
-    }
-
-    // press 5 Rear light On
-    if (byte == REAR_LIGHTS_ON) {
-      //Set Rear Led On
-      Serial.print("Rear - Light On \n");
-      blinkCmd = false;
-      rearLedOn = true;
-    }
-
-    // press 6 Rear light Off
-    if (byte == REAR_LIGHTS_OFF) {
-      //Set Rear Led Off
-      Serial.print("Rear - Light Off \n");
-      blinkCmd = false;
-      rearLedOn = false;
+    // press 2 for Lights Blinking
+    if (byte == LIGHTS_BLINK) {
+      //Set Light Blinking
+      Serial.print("Front & rear - Light Blinking \n");
+      currentState = BLINKING;
     }
 
     // press 0 Lights Off
     if (byte == LIGHTS_OFF) {
-      //Set Leds Off
-      Serial.print("Lights Off \n");
-      blinkCmd = false;
-      frontLedOn = false;
-      rearLedOn = false;
+      //Set Light Off
+      Serial.print("Front & rear - Light Off \n");
+      currentState = OFF;
     }
 
   }
