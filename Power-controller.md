@@ -26,6 +26,9 @@ Product Code | A000005
 ## Pinout
 ![image](https://user-images.githubusercontent.com/22202747/211226018-f9bd11e5-39a1-4e15-a091-6b1e7656240e.png)
 
+![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/ae81773f-ad3f-4d98-8f0e-f566182ea8d4)
+
+
 [Changing frequency PWM pins](https://www.etechnophiles.com/how-to-change-the-pwm-frequency-of-arduino-nano/)
 
 ## Pin Description
