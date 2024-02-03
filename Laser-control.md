@@ -31,7 +31,8 @@ Control is via the Arduino. This will only be On / Off signal. The voltage can b
    This code controls a laser via a ULN2001 Darlington transistor array.
 
    CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
-   Arduino A3   - ULN2001AN (7B) via 2k2Ω 
+
+   Arduino A3   - Digital output Laser control - ULN2001AN/(7B) via 2k2Ω 
  *******************************************************************************/
 
 // Define pins
