@@ -1,8 +1,8 @@
 # ToDO
 Threading
-
 * [Arduino Threading](https://www.arduino.cc/reference/en/libraries/arduinothread/)
 * [Blinking in back](https://forum.arduino.cc/t/blinking-led-in-background/454457/2)
+* Switch rear lights pin A7 with A2. Arduino Nano A0-A5 can be used as Digital I/O, A6-A7 only as AnalogInput [reference](https://forum.arduino.cc/t/nano-a6-a7-as-digital-i-o-reference-needed/856654)
 
 ## Lights
   * Front lights (white leds)
