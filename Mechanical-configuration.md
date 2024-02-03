@@ -55,9 +55,9 @@ Wire no. / color | Function | Note | Location
 2/wit (1) | Supply |  | Distribution board GND
 3/bruin (2) | Turret elevation | Direct | Out1- Turret motor Rd
 4/geel (2) | Turret elevation | Direct | Out2 - Turret motor Bl
-5/l_blauw (2) | Spare | - | 
-6/grijs (2) | Spare | - | 
-7/bruin (3) | Fire ctrl | ULN2001AN | Arduino D12
+5/l_blauw (3) | Spare | - | 
+6/grijs (3) | Spare | - | 
+7/l_bruin (3) | Fire ctrl | ULN2001AN | Arduino D12
 8/oranje (3) | Fire status | Direct | Arduino D13
 9/zwart (4) | Laser control| ULN2001AN | Arduino A3
 10/paars (4) | I<sup>2</sup>C SDL | Level converter | Arduino A4
