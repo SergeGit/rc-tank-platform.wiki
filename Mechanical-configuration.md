@@ -60,6 +60,6 @@ Wire no. / color | Function | Note | Location
 7/l_bruin (3) | Fire ctrl | ULN2001AN | Arduino D12
 8/oranje (3) | Fire status | Direct | Arduino D13
 9/zwart (4) | Laser control| ULN2001AN | Arduino A3
-10/paars (4) | I<sup>2</sup>C SDL | Level converter | Arduino A4
-11/groen (4) | I<sup>2</sup>C SDA | Level converter | Arduino A5
+10/paars (4) | I<sup>2</sup>C SDA | Level converter | Arduino A4
+11/groen (4) | I<sup>2</sup>C SDL | Level converter | Arduino A5
 12/blauw (4) | Spare | - | Arduino A6
