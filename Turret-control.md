@@ -11,17 +11,19 @@
    DAMAGES, FOR ANY REASON WHATSOEVER.
  ********************************************************************************
    DESCRIPTION:
-   This example shows how to drive 2 motors using 2 PWM pins (2 for each motor) and
-   4 digital inputs with the L293D motor driver .
+   This code shows how to drive 2 motors using 2 PWM pins (2 for each motor) and
+   4 digital inputs with the L293D motor driver.
+   The turret rotation/elevation output is fed by varying size battery. 
+   Output max voltage = (battery voltage - 1.5V|2.0V).
 
    CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
 
-   Arduino D5   - L293D (enA)
-   Arduino D2   - L293D (in1)
-   Arduino D4   - L293D (in2)
-   Arduino D6   - L293D (enB)
-   Arduino D7   - L293D (in3)
-   Arduino D8   - L293D (in4)
+   Arduino D5   - L293D (enA) - rotation
+   Arduino D2   - L293D (in1) - rotation
+   Arduino D4   - L293D (in2) - rotation
+   Arduino D6   - L293D (enB) - elevation
+   Arduino D7   - L293D (in3) - elevation
+   Arduino D8   - L293D (in4) - elevation
  *******************************************************************************/
 
 // Configure the motor drive for driving the Turret DC motors
@@ -36,7 +38,7 @@ const int in4 = 8;
 
 // Parameters
 const int turret_deadzone = 20;       // Deadzone for control input of -20 and 20 is stop
-//int turret_SpeedThreshold = 255;    // PWM range 0-255 to full battery voltage. Turret motor has max voltage = 4V
+//int turretRot_SpeedThreshold = 255;    // PWM range 0-255 to full battery voltage. Turret motor has max voltage = 4V
 
 // Function to set up motor control pins
 void setup_Turret_ctrl() {
@@ -95,15 +97,15 @@ void turretDrive(int speed_x, int speed_y) {
   if ( speed_y == 0 ) {
 	digitalWrite(in3, LOW);
 	digitalWrite(in4, LOW);
-	Serial.println("Elevate turret - stop ");
+	// Serial.println("Elevate turret - stop ");
   } else if ( speed_y > 0 ) {
 	digitalWrite(in3, LOW);
 	digitalWrite(in4, HIGH);
-	Serial.println("Elevate turret - up ");
+	// Serial.println("Elevate turret - up ");
   } else {
 	digitalWrite(in3, HIGH);
 	digitalWrite(in4, LOW);
-	Serial.println("Elevate turret - down ");
+	// Serial.println("Elevate turret - down ");
   }
 
   // Set speed Turret rotate & elevate
@@ -111,11 +113,11 @@ void turretDrive(int speed_x, int speed_y) {
   analogWrite(enB, abs(speed_y));
 
   // Print output speeds of turret
-  Serial.print("Turret rotation: ");
-  Serial.println(speed_y);
+  // Serial.print("Turret rotation: ");
+  // Serial.println(speed_y);
 
-  Serial.print("Turret elevation: ");
-  Serial.println(speed_y);
+  // Serial.print("Turret elevation: ");
+  // Serial.println(speed_y);
 }
 
 
@@ -123,7 +125,8 @@ void turretDrive(int speed_x, int speed_y) {
 int turret_pulseToPWM(int pulse) {
 
   // Map value from controller input range to Motor speed range
-  pulse = map(pulse, -100, 100, turret_SpeedThreshold * -1, turret_SpeedThreshold);
+  // pulse = map(pulse, -100, 100, turret_SpeedThreshold * -1, turret_SpeedThreshold);
+  pulse = map(pulse, -100, 100, -255, 255);
 
   // Low speeds in deadzone should be seen as stop for the motor
   if ( abs(pulse) <= turret_deadzone ) {
@@ -159,13 +162,13 @@ int turret_pulseToPWM(int pulse) {
 #define TURRET_DOWN '2'
 
 // parameters
-int turret_SpeedThreshold = 92;      // PMW_max = 255 * (Vmotor_max/Vbat) = 255*(4V/11.1V)
+int turret_SpeedThreshold = 115;      // PMW_max = 255 * (Vmotor_max/(Vbat-1.5V|2.0V)) = 255*(4V/(11.1V-1.5V))
 
 // Initialisation
 void setup() {
   Serial.begin(9600);
   
-  turret_SpeedThreshold = 92;      // Set calculated value speed threshold if battery voltage is known!
+  turret_SpeedThreshold = 115;      // Set calculated value speed threshold if battery voltage is known!
   setup_Turret_ctrl();              // Setting up motor control L253D for Turret rotate and elevate 
 }
 
