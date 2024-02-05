@@ -32,6 +32,19 @@ GND (UBEC)| E (Enable Pin) |
 The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D13 and the other side to  GND.
 
 # Code
+A FSM controls the firing of the cannon. The states for the fire control are:
+* `READY` 
+* `FIRING`
+* `FIRED`
+
+In the `READY` state, the command for firing is received and the state can change to 
+
+![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/5fbbb99c-0ac6-410e-b96f-fb0185791bdf)
+
+
+[Interrup info](https://deepbluembedded.com/arduino-external-interrupt-pins-example/)
+[Example using Detach interrupt](https://gist.github.com/futureshocked/c4137714fc15d1c59cb81b3f46b74354)
+
 **Fire control**
 This code will create two threads: one for controlling the cannon motor and one for checking the fired pin. The cannon motor thread will run every 10 milliseconds and continuously output a high signal to the cannonMotorPin while the motor is running. The checkFiredPin thread will also run every 10 milliseconds and check the status of the firedPin. If the firedPin is high, it means that the cannon has fired and the thread will stop the motor.
 
