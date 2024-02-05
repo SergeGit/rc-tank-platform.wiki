@@ -41,6 +41,9 @@ A FSM controls the firing of the cannon. The states for the fire control are:
 
 In the `READY` state, the command for firing is received and the state can change to 
 
+There is now an `IDLE`state. Threading is also used for getting faster reaction on the cannon firing.
+It might be of interest to have threading disabled in `IDLE`, but going to `STANDBY`, threading is enabled for cannon firing control. 
+
 ![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/9f127b23-e0ed-4eff-a9f0-aec699d3a282)
 
 
