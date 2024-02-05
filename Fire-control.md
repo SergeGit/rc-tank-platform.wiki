@@ -5,6 +5,8 @@ The fire control has the motor operating in only one direction an is controlled 
 
 The simplification of the circuit can be seen below.
 
+
+
 ![image](https://user-images.githubusercontent.com/22202747/212172704-59d95543-bd54-4fd7-bab4-c124a48b182c.png)
 
 [- link](https://www.bristolwatch.com/ele/uln2003a.htm)
@@ -38,6 +40,9 @@ A FSM controls the firing of the cannon. The states for the fire control are:
 * `FIRED`
 
 In the `READY` state, the command for firing is received and the state can change to 
+
+![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/9f127b23-e0ed-4eff-a9f0-aec699d3a282)
+
 
 ![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/5fbbb99c-0ac6-410e-b96f-fb0185791bdf)
 
