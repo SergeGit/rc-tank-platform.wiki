@@ -43,6 +43,7 @@ In the `READY` state, the command for firing is received and the state can chang
 
 There is now an `IDLE`state. Threading is also used for getting faster reaction on the cannon firing.
 It might be of interest to have threading disabled in `IDLE`, but going to `STANDBY`, threading is enabled for cannon firing control. 
+An example of a thread that is started / destroyed can be seen in this [link1](https://github.com/ivanseidel/ArduinoThread/issues/21), [link2](https://github.com/ivanseidel/ArduinoThread/tree/master).
 
 ![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/9f127b23-e0ed-4eff-a9f0-aec699d3a282)
 
