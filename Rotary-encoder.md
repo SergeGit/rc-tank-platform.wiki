@@ -3,6 +3,14 @@
 - [Rotary encoder interrupt](https://deepbluembedded.com/arduino-interrupts-tutorial-examples/)
 - [Optical rotary encoder schematic](https://www.electroschematics.com/arduino-optical-position-rotary-encoder/)
 - [Arduino sketch for Epson optical encoder](https://bchtechnologies.com/blog/arduino-sketch-for-epson-deip91-optical-encoder)
+- [best steps on how to make an incremental optical encoder](https://forum.arduino.cc/t/how-to-make-an-incremental-optical-encoder-with-2-phases-cheaply/889652/22)
+https://forum.arduino.cc/t/using-a-canon-printer-incremental-encoder-datasheet/1112039/5
+https://bchtechnologies.com/blog/program-arduino-optical-encoder/
+https://forum.arduino.cc/t/optical-encoder-printer/355575/5
+https://deepbluembedded.com/arduino-motor-encoder-optical-encoder-interfacing/
+https://electricdiylab.com/how-to-connect-optical-rotary-encoder-with-arduino/
+https://docs.rs-online.com/8ba3/A700000007077627.pdf
+https://www.youtube.com/watch?v=yYwi9l0GF-w
 
 
 - [Stepper motor emulator](https://circuitcellar.com/research-design-hub/projects/stepper-motor-emulator-part-1/) [link](https://github.com/misan/dcservo/blob/master/README.md)
