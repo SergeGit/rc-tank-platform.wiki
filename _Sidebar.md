@@ -19,7 +19,7 @@ Tank functions:
 * [[Fire control|Fire control]]
 * [[Light control|Light control]]
 * [[Laser control|Laser control]] - IR light
-* [[Turret rotation|Rotary encoder]]
+* [[Rotary position|Rotary encoder]]
 * [[GPS position|GPS mapping]]
 * [[I2C communication|I2C communication]]
 
