@@ -13,12 +13,12 @@ This is the project wiki explaining the work done on an RC controlled tank with 
 - [ ] **PS3 controller** (70%)
 - [ ] **Gamepad control** 
   - [ ] **I<sup>2</sup>C communication**
-  - [ ] **Track control**
-  - [ ] **Turret rotation control** 
+  - [x] **Track control**
+  - [x] **Turret rotation control** 
 - [x] **Slipring installation**
 - [ ] **Gamepad control**
-  - [ ] **Turret elevation**
-  - [ ] **Fire control** 
+  - [x] **Turret elevation**
+  - [x] **Fire control** 
   - [ ] **Light control** (Laser installation | IR test)
 
 - [ ] **Computer vision**
