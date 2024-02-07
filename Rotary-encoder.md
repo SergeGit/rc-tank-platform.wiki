@@ -1,4 +1,5 @@
 # Links
+- [Youtube pin configurations explained](https://www.youtube.com/watch?v=a55EwMSIy2w)
 - [detachInterrupt with a rotary encoder](https://gist.github.com/futureshocked/c4137714fc15d1c59cb81b3f46b74354)
 - [Rotary encoder interrupt](https://deepbluembedded.com/arduino-interrupts-tutorial-examples/)
 - [Optical rotary encoder schematic](https://www.electroschematics.com/arduino-optical-position-rotary-encoder/)
