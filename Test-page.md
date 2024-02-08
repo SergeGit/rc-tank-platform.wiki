@@ -9,6 +9,7 @@ https://pyshine.com/Real-time-streaming-protocol-and-opencv-in-Python/
 https://github.com/banchee/pirobot
 https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/
 
+https://gillescallebaut.github.io/schoolmaterial/samenvattingen/2013_2014/elektronica_gilles_callebaut_public.pdf
 
 # Arduino Markdown 
 Markdown rules for Arduino code can be found as [Arduino Markdown instructions](https://chiselapp.com/user/blister75/repository/Arduino/md_rules)
