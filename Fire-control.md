@@ -33,6 +33,9 @@ GND (UBEC)| E (Enable Pin) |
 # Fire control status
 The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D13 and the other side to  GND.
 
+# Threading
+An extra chapter should be created to explain threading in the main function and it should also be looked into to enable and disable certain threads during operation. 
+
 # Code
 A FSM controls the firing of the cannon. The states for the fire control are:
 * `READY` 
