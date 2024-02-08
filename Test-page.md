@@ -4,7 +4,7 @@ https://forum.arduino.cc/t/how-to-make-a-schematic-you-can-post/675103
 https://forum.arduino.cc/t/how-to-make-a-schematic-you-can-post/675103/10  
 
 https://godbolt.org/
-
+[Logic gates](https://rits.el-be.eu/faq/faqdetail.php?ond=DMX&hfst=Communicatie&link=412)
 https://github.com/Henil-08/Pi-Car  
 https://community.element14.com/products/arduino/b/blog/posts/raspberry-pi-and-arduino-i2c-communication  
 https://stackoverflow.com/questions/24807785/raspberrypi-to-arduino-send-and-receive-string
@@ -14,6 +14,7 @@ https://pyshine.com/Real-time-streaming-protocol-and-opencv-in-Python/
 https://github.com/banchee/pirobot
 https://linuxize.com/post/how-to-use-scp-command-to-securely-transfer-files/
 
+[Github electronica website](https://gillescallebaut.github.io/schoolmaterial/samenvattingen/2013_2014/elektronica_gilles_callebaut_public.pdf)
 https://gillescallebaut.github.io/schoolmaterial/samenvattingen/2013_2014/elektronica_gilles_callebaut_public.pdf
 
 # Arduino Markdown 
