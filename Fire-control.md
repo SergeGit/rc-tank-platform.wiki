@@ -60,6 +60,22 @@ This code will create two threads: one for controlling the cannon motor and one 
 
 
 The motor will not start running immediately on initialization. The motor will only start running after receiving a fire command. This is because the fire command starts the cannonMotorThread, which is responsible for controlling the motor. The cannonMotorThread only starts running after it is started by the fireCannon() function.
+```diff
+    case FireState::READY:
+      // Listen for fire command
+      // Serial.println("READY");
+      if (fireCommand) {
+        fireCommand = false;
++        // Attach interrupt routine
++        attachInterrupt(digitalPinToInterrupt(fireFeedbackPin), fireFeedbackInterrupt, FALLING);
+        state = FireState::FIRING;
+        }
+      if (!enableCannon) {
+        state = FireState::IDLE;    // Transition to IDLE when safety is not enabled
+        }
+      break;
+```
+
 
 ```c
 #include <ArduinoThread.h>
