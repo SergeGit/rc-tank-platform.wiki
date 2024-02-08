@@ -1,5 +1,7 @@
-[Circuit drawings](https://www.circuit-diagram.org/editor/)
-https://forum.arduino.cc/t/how-to-make-a-schematic-you-can-post/675103
+# Circuit drawing
+[Circuit drawings](https://www.circuit-diagram.org/editor/)  
+https://forum.arduino.cc/t/how-to-make-a-schematic-you-can-post/675103  
+https://forum.arduino.cc/t/how-to-make-a-schematic-you-can-post/675103/10  
 
 https://godbolt.org/
 
