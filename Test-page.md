@@ -1,3 +1,6 @@
+[Circuit drawings](https://www.circuit-diagram.org/editor/)
+https://forum.arduino.cc/t/how-to-make-a-schematic-you-can-post/675103
+
 https://godbolt.org/
 
 https://github.com/Henil-08/Pi-Car  
