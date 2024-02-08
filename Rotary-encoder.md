@@ -32,6 +32,16 @@ Speed up encoder ISR
 - [High resolution encoder](https://forum.arduino.cc/t/optical-encoder-issues-high-resolution-encoder/17762/3)
 
 
+# Hardware
+Here is how to wire it. The 47KΩ pullup resistor (and +5V) can be replaced with the internal pullup on a digital pin.  
+That means IR led should suffice with around 15 mA. 
+![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/32637456-cf58-4625-9a07-5de95dc9d491)  
+https://www.electroschematics.com/arduino-optical-position-rotary-encoder/  
+https://forum.arduino.cc/t/74hc126d-buffer-ic-with-arduino-uno-3/116601/3  
+https://forum.arduino.cc/t/how-to-make-an-incremental-optical-encoder-with-2-phases-cheaply/889652/6  
+
+[Motor rotation code](https://forum.arduino.cc/t/dc-motor-with-enconder/1175365/10)
+
 # Code
 
 https://forum.arduino.cc/t/optical-encoder-from-hp-printer/18512
