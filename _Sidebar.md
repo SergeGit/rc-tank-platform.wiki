@@ -16,7 +16,7 @@ Protection functions:
 Tank functions:
 * [[Track control|Track control]]
 * [[Turret control|Turret control]]
-* [[Cannon control|Fire control]]
+* [[Cannon fire control|Fire control]]
 * [[Light control|Light control]]
 * [[Laser control|Laser control]] - IR light
 * [[Rotary position|Rotary encoder]]
