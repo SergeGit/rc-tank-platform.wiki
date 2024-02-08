@@ -11,8 +11,9 @@ https://forum.arduino.cc/t/optical-encoder-printer/355575/5
 https://deepbluembedded.com/arduino-motor-encoder-optical-encoder-interfacing/
 https://electricdiylab.com/how-to-connect-optical-rotary-encoder-with-arduino/
 https://docs.rs-online.com/8ba3/A700000007077627.pdf
-https://www.youtube.com/watch?v=yYwi9l0GF-w
-
+https://www.youtube.com/watch?v=yYwi9l0GF-w  
+https://rits.el-be.eu/faq/faqdetail.php?ond=DMX&hfst=Communicatie&link=412  
+[Mouse sensor](https://www.instructables.com/low-cost-air-flow-sensor/)
 
 - [Stepper motor emulator](https://circuitcellar.com/research-design-hub/projects/stepper-motor-emulator-part-1/) [link](https://github.com/misan/dcservo/blob/master/README.md)
 - [Arduino PID control](http://brettbeauregard.com/blog/2011/04/improving-the-beginners-pid-introduction/)
@@ -44,7 +45,7 @@ https://forum.arduino.cc/t/how-to-make-an-incremental-optical-encoder-with-2-pha
 
 # Code
 
-https://forum.arduino.cc/t/optical-encoder-from-hp-printer/18512
+[Encoder example rpm calculation](https://forum.arduino.cc/t/dc-motor-with-enconder/1175365/10)
 ```
 Got the encoder working without any circuitry at all. I simply had to remove the pull up resistor code in the encoder examples page for "Tighten up ISRs" example.
 
