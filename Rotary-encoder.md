@@ -1,3 +1,8 @@
+# TODO
+- [x] Principle of operation Opto-coupler
+- [x] Shave the print board and mount
+- [x] Calibration point
+ 
 # Links
 - [Youtube pin configurations explained](https://www.youtube.com/watch?v=a55EwMSIy2w)
 - [detachInterrupt with a rotary encoder](https://gist.github.com/futureshocked/c4137714fc15d1c59cb81b3f46b74354)
@@ -34,9 +39,20 @@ Speed up encoder ISR
 
 
 # Hardware
-Here is how to wire it. The 47KΩ pullup resistor (and +5V) can be replaced with the internal pullup on a digital pin.  
-That means IR led should suffice with around 15 mA. 
+The encoder measurement on the turret makes use of a slotted _Photo Interrupter_ module with an IR LED and a Photo Transistor mounted facing each other enclosed in plastic. The Photo Interrupter can detect when an object passes between these two components. 
+
+The wiring of the Photo Interrupter has the IR LED fed with +5V limited with 330Ω resistance. This results in an 8mA current. The transistor is set with a Pull-Up resistor. The 47KΩ pullup resistor (and +5V) can be replaced with the internal pullup on a digital pin. 
+In this configuration the digital pin measures: 
+* BLOCKED == HIGH
+* UNBLOCKED == LOW  
+ 
 ![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/32637456-cf58-4625-9a07-5de95dc9d491)  
+
+The encoder measures the teeth on the turret ring as it rotates. The direction of the rotation in combination with the number of teeth measured are used for calculating the degrees of rotation of the turret.
+
+A calibration point pointing to turret 0&deg; direction results in initial point for the incremental encoder measurement. The calibration can be done at the startup of the Tank or update the position automatically when passing the calibration position. 
+
+
 https://www.electroschematics.com/arduino-optical-position-rotary-encoder/  
 https://forum.arduino.cc/t/74hc126d-buffer-ic-with-arduino-uno-3/116601/3  
 https://forum.arduino.cc/t/how-to-make-an-incremental-optical-encoder-with-2-phases-cheaply/889652/6  
@@ -46,70 +62,44 @@ https://forum.arduino.cc/t/how-to-make-an-incremental-optical-encoder-with-2-pha
 # Code
 
 [Encoder example rpm calculation](https://forum.arduino.cc/t/dc-motor-with-enconder/1175365/10)
-```
-Got the encoder working without any circuitry at all. I simply had to remove the pull up resistor code in the encoder examples page for "Tighten up ISRs" example.
-
-The encoder datasheet i mentioned above is the wrong unit, its basically a HEDS-9700.
-
-It provides a 0 Volt Low, 5 Volt High square wave ouptut, so simply putting channel A to Digital I/O 2 and B to 3 works awesome.
-
-With this setup I am getting a resolution of 0.05°!!!!!
-```
 
 **Example code**
 ```c
-enum PinAssignments {
-encoderPinA = 2,
-encoderPinB = 3,
-clearButton = 8
-};
+/*******************************************************************************
+   THIS SOFTWARE IS PROVIDED IN AN "AS IS" CONDITION. NO WARRANTY AND SUPPORT
+   IS APPLICABLE TO THIS SOFTWARE IN ANY FORM. CYTRON TECHNOLOGIES SHALL NOT,
+   IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL OR CONSEQUENTIAL
+   DAMAGES, FOR ANY REASON WHATSOEVER.
+ ********************************************************************************
+   DESCRIPTION:
+   The code sets up the optical encoder measurement to measure the rotation position
+   of the turret. The measurements is achieved via an interrupt pin.
 
-volatile unsigned int encoderPos = 0;
-unsigned int lastReportedPos = 1;
+   CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
 
-boolean A_set = false;
-boolean B_set = false;
+   Arduino D2   - Optical encoder (interrupt)
+   Arduino A7   - Rear lights (red)
+ *******************************************************************************/
 
-void setup() {
+// Define pins
 
-pinMode(encoderPinA, INPUT);
-pinMode(encoderPinB, INPUT);
-pinMode(clearButton, INPUT);
-digitalWrite(clearButton, HIGH);
 
-// encoder pin on interrupt 0 (pin 2)
-attachInterrupt(0, doEncoderA, CHANGE);
-// encoder pin on interrupt 1 (pin 3)
-attachInterrupt(1, doEncoderB, CHANGE);
 
-Serial.begin(9600);
-}
+void encoder_config() {
+  // Initialization of Light_ctrl 
 
-void loop(){
-if (lastReportedPos != encoderPos) {
-Serial.print("Index:");
-Serial.print(encoderPos, DEC);
-Serial.println();
-lastReportedPos = encoderPos;
-}
-if (digitalRead(clearButton) == LOW) {
-encoderPos = 0;
-}
+  // pinout encoder
+  pinMode(encoderPin, INPUT_PULLUP);   // Set the LED pin as an output
+  pinMode(clearPin, INPUT);    // Set the LED pin as an output
+
+  // encoder pin on interrupt 0 (pin 2)
+  attachInterrupt(0, doEncoder, RISING);
 }
 
 // Interrupt on A changing state
-void doEncoderA(){
-// Test transition
-A_set = digitalRead(encoderPinA) == HIGH;
-// and adjust counter + if A leads B
-encoderPos += (A_set != B_set) ? +1 : -1;
-}
-
-// Interrupt on B changing state
-void doEncoderB(){
-// Test transition
-B_set = digitalRead(encoderPinB) == HIGH;
-// and adjust counter + if B follows A
-encoderPos += (A_set == B_set) ? +1 : -1;
+void doEncoder(){
+  // Test transition
+  // Adjust counter + if A leads B
+  encoderPos += 1;
 }
 ```
