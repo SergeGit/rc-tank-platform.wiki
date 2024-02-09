@@ -2,7 +2,8 @@
 - [x] Principle of operation Opto-coupler
 - [ ] Shave the print board and mount (DI2 can be used as Arduino pin)
 - [ ] Calibration point to digital input
-- [ ] 
+- [ ] Reference frame in degrees for turret rotation
+- [ ] Auto calibration
  
 # Links
 - [Youtube pin configurations explained](https://www.youtube.com/watch?v=a55EwMSIy2w)
