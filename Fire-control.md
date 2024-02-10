@@ -30,14 +30,10 @@ GND (UBEC)| E (Enable Pin) |
   | Output Pin 2C | Motor - (White)
   | Output Pin 1C | Motor - (White)
 
-# Fire control status
 
-
-# Threading
-An extra chapter should be created to explain threading in the main function and it should also be looked into to enable and disable certain threads during operation. 
-
-# Code
+# States
 A FSM controls the firing of the cannon. The states for the fire control are:
+* `IDLE`
 * `READY` 
 * `FIRING`
 * `FIRED`
@@ -58,6 +54,11 @@ An example of a thread that is started / destroyed can be seen in this [link1](h
 [Example using Detach interrupt](https://gist.github.com/futureshocked/c4137714fc15d1c59cb81b3f46b74354)  
 [Pull - up resistor](https://roboticsbackend.com/arduino-input_pullup-pinmode/)
 
+# Threading
+An extra chapter should be created to explain threading in the main function and it should also be looked into to enable and disable certain threads during operation. 
+
+
+# Code
 **Fire control**
 This code will create two threads: one for controlling the cannon motor and one for checking the fired pin. The cannon motor thread will run every 10 milliseconds and continuously output a high signal to the cannonMotorPin while the motor is running. The checkFiredPin thread will also run every 10 milliseconds and check the status of the firedPin. If the firedPin is high, it means that the cannon has fired and the thread will stop the motor.
 
