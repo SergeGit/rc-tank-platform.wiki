@@ -64,78 +64,103 @@ This code will create two threads: one for controlling the cannon motor and one 
 
 
 The motor will not start running immediately on initialization. The motor will only start running after receiving a fire command. This is because the fire command starts the cannonMotorThread, which is responsible for controlling the motor. The cannonMotorThread only starts running after it is started by the fireCannon() function.
-```diff
+
+**Fire_control.ino**
+```c
+/*******************************************************************************
+   THIS SOFTWARE IS PROVIDED IN AN "AS IS" CONDITION. NO WARRANTY AND SUPPORT
+   IS APPLICABLE TO THIS SOFTWARE IN ANY FORM. CYTRON TECHNOLOGIES SHALL NOT,
+   IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL OR CONSEQUENTIAL
+   DAMAGES, FOR ANY REASON WHATSOEVER.
+ ********************************************************************************
+   DESCRIPTION:
+   This code controls the firing of the turret. 
+   The firing motor is controlled via an ULN2001 Darlington transistor array.
+   The feedback of firing is received via resistance to ground switch circuit.
+   An interrupt on the feedback trigger is used for determining fired status.
+
+   CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
+   
+   Arduino 13 - Digital output fire motor control - ULN2001AN/(4-6B) via ..Ω  
+   Arduino 02 - Digital input fired feeback (on interrupt pin)
+ *******************************************************************************/
+
+// Define pins
+const int fireMotorPin = 13;    // Darlington transistor controlled via A3
+const int fireFeedbackPin = 2;  // Feedback pin on interrupt pin
+
+// Finite State Machine (FSM)
+// enum FireState {IDLE, READY, FIRING, FIRED};   // To Main program
+// FireState state = FireState::IDLE;      // To Main program Initial state
+
+// Parameters
+// bool enableCannon;          // To main program
+// bool fireCommand;           // To main program
+volatile boolean fireFeedbackReceived = false;
+
+// Function to set up Fire control 
+void setup_Fire_ctrl() {
+  // pinout Fire control
+  pinMode(fireMotorPin, OUTPUT);
+  pinMode(fireFeedbackPin, INPUT_PULLUP);
+  enableCannon = false;
+  fireCommand = false;
+  digitalWrite(fireMotorPin, LOW);
+}
+
+// Functions
+void fireFeedbackInterrupt() {
+  // Detach interrupt routine
+  detachInterrupt(digitalPinToInterrupt(fireFeedbackPin));
+  fireFeedbackReceived = true;
+  Serial.println("interrupt");
+}
+
+// Function to control Fire motor based on FSM
+void fire_ctrl() {
+  // State switching
+  switch (state) {
+    case FireState::IDLE:
+      // transition to READY if cannon enabled
+      // Serial.println("IDLE");
+      if (fireCommand) {
+        fireCommand = false;
+        }
+      if (enableCannon) {
+        state = FireState::READY;
+      }
+      break;
+
     case FireState::READY:
       // Listen for fire command
       // Serial.println("READY");
       if (fireCommand) {
         fireCommand = false;
-+        // Attach interrupt routine
-+        attachInterrupt(digitalPinToInterrupt(fireFeedbackPin), fireFeedbackInterrupt, FALLING);
+        // Attach interrupt routine
+        attachInterrupt(digitalPinToInterrupt(fireFeedbackPin), fireFeedbackInterrupt, FALLING);
         state = FireState::FIRING;
         }
       if (!enableCannon) {
         state = FireState::IDLE;    // Transition to IDLE when safety is not enabled
         }
       break;
-```
 
+    case FireState::FIRING:
+      Serial.println("FIRING");
+      digitalWrite(fireMotorPin, HIGH);
+      if(fireFeedbackReceived){
+        state = FireState::FIRED;
+        };
+      break;
 
-```c
-#include <ArduinoThread.h>
-
-// Define pins
-const int cannonMotorPin = 12;
-const int fireCommandPin = 2;
-const int firedPin = 13;
-
-// Flag to indicate if the cannon has fired
-bool hasFired = false;
-
-// Thread for controlling the cannon motor
-Thread cannonMotorThread;
-
-void startMotor() {
-  digitalWrite(cannonMotorPin, HIGH);
-}
-
-void stopMotor() {
-  digitalWrite(cannonMotorPin, LOW);
-}
-
-void checkFiredPin() {
-  if (digitalRead(firedPin) == HIGH) {
-    hasFired = true;
-    stopMotor();
+    case FireState::FIRED:
+      digitalWrite(fireMotorPin, LOW);
+      Serial.println("FIRED");
+      fireFeedbackReceived = false;     
+      // After firing back to ready
+      state = FireState::READY;
+      break;    
   }
-}
-
-void fireCannon() {
-  cannonMotorThread.start(startMotor);
-}
-
-void receiveFireCommand() {
-  int fireCmd = digitalRead(fireCommandPin);
-  if (fireCmd == HIGH) {
-    fireCannon();
-  }
-}
-
-void setup() {
-  pinMode(cannonMotorPin, OUTPUT);
-  pinMode(fireCommandPin, INPUT);
-  pinMode(firedPin, INPUT);
-
-  // Start the threads
-  cannonMotorThread.onRun(startMotor);
-  cannonMotorThread.setInterval(10);  // Check fired pin every 10 milliseconds
-
-  Serial.begin(9600);
-}
-
-void loop() {
-  receiveFireCommand();
-  checkFiredPin();
 }
 ```
 
