@@ -1,16 +1,16 @@
 # Cannon control
-The control for firing the cannon has the cannon motor rotating in one direction loading a spring. The spring is loaded past a certain point, it unloads and fires a pellet. The unloading of the spring is detected via 2 status wires as a result of a switch closing at the spring loading point.
+The control for firing the cannon has the cannon motor rotating, loading a spring. The spring is loaded past a certain point, it unloads and fires a pellet. The unloading of the spring is detected via 2 status wires as a result of a switch closing at the spring loading point.
 
-The fire control has the motor operating in only one direction an is controlled by an ON/OFF control via digital pin **D12** on the Arduino Nano. The motor voltage is controlled by transistors in the ULN2001AN Darlington transistor array. The ULN2001AN has a flywheel diode in parallel to the motor protect the transistor. 
+The cannon is situated in the turret and is controlled by the Turret Arduino.
+The fire mechanism has the motor operating in only one direction an is controlled by an ON/OFF control via digital pin **D13** on the Arduino Nano. The motor voltage is controlled by transistors in the [ULN2001AN](https://www.bristolwatch.com/ele/uln2003a.htm) Darlington transistor array. The ULN2001AN has a flywheel diode in parallel to the motor protecting the transistor. 
 
 The simplification of the circuit can be seen below.
 
-
-
 ![image](https://user-images.githubusercontent.com/22202747/212172704-59d95543-bd54-4fd7-bab4-c124a48b182c.png)
 
-[- link](https://www.bristolwatch.com/ele/uln2003a.htm)
+The unloading of the spring can be measured in the closing of a switch circuit. This is a low resistance circuit that can be measured using a digital pin on the Arduini. The closing of the circuit can be very fast, such that the staus can be best detected via the _interrupt routine_ of an Arduino pin (D2, D3). 
 
+# Circuit
 Arduino Nano| ULN2001AN | Fire control motor
 -- | -- | --
 D12 | Input Pin 1B | 
@@ -31,7 +31,7 @@ GND (UBEC)| E (Enable Pin) |
   | Output Pin 1C | Motor - (White)
 
 # Fire control status
-The Firing control status can be measured via a low resistance circuit via **D13** (INPUT_PULLUP) to GND. The Fire status connects one side to pin D13 and the other side to  GND.
+
 
 # Threading
 An extra chapter should be created to explain threading in the main function and it should also be looked into to enable and disable certain threads during operation. 
