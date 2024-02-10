@@ -164,52 +164,101 @@ void fire_ctrl() {
 }
 ```
 
-
-
-
-
-
-**Threading example**
-
+# Test code
+**TurretFireThread_Test.ino**
 ```c
-#include <Arduino.h>
+/*******************************************************************************
+   THIS SOFTWARE IS PROVIDED IN AN "AS IS" CONDITION. NO WARRANTY AND SUPPORT
+   IS APPLICABLE TO THIS SOFTWARE IN ANY FORM. CYTRON TECHNOLOGIES SHALL NOT,
+   IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL OR CONSEQUENTIAL
+   DAMAGES, FOR ANY REASON WHATSOEVER.
+ ********************************************************************************
+   DESCRIPTION:
+   This is the test code for testing the Fire control function.
+   The firing of turret is controlled via a state machine.
+
+   CONNECTIONS (Arduino nano v3 - Atmega328P, old bootloader):
+ *******************************************************************************/
+// Libraries
 #include <Thread.h>
+#include <ThreadController.h>
 
-const int ledPin = 13; // Define the LED pin
-const int inputPin = 2; // Define the input pin for enabling/disabling blinking
+// Threads
+ThreadController master = ThreadController();   // ThreadController
+Thread* mainThread = new Thread();              // Thread as a pointer (longest time)
+Thread cannonThread = Thread();
 
-Thread blinkThread; // Create a thread for blinking
-bool blinkEnabled = false; // Variable to control blinking
+// Finite State Machine (FSM)
+enum FireState {
+  IDLE,
+  READY,
+  FIRING,
+  FIRED
+};
+FireState state = FireState::IDLE;  // Initial state FSM
 
-void blink() {
-  while (true) {
-    if (blinkEnabled) {
-      digitalWrite(ledPin, HIGH); // Turn on the LED
-      delay(500); // Wait for 0.5 seconds
-      digitalWrite(ledPin, LOW); // Turn off the LED
-      delay(500); // Wait for 0.5 seconds
-    }
-  }
-}
+// Parameters
+bool enableCannon;
+bool fireCommand;
 
-void checkInputPin() {
-  if (digitalRead(inputPin) == HIGH) {
-    blinkEnabled = true; // Enable blinking if input pin is high
-  } else {
-    blinkEnabled = false; // Disable blinking if input pin is low
-  }
-}
+// Keyboard assignment for fire control
+#define ENABLE_CMD 'E'
+#define FIRE_CMD 'F'
+#define STOP 'S'
 
+
+// Initialisation
 void setup() {
-  pinMode(ledPin, OUTPUT); // Set the LED pin as an output
-  pinMode(inputPin, INPUT); // Set the input pin as an input
-
-  blinkThread.start(blink); // Start the blink thread
-
-  attachInterrupt(digitalPinToInterrupt(inputPin), checkInputPin, CHANGE); // Attach an interrupt to detect changes in the input pin
+  // Serial.begin(38400);
+  Serial.begin(9600);
+  setup_Fire_ctrl();    // Setting up fire control 
+  
+  // Start Threads
+  mainThread->onRun(keyboard_ctrl);
+  mainThread->setInterval(500);
+  //
+  cannonThread.onRun(fire_ctrl);
+  cannonThread.setInterval(20);
+  //
+  master.add(mainThread);
+  master.add(&cannonThread);  // & to pass the pointer to it
 }
 
+void keyboard_ctrl(){
+  char byte = 0;
+  // press z to cancel and exit
+  Serial.readBytes(&byte, 1);
+
+  // FIRE CONTROL VIA KEYBOARD CONTROL  
+  // -----------------------------------
+  // press S to ENABLE SAFETY cannon
+  if (byte == STOP) {
+    //Enable Safety for cannon
+    enableCannon = false;
+    Serial.print("Command: SAFETY ON \n");
+  }
+
+  // press E for DISABLE SAFETY cannon
+  if (byte == ENABLE_CMD) {
+    //Disable Safety for cannon
+    enableCannon = true;
+    Serial.print("Command: SAFETY OFF \n");
+  }
+  // press F for Firing command cannon
+  if (byte == FIRE_CMD) {
+    //Set Fire command
+    Serial.print("Command: Firing \n");
+    fireCommand = true; 
+  }
+  // press z for Exit
+  if (byte == 'z'){
+    Serial.print("Done \n");
+    Serial.end();
+  }
+}
+    
 void loop() {
-  // Other code that does not affect blinking
+  master.run(); // run thread controller
 }
+
 ```
