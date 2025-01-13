@@ -1,6 +1,11 @@
 # Links 
 [Youtube - Get started with a D1 mini (ESP8266) in under 5 minutes](https://www.youtube.com/watch?v=WnRk8w7SyTo)
 
+Pinout  - https://bret-mcgee.me.uk/2023/06/25/rs485-solis-ginlong-exceedconn-connectors-and-pinout/
+Modbus - https://community.home-assistant.io/t/solis-inverter-modbus-integration/292553
+Upgrade - https://www.briandorey.com/post/solar-upgrade-solis-1-5kw-inverter-raspberry-pi-rs485-logging
+ESPHome - https://esphome.io/
+
 # Steps Arduino IDE
 ## Install **Arduino IDE**
 
