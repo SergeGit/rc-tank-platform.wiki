@@ -35,7 +35,10 @@ Automation:
 Visualisation:
 * [[Dashboard|RC tank dashboard]]
 
-
+Programmer:
+* [[Setup Arduino|Arduino programmer]]
+* [[Setup ESP32 board|ESP32 programmer]]
+* [[Setup ESP8266 board|ESP8266 programmer]]
 
 Testing
 * [[Test code|Test page]]
