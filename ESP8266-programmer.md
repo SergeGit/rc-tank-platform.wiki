@@ -24,7 +24,7 @@ The first program to check whether this is working is the ESP822 example `blink`
 
 ## Set Program
 In Arduino IDE, program the following code `solis2influx.ino`
-```
+```c
 /*
 
    solis2influx.ino
