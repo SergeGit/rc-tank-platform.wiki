@@ -14,3 +14,12 @@ And add the following Url:
 ```
 https://arduino.esp8266.com/stable/package_esp8266com_index.json
 ```
+
+Then install the "ESP8266" via the Board Manager. 
+
+## Select correct board
+With the `WEMOS D1 mini v4.0.0` connected, we need to select the associated board as 'LOLIN(WEMOS) D1 mini (clone)'.
+
+The first program to check whether this is working is the ESP822 example 'blink'.
+
+
