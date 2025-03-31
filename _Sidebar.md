@@ -1,7 +1,7 @@
 Content:
 * [[Home|Home]]
 
-Technical Specifications:
+Specifications:
 * [[Technical specifications|Technical specifications]]
 
 Hardware: 
