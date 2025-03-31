@@ -1,6 +1,9 @@
 Content:
 * [[Home|Home]]
 
+Technical Specifications:
+* [[Technical specifications|Technical specifications]]
+
 Hardware: 
 * [[Hardware setup|Mechanical configuration]]
 * [[Battery circuit|Battery control circuit]]
