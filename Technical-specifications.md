@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-This document provides technical specifications for the remote-controlled tank platform, detailing both hardware components and software requirements for developers. The platform consists of a tank hull with motorized tracks, a turret assembly with rotation and elevation capabilities, weapon firing mechanism, lighting systems, and infrared sensors.
+This document provides technical specifications for the remote-controlled tank platform, detailing both hardware components and software requirements for developers. The platform consists of a tank hull with motorized tracks, a turret assembly with rotation and elevation capabilities, weapon firing mechanism, lighting systems, and a multitude of sensors.
 
 ## 2. Hardware Components
 
@@ -12,7 +12,8 @@ This document provides technical specifications for the remote-controlled tank p
 | Hull Structure | [Material specs needed] | Main body housing internal components |
 | Tracks | [Track type/dimensions needed] | Left and right track assemblies |
 | Drive Motors | DC motors (x2) | One motor per track for differential steering |
-| Motor Controller | [Controller specs needed] | For precise track motor control |
+| Motor Controller | 2-channel motor driver | For precise track motor control |
+| Slip Ring | [Specification needed] | Allows electrical connections through rotating joint |
 | Power System | [Battery specs needed] | Main power supply for all systems |
 
 ### 2.2 Turret Assembly
@@ -21,22 +22,35 @@ This document provides technical specifications for the remote-controlled tank p
 | Turret Structure | [Material/dimensions needed] | Rotatable upper assembly |
 | Turret Rotation Motor | DC motor | 360° rotation capability |
 | Gun Elevation Motor | DC motor | For vertical positioning of the main gun |
-| Firing Mechanism | DC motor/solenoid | For triggering the firing action |
+| Firing Mechanism | DC motor | For triggering the firing action |
+| Fire Feedback Sensor | [Sensor type needed] | Confirms firing action completion |
+
 
 ### 2.3 Lighting System
 | Component | Specification | Notes |
 |-----------|---------------|-------|
 | Front Lights | [LED specs needed] | Illumination for forward visibility |
 | Rear Lights | [LED specs needed] | Rear position indicators |
+| Gun Light | Red LED | Visual indicator for gun status |
 | Light Controller | [Controller specs needed] | For managing lighting states and modes |
 
 ### 2.4 Sensor System
 | Component | Specification | Notes |
 |-----------|---------------|-------|
-| IR Sensors | [IR sensor specs needed] | For object detection and environmental awareness |
-| Sensor Interface | [Interface type needed] | For processing sensor data |
+| Turret IR LED | [Specification needed] | IR emitter for sensing/communication |
+| Turret IR Sensor | [Specification needed] | IR detector for sensing/communication |
+| Laser Indicator | Laser LED | Target aiming system |
+| Camera | [Resolution/specs needed] | Visual input for object detection and environmental awareness |
 
-### 2.5 Control System
+### 2.5 Power System
+| Component | Specification | Notes |
+|-----------|---------------|-------|
+| Main Battery | [Voltage/capacity needed] | Primary power source |
+| Backup Battery | [Voltage/capacity needed] | Secondary power source |
+| Battery Control Board | [Specification needed] | For battery management and power distribution |
+| Battery Elimination Circuit (UBEC) | [Current rating needed] | Provides stable voltage conversion |
+
+### 2.6 Control System
 | Component | Specification | Notes |
 |-----------|---------------|-------|
 | Main Controller | [Microcontroller specs needed] | Central processing unit |
