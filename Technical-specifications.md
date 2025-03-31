@@ -8,12 +8,11 @@ This document provides technical specifications for the remote-controlled tank p
 ### 2.1 Tank Hull Assembly
 | Component | Specification | Notes |
 |-----------|---------------|-------|
-| Hull Structure | [Material specs needed] | Main body housing internal components |
-| Tracks | [Track type/dimensions needed] | Left and right track assemblies |
-| Drive Motors | DC motors (x2) | One motor per track for differential steering |
+| Hull Structure | [Material: 6061 Aluminum Alloy; Dimensions: 300 mm x 200 mm x 50 mm; Weight: 1.5 kg; Surface: Powder-coated finish] | Main body housing internal components |
+| Tracks | [Material: Reinforced rubber with embedded steel cables; Dimensions: 20 mm (width) x 300 mm (length); Weight: 0.5 kg per track] | Left and right track assemblies |
+| Drive Motors | 12V DC motor (x2); Operating Speed: 200 RPM; Power: 50W; Stall Torque: 1.2 Nm; Operating Temperature: –10°C to +50°C| One motor per track for differential steering |
 | Motor Controller | 2-channel motor driver | For precise track motor control |
-| Slip Ring | [Number of circuits, current rating, voltage rating, rotational speed, and material.] | Allows electrical connections through rotating joint |
-| Power System | [Battery specs needed] | Main power supply for all systems |
+| Slip Ring | [Number of circuits, current rating, voltage rating, rotational speed, and material.] | Ensure uninterrupted electrical connections between hull and rotating turret |
 
 ### 2.2 Turret Assembly
 | Component | Specification | Notes |
@@ -22,7 +21,7 @@ This document provides technical specifications for the remote-controlled tank p
 | Turret Rotation Motor | DC motor | 360° rotation capability |
 | Gun Elevation Motor | DC motor | For vertical positioning of the main gun |
 | Firing Mechanism | DC motor | For triggering the firing action |
-| Fire Feedback Sensor | [Sensor type needed] | Confirms firing action completion |
+| Fire Feedback Sensor | [ Type (e.g., Hall effect, optical).] | Confirms firing action completion |
 
 ### 2.3 Lighting System
 | Component | Specification | Notes |
@@ -38,7 +37,7 @@ This document provides technical specifications for the remote-controlled tank p
 | Turret IR LED | [Specification needed] | IR emitter for sensing/communication |
 | Turret IR Sensor | [Specification needed] | IR detector for sensing/communication |
 | Laser Indicator | Laser LED | Target aiming system |
-| Camera | [Resolution/specs needed] | Visual input for object detection and environmental awareness |
+| Camera | [Resolution (e.g., 1080p), frame rate (e.g., 30fps), lens field of view, and sensor type.] | Visual input for object detection and environmental awareness |
 
 ### 2.5 Power System
 | Component | Specification | Notes |
