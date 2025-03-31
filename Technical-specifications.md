@@ -12,7 +12,7 @@ This document provides technical specifications for the remote-controlled tank p
 | Tracks | [Track type/dimensions needed] | Left and right track assemblies |
 | Drive Motors | DC motors (x2) | One motor per track for differential steering |
 | Motor Controller | 2-channel motor driver | For precise track motor control |
-| Slip Ring | [Specification needed] | Allows electrical connections through rotating joint |
+| Slip Ring | [Number of circuits, current rating, voltage rating, rotational speed, and material.] | Allows electrical connections through rotating joint |
 | Power System | [Battery specs needed] | Main power supply for all systems |
 
 ### 2.2 Turret Assembly
