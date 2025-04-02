@@ -12,15 +12,15 @@ This document provides technical specifications for the remote-controlled tank p
 | Tracks | [Material: Reinforced rubber with embedded steel cables; Dimensions: 20 mm (width) x 300 mm (length); Weight: 0.5 kg per track] | Left and right track assemblies |
 | Drive Motors | 12V DC motor (x2); Operating Speed: 200 RPM; Power: 50W; Stall Torque: 1.2 Nm; Operating Temperature: –10°C to +50°C| One motor per track for differential steering |
 | Motor Controller | 2-channel motor driver | For precise track motor control |
-| Slip Ring | [Number of circuits, current rating, voltage rating, rotational speed, and material.] | Ensure uninterrupted electrical connections between hull and rotating turret |
+| Slip Ring | Current rating: 12V continuous; Contact resistance: low (<50 mΩ); Rated for continuous rotation in dynamic applications[Number of circuits, current rating, voltage rating, rotational speed, and material.] | Ensure uninterrupted electrical connections between hull and rotating turret |
 
 ### 2.2 Turret Assembly
 | Component | Specification | Notes |
 |-----------|---------------|-------|
 | Turret Structure | [Material/dimensions needed] | Rotatable upper assembly |
-| Turret Rotation Motor | DC motor | 360° rotation capability |
-| Gun Elevation Motor | DC motor | For vertical positioning of the main gun |
-| Firing Mechanism | DC motor | For triggering the firing action |
+| Turret Rotation Motor | 12V DC Gear Motor with a 60:1 reduction; No-load speed: 150 RPM; Stall Torque: 2.5 Nm; Equipped with an encoder for position feedback | Provides precise 360° rotation control with proportional speed adjustments |
+| Gun Elevation Motor | 12V DC motor; Operating Range: 0° to 45° elevation; Torque: 1.5 Nm; Response Time: <100 ms | For vertical positioning of the main gun |
+| Firing Mechanism | DC motor DC-powered actuator (solenoid-based) with a 12V supply; Response Time: <50 ms; Force Output: 5 N | For triggering the firing action, Includes safety interlocks (software and hardware) to prevent accidental triggers |
 | Fire Feedback Sensor | [ Type (e.g., Hall effect, optical).] | Confirms firing action completion |
 
 ### 2.3 Lighting System
