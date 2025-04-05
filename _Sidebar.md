@@ -6,7 +6,7 @@ Specifications:
 
 Hardware: 
 * [[Hardware overview|Mechanical configuration]]
-* [[Battery control board|Battery control circuit]]
+* [[Battery control board|Battery control board]]
 * [[Hull control board|Hull control board]]
 * [[Slip ring |Slipring]]
 * [[Level converter board |Level converter board]]
