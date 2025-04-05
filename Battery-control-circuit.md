@@ -1,20 +1,28 @@
 # Introduction
-The power supply for the electronics consists of a range of batteries that can be connected (voltage range 7V - 40V). 
-The following functionality is realized with the circuit:
-* Main battery connection, with the following functions
-  * Voltage divider measurement on main battery
-  * Mechanical switch ON/OFF of main battery
-* Backup battery connection
-  * Automatic switchover on main battery loss
 
-The supply circuit is measured and controlled by the Arduino and has the following functions:
-1. Measure the battery voltage
-   1. To determine which battery is connected from list of batteries 
-   2. Determine the state of charge
-   3. Calculate voltage output for PWM voltage output
-2. Connect/ disconnect the battery
-   1. Close/open battery circuit connection based on state of charge
-   2. Enable / disable power saving mode tank
+The power supply for the electronics system is designed to operate with a range of batteries supporting a voltage input between **7V and 40V**. The circuit provides the following key functionalities:
+
+## Main Battery Connection
+
+- **Voltage monitoring** via a voltage divider  
+- **Mechanical ON/OFF switch** for manual control of the main battery
+
+## Backup Battery Connection
+
+- **Automatic switchover** to the backup battery in case the main battery fails
+
+## Arduino Control and Monitoring
+
+The supply circuit is monitored and controlled by an **Arduino**, providing the following functions:
+
+1. **Battery Voltage Measurement**
+   - Identify the connected battery from a predefined list  
+   - Assess the battery’s state of charge (SoC)  
+   - Calculate the appropriate PWM output voltage
+
+2. **Battery Connection Control**
+   - Automatically connect or disconnect the battery based on its SoC  
+   - Enable or disable power-saving mode as needed
 
 # Circuit
 ![image](https://user-images.githubusercontent.com/22202747/229794223-c2010877-ad36-4d6c-b173-5b1734857ddf.png)
