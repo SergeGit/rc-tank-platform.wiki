@@ -20,9 +20,9 @@ The circuit provides the following key functionalities:
 
 - **Automatic switchover** to the backup battery in case the main battery fails
 
-## Arduino Control and Monitoring
+## External Control and Monitoring
 
-The supply circuit is monitored and controlled by an **Arduino**, providing the following functions:
+The supply circuit is monitored and controlled by an **Arduino** on the `Hull control board`, providing the following functions:
 
 1. **Battery Voltage Measurement**
    - Identify the connected battery from a predefined list  
