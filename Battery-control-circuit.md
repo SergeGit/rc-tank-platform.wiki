@@ -4,8 +4,10 @@ The power supply for the electronics system is designed to operate with a range 
 
 ## TODO
 The following is still open for the Battery control circuit:
-* `S1` is not installed at the moment, black wires. The size should be reduced
-* An interface connector diagram
+- [ ] Install `S1`and control with `A0`
+- [ ] Interface connector diagram
+
+`S1` is not yet installed and should be selected to be small enough not to be caught by rotating turret.
 
 # Functions
 The circuit provides the following key functionalities:
