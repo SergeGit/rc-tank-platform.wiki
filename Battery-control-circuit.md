@@ -1,7 +1,14 @@
 # Introduction
 
-The power supply for the electronics system is designed to operate with a range of batteries supporting a voltage input between **7V and 40V**. The circuit provides the following key functionalities:
+The power supply for the electronics system is designed to operate with a range of batteries supporting a voltage input between **7V and 40V**. 
 
+## TODO
+The following is still open for the Battery control circuit:
+* `S1` is not installed at the moment, black wires. The size should be reduced
+* An interface connector diagram
+
+# Functions
+The circuit provides the following key functionalities:
 ## Main Battery Connection
 
 - **Voltage monitoring** via a voltage divider  
@@ -25,7 +32,7 @@ The supply circuit is monitored and controlled by an **Arduino**, providing the 
    - Enable or disable power-saving mode as needed
 
 # Circuit
-![image](https://user-images.githubusercontent.com/22202747/229794223-c2010877-ad36-4d6c-b173-5b1734857ddf.png)
+![Power Supply Circuit](https://user-images.githubusercontent.com/22202747/229794223-c2010877-ad36-4d6c-b173-5b1734857ddf.png)
 
     Components:
      resistor   R1 = 100 kΩ
@@ -37,3 +44,6 @@ The supply circuit is monitored and controlled by an **Arduino**, providing the 
      transistor M1 = IRF3530 p-channel MOSFET
      relay      S1 = Relay
      switch     S2 = Mechanical switch
+
+
+
