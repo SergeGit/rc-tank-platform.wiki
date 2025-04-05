@@ -8,7 +8,7 @@ Hardware:
 * [[Hardware setup|Mechanical configuration]]
 * [[Battery circuit|Battery control circuit]]
 * [[Hull controller|Hull controller]]
-* [[Turret power controller|Turret control board]]
+* [[Turret controller|Turret control board]]
 * [[Motor controllers|DC motor control]]
 
 Protection functions:
