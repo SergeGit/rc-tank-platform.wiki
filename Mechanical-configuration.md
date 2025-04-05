@@ -3,6 +3,18 @@ Add pictures and schematic overview of Electrical configuration
 
 power consumption: https://www.pidramble.com/wiki/benchmarks/power-consumption
 
+* Add block diagram for power & control. 
+* Batteries connect to `Battery control board`. 
+* Battery voltage to `Hull control board` and `Track controller` 
+* Control voltage to `Hull control board`
+* Slipring in between
+* Control voltage to `Level controller` and `Turret controller`
+
+
+![image](https://github.com/user-attachments/assets/927574e2-30d0-468e-a294-29c8944bec1f)
+
+
+
 # Introduction 
 The RC tank can be separated into two main spaces. These are the:
 * Hull
