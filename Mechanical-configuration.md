@@ -56,22 +56,3 @@ The added electronics to the turret are:
 * Camera 
 * Laser indicator (Laser LED)
 
-# Slip ring
-The slip ring is of type _12 wires, 22mm diameter, max 240V @ 2A_.
-The following connections are foreseen:
-
-**Slip ring**
-Wire no. / color | Function | Note | Location
--- | -- | -- | -- |
-1/rood (1) | Supply |  | Distribution board +5V
-2/wit (1) | Supply |  | Distribution board GND
-3/bruin (2) | Turret elevation | Direct | Out1- Turret motor Rd
-4/geel (2) | Turret elevation | Direct | Out2 - Turret motor Bl
-5/l_blauw (3) | Spare | - | 
-6/grijs (3) | Spare | - | 
-7/l_bruin (3) | Fire ctrl | ULN2001AN | Arduino D12
-8/oranje (4) | Fire status | Direct | Arduino D13
-9/zwart (3) | Laser control| ULN2001AN | Arduino A3
-10/paars (4) | I<sup>2</sup>C SDA | Level converter | Arduino A4
-11/groen (4) | I<sup>2</sup>C SDL | Level converter | Arduino A5
-12/blauw (4) | Spare | - | Arduino A6
