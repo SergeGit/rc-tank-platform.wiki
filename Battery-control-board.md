@@ -6,6 +6,8 @@ The battery control board powers the electronics of the tank platform and suppor
 The following is still open for the Battery control circuit:
 - [ ] Install `S1`and control with `A0`
 - [ ] Interface connector diagram
+- [ ] Make picture and mark the connection points x1, x2 etc
+
 
 `S1` is not yet installed and should be selected to be small enough not to be caught by rotating turret.
 
