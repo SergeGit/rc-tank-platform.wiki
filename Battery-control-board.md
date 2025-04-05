@@ -1,6 +1,6 @@
 # Introduction
+The battery control board powers the electronics of the tank platform and supports a wide input voltage range from **7V to 40V**. It not only monitors the battery voltage but also controls the connection and disconnection of the main battery. Additionally, a backup battery can be installed to ensure automatic switchover in the event of a main battery failure.
 
-The power supply for the electronics system is designed to operate with a range of batteries supporting a voltage input between **7V and 40V**. 
 
 ## TODO
 The following is still open for the Battery control circuit:
