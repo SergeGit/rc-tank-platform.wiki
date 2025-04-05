@@ -6,7 +6,7 @@ Specifications:
 
 Hardware: 
 * [[Hardware setup|Mechanical configuration]]
-* [[Battery circuit|Battery control circuit]]
+* [[Battery control board |Battery control circuit]]
 * [[Hull control board |Hull controller]]
 * [[Turret control board |Turret control board]]
 * [[Motor controllers|DC motor control]]
