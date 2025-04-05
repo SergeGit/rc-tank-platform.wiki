@@ -5,10 +5,12 @@ Specifications:
 * [[Technical specification|Technical specification]]
 
 Hardware: 
-* [[Hardware setup|Mechanical configuration]]
-* [[Battery control board |Battery control circuit]]
-* [[Hull control board |Hull control board]]
-* [[Turret control board |Turret control board]]
+* [[Hardware overview|Mechanical configuration]]
+* [[Battery control board|Battery control circuit]]
+* [[Hull control board|Hull control board]]
+* [[Slip ring |Slipring]]
+* [[Level converter board |Level converter board]]
+* [[Turret control board|Turret control board]]
 * [[Motor controllers|DC motor control]]
 
 Protection functions:
