@@ -1,5 +1,4 @@
-# Remote Control Tank Platform - Technical Specifications
-
+# Remote Control Tank Platform
 ## 1. Overview
 This document provides technical specifications for the remote-controlled tank platform, detailing both hardware components and software requirements for developers. The platform consists of a tank hull with motorized tracks, a turret assembly with rotation and elevation capabilities, weapon firing mechanism, lighting systems, and a multitude of sensors.
 
