@@ -17,3 +17,6 @@ Wire no. / color | Function | Note | Location
 10/paars (4) | I<sup>2</sup>C SDA | Level converter | Arduino A4
 11/groen (4) | I<sup>2</sup>C SDL | Level converter | Arduino A5
 12/blauw (4) | Spare | - | Arduino A6
+
+# Circuit
+![image](https://github.com/user-attachments/assets/d9671d0b-c105-417e-80e2-b65fb8783c2f)
