@@ -6,6 +6,135 @@
 
 
 
+# Part 1: Mapping Buttons and Axes
+Using `pygame`the controller can be abstracted quite nicely to sho the button and Axis States
+
+```python
+import pygame
+import time
+
+# Init joystick
+pygame.init()
+pygame.joystick.init()
+
+joystick = pygame.joystick.Joystick(0)
+joystick.init()
+
+print(f"Detected controller: {joystick.get_name()}")
+print(f"Number of buttons: {joystick.get_numbuttons()}")
+print(f"Number of axes: {joystick.get_numaxes()}")
+
+try:
+    while True:
+        pygame.event.pump()  # Required to refresh state
+
+        buttons = [joystick.get_button(i) for i in range(joystick.get_numbuttons())]
+        axes = [joystick.get_axis(i) for i in range(joystick.get_numaxes())]
+
+        print("Buttons:", buttons)
+        print("Axes:   ", [round(a, 2) for a in axes])
+        print("-" * 40)
+        time.sleep(0.1)
+
+except KeyboardInterrupt:
+    print("Exiting...")
+```
+
+The mapping are normalized to:
+```
+Buttons: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Axes:    [0.0, 0.02, -1.0, 0.0, -0.04, -1.0]
+```
+
+And the `buttons` are shown as:
+```
+nr 		| Function 		| Range
+------------------------------------------------
+0		: Cross			| 0/1
+1		: Circle		| 0/1
+2		: Triangle		| 0/1
+3		: Square		| 0/1
+4		: L1			| 0/1
+5		: R1			| 0/1
+6		: L2			| 0/1
+7		: R2			| 0/1
+8		: Select		| 0/1
+9		: Start			| 0/1
+10		: PS			| 0/1
+11		: L3			| 0/1
+12		: R3			| 0/1
+13		: D-pad Up		| 0/1
+14		: D-pad Down		| 0/1
+15		: D-pad Left		| 0/1
+16		: D-pad Right		| 0/1 
+```
+
+And the **Axes** as
+```
+nr 		| Function 		| Range
+----------------------------------
+0		: L_x			| L(-1.0) / 0.0 / R(1.0)
+1		: L_y			| U(-1.0) / 0.0 / D(1.0)
+2		: Ltrig			| -1.0 / P(1.0)
+3		: R_x			| L(-1.0) / 0.0 / R(1.0)
+4		: R_y			| U(-1.0) / 0.0 / D(1.0)
+5		: Rtrig			| -1.0 / P(1.0)
+
+P: pressed | L: left | R: right | U: up | D: down
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ```
 **ChatGPT**
 Joystick Initialization:
@@ -58,92 +187,6 @@ self.down = button_state[14]
 self.left = button_state[15]
 self.right = button_state[16]
 ```
-# Set up 
-Setting up PS3 Six-Axis controller
-https://pythonhosted.org/triangula/sixaxis.html
-https://pimylifeup.com/raspberry-pi-playstation-controllers/
-
-## Bluetooth - PS3 SixAxis controller 
-### Installation
-You’ll need to install some packages on your Pi first, and enable the bluetooth services:
-```bash
-pi@piTank ~ $ sudo apt-get install bluetooth libbluetooth3 libusb-dev
-pi@piTank ~ $ sudo systemctl enable bluetooth.service
-```
-You also need to add the default user `pi` to the bluetooth group:
-```bash
-pi@piTank ~ $ sudo usermod -G bluetooth -a pi
-```
-You must now **power cycle** your Pi. Pull the power, wait a few seconds and reconnect. 
-
-### Pairing
-Get and build the command line pairing tool:
-```bash
-pi@piTank ~ $ wget http://www.pabr.org/sixlinux/sixpair.c
-pi@piTank ~ $ gcc -o sixpair sixpair.c -lusb
-```
-For the first pairing, the controller should receive the bluetooth address of the Raspberry Pi. This is achieved by connect the controller to your Pi with a mini-USB cable. The `sixpair` command, run as `root`, updates the controller’s bluetooth master address:
-```bash
-pi@piTank ~ $ sudo ./sixpair
-Current Bluetooth master: b8:27:eb:af:bf:30
-Setting master bd_addr to b8:27:eb:af:bf:30
-```
-You should see a message indicating that the bluetooth master address on the controller has been changed (you can specify the address to which it should change, the default with no arguments is to use the first installed bluetooth adapter. 
-
-Next we need to configure the bluetooth software on the Pi to accept connections from the controller.
-Disconnect controller from USB port, and run the `bluetoothctl` command:
-```bash
-pi@piTank ~ $ bluetoothctl
-[NEW] Controller 5C:F3:70:66:5C:E2 raspberrypi [default]
-... (other messages may appear here if you have other bluetooth hardware)
-```
-```bash
-pi@piTank:~ $ sudo bluetoothctl
-Agent registered
-[CHG] Device 00:06:F7:4F:F2:B1 UUIDs: 00001124-0000-1000-8000-00805f9b34fb
-[CHG] Device 00:06:F7:4F:F2:B1 UUIDs: 00001200-0000-1000-8000-00805f9b34fb
-```
-Now re-connect controller with the USB cable. You should see messages in the terminal indicating that something has connected.
-
-Type `devices` in the terminal. You will see a list of possible devices, including at least your SixAxis controller. You need to take note of the MAC address of the controller for the next step:
-
-```bash
-[bluetooth]# devices
-Device 00:06:F7:4F:F2:B1 Sony PLAYSTATION(R)3 Controller
-```
-Type `agent on` and then `Trust MAC`, replacing MAC with the MAC address you noted in the previous step (they won’t be the same as mine!). Quit the tool once you’re done.
-```bash
-[bluetooth]# discoverable on
-Changing discoverable on succeeded
-[bluetooth]# agent on
-Agent registered
-[bluetooth]# trust 00:06:F7:4F:F2:B1
-Changing 00:06:F7:4F:F2:B1 trust succeeded
-[bluetooth]# quit
-```
-Disconnect your controller, you should now be able to connect wirelessly. To check this, first list everything in `/dev/input`:
-```bash
-pi@raspberrypi ~ $ ls /dev/input
-mice
-```
-Now press the PS button, the lights on the front of the controller should flash for a couple of seconds then stop, leaving a single light on. If you now look again at the contents of `/dev/input` you should see a new device, probably called something like `js0`:
-```bash
-pi@raspberrypi ~ $ ls /dev/input
-mice
-```
-> This step is not working on the `Raspberry Pi Zero W`
-
-
-If a new device has appeared here then congratulations, you have successfully paired your dongle and SixAxis controller. This will persist across reboots, so from now on you can just connect by pressing the PS button on the controller. Pressing and holding this button will shut the controller down - at the moment there’s no timeout so be sure to turn the controller off when you’re not going to be using it for a while.
-
-## Wired PS3 controller
-Connecting the PS3 controller to the Raspberry Pi has it charging the PS3 controller. The controller is already detected and can be seen in the devices as: 
-```bash
-pi@piTank:~/code/PS3control $ ls /dev/input
-by-id  by-path  event0  event1  js0  mice
-```
-
-While charging, the PS3 controller lights are blinking. This however means that the controller is not connected. Pressing the `PS3`button should see the controller light `1` stay on. The controller will have events available.
 
 # Functions
 ## Examples
