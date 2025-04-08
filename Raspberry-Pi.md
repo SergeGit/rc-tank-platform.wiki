@@ -124,6 +124,25 @@ Scan for bluetooth devices
 [CHG] Controller B8:27:EB:AF:BF:30 Discovering: yes
 [CHG] Device 00:06:F7:4F:F2:B1 Connected: yes
 ```
+Any Bluetooth device in the area will start showing up in your command line. Only look for the PS3 controller which shows up when pressing the `PS` button.
+![Connect PS3 controller](https://github.com/user-attachments/assets/3d1c6a45-9d79-4693-b9c1-c1c06eb21bc6)
+
+If a PIN is asked fill in `0000`.
+
+With the MAC adress known, it is necessary to `connect` and `trust` the PS3 controller as a Bluetooth device. After a succesful connection procedure, reboot quit the Bluetooth controller and reboot the RPi. 
+
+```bash
+[bluetooth]# connect 00:06:F7:4F:F2:B1
+Attempting to connect to 00:06:F7:4F:F2:B1
+[CHG] Device 00:06:F7:4F:F2:B1 Connected: yes
+[Sony PLAYSTATION(R)3 Controller]# trust 00:06:F7:4F:F2:B1
+Changing 00:06:F7:4F:F2:B1 trust succeeded
+[Sony PLAYSTATION(R)3 Controller]# quit
+$ sudo reboot
+```
+With the Raspberry Pi now restarted, press the PS button on your controller to test the connection between it and the Raspberry Pi.
+
+The LED’s on the controller should briefly flash as it connects, afterward however if everything has worked correctly only one LED should remain lit on the controller.
 
 
 ## Install required pacakages
