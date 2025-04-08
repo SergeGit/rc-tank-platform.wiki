@@ -7,7 +7,7 @@
 
 
 # Part 1: Mapping Buttons and Axes of PS3 controller
-Using `pygame`the controller can be abstracted quite nicely to sho the button and Axis States
+Using `pygame`the controller can be abstracted quite nicely to show the button and Axis States
 
 - [ ] Disconnect of controller
 
