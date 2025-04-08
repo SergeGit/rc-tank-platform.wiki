@@ -29,7 +29,7 @@ $ ssh sjersj@192.168.5.55
 ```
 
 ## Remote tunnel VS code
-Tunneling vis VS code is very straightforward. This is just like a normal SSH connect and on the Pi3, the code folder is set up in the explorer.
+Tunneling via VS code is very straightforward. This is just like a normal SSH connect and on the Pi3, the code folder is set up in the explorer.
 
 ## Install uv python
 ### Enable Snap store
@@ -90,19 +90,19 @@ sudo apt upgrade
 ```bash
 sudo apt install libusb-dev
 ```
-1. Download the `sixpair` code and make a folder for it.
+**Download** the `sixpair` code and make a folder for it.
 ```bash
 $ mkdir ~/sixpair
 $ cd ~/sixpair
 $ wget http://www.pabr.org/sixlinux/sixpair.c
 ``` 
 
-With the `sixpair.c` code dowloaded to the Rpi, we can compile it using:
+Compile the downloaded `sixpair.c` code, using the command:
 
 ```bash
 $ gcc -o sixpair sixpair.c -lusb
 ```
-With `sixpair` compiled, plug the PS3 Controller to the Raspberry using the USB mini cable and execute `sixpair`
+**Execute** the compiled `sixpair` with the PS3 Controller plugged into a USB port.
 ```bash
 $ sudo ~/sixpair/sixpair
 Current Bluetooth master: b8:27:eb:af:bf:30
