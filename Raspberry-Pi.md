@@ -70,14 +70,101 @@ uv run main.py
 ``` 
 
 # Set up PS3 controller
+## Preparing PS3 controller to connect to the Raspberry Pi
+1. These commands will ensure that theRaspberry Pi is up to date.
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+Install the USB library that will be compiled in the sixpair software. The package `libusb-dev` is for programs to interact with USB devices.
+
+```bash
+sudo apt install libusb-dev
+```
+Download the `sixpair` code and make a folder for it.
+```bash
+$ mkdir ~/sixpair
+$ cd ~/sixpair
+$ wget http://www.pabr.org/sixlinux/sixpair.c
+``` 
+
+With the `sixpair.c` code dowloaded to the Rpi, we can compile it using:
+
+```bash
+$ gcc -o sixpair sixpair.c -lusb
+```
+With `sixpair` compiled, plug the PS3 Controller to the Raspberry using the USB mini cable and execute `sixpair`
+```bash
+$ sudo ~/sixpair/sixpair
+Current Bluetooth master: b8:27:eb:af:bf:30
+Setting master bd_addr to b8:27:eb:af:bf:30
+```
+## Using bluetoothctl to connect PS3 controller
+Start up Bluetooth configuration tool
+
+```bash
+$ sudo bluetoothctl
+Agent registered
+[bluetooth]#
+```
+Enable and configure the agent
+
+```bash
+[bluetooth]# agent on
+[bluetooth]# default-agent
+[bluetooth]# power on
+[bluetooth]# discoverable on
+[bluetooth]# pairable on
+```
+
+Scan for bluetooth devices
+```bash
+[bluetooth]# scan on
+[CHG] Controller B8:27:EB:AF:BF:30 Discovering: yes
+[CHG] Device 00:06:F7:4F:F2:B1 Connected: yes
+```
 
 
-# Raspberry Nano
+## Install required pacakages
+Install `sixpair`and `python3-pygame` or the 'evdev` library. Older guides suggest `sixad`, but it is outdated, so `sixpair` is recommended for one-time pairing via USB. 
+
+```bash
+sudo apt install joystick python3-pygame python3-evdev
+```
+## Pair the controller
+1. Connect the PS3 controller to Pi via USB
+1. Install `sixpair`
+```bash
+sudo apt install sixpair
+```
+
+1. Run the pairing tool:
+```bash
+sudo sixpair
+```
+You’ll see something like:
+`Current Bluetooth master: XX:XX:XX:XX:XX:XX`
+
+That sets your Pi as the controller's master.
+
+1. Now unplug the controller. Hold the PS button. The lights should blink, and one light should stay solid if it connects.
+
+
+
+
+
+# Raspberry pi zero W
+
+Set usb connection
+
+![Pi Zero setup](https://github.com/user-attachments/assets/dddad484-747c-4588-9818-f580b95b0eb9)
+
 Connect either via USB or via Wifi:
 
 ```bash
-$ ssh piTank.local
-$ ssh piTank@192.168.5.x
+$ ssh piTank2.local
+$ ssh sjersj@192.168.5.59
 ```
 
 
