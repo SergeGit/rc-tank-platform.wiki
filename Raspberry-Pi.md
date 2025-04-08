@@ -152,30 +152,22 @@ With the Raspberry Pi now restarted, press the PS button on your controller to t
 The LED’s on the controller should briefly flash as it connects, afterward however if everything has worked correctly only one LED should remain lit on the controller.
 
 
-## Install required pacakages
-Install `sixpair`and `python3-pygame` or the 'evdev` library. Older guides suggest `sixad`, but it is outdated, so `sixpair` is recommended for one-time pairing via USB. 
+# Access Controller Inputs in Python
+To access the inputs of the paired bluetooth connected controller the libraries of `python3-pygame` or `evdev` can be used.
+The `evdev`allows for low-level acces of the controller.
+
+**Install the packages**
 
 ```bash
-sudo apt install joystick python3-pygame python3-evdev
+sudo apt install joystick  python3-evdev
+sudo apt install python3-pygame
 ```
-## Pair the controller
-1. Connect the PS3 controller to Pi via USB
-1. Install `sixpair`
+
+Find the correct device `/dev/input/js0`, run:
 ```bash
-sudo apt install sixpair
+$ ls /dev/input/
+by-path/ event0   event1   event2   event3   js0      mice
 ```
-
-1. Run the pairing tool:
-```bash
-sudo sixpair
-```
-You’ll see something like:
-`Current Bluetooth master: XX:XX:XX:XX:XX:XX`
-
-That sets your Pi as the controller's master.
-
-1. Now unplug the controller. Hold the PS button. The lights should blink, and one light should stay solid if it connects.
-
 
 
 
