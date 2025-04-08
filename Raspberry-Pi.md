@@ -5,7 +5,7 @@ For the Rpi the following steps will be done.
 - [x] SSH into Pi3
 - [x] Remote tunnel via VS code
 - [x] Install UV-Python
-- [ ] Set up PS3 controller
+- [x] Set up PS3 controller
 - [ ] I2C communication to Arduino
 
 # Installation & setup
@@ -70,19 +70,27 @@ uv run main.py
 ``` 
 
 # Set up PS3 controller
+The setting up of the PS3 controller through bluetooth is via these [link1](https://pimylifeup.com/raspberry-pi-playstation-controllers/), [link2](https://github.com/fernandorpardo/PlayStation-3-Controller-for-Raspberry).
+
 ## Preparing PS3 controller to connect to the Raspberry Pi
-1. These commands will ensure that theRaspberry Pi is up to date.
+An update of the OS results in a PIN asked for connecting a Bluetooth connection of the controller. This is not possible for the gamepads and a workaround is necessary. 
+
+**[[workaround](https://bugs.launchpad.net/ubuntu/+source/bluez/+bug/2045931)]**
+1. Set `ClassicBondedOnly=false` in `/etc/bluetooth/input.conf`
+2. Run: `systemctl restart bluetooth` # or `reboot`
+
+**Update the Raspberry Pi.**
 
 ```bash
 sudo apt update
 sudo apt upgrade
 ```
-Install the USB library that will be compiled in the sixpair software. The package `libusb-dev` is for programs to interact with USB devices.
+**Install USB library** that will be compiled in the sixpair software. The package `libusb-dev` is for programs to interact with USB devices.
 
 ```bash
 sudo apt install libusb-dev
 ```
-Download the `sixpair` code and make a folder for it.
+1. Download the `sixpair` code and make a folder for it.
 ```bash
 $ mkdir ~/sixpair
 $ cd ~/sixpair
@@ -101,7 +109,7 @@ Current Bluetooth master: b8:27:eb:af:bf:30
 Setting master bd_addr to b8:27:eb:af:bf:30
 ```
 ## Using bluetoothctl to connect PS3 controller
-Start up Bluetooth configuration tool
+Disconnect the PS3 controller from the USB and start up the Bluetooth configuration tool
 
 ```bash
 $ sudo bluetoothctl
@@ -124,12 +132,11 @@ Scan for bluetooth devices
 [CHG] Controller B8:27:EB:AF:BF:30 Discovering: yes
 [CHG] Device 00:06:F7:4F:F2:B1 Connected: yes
 ```
-Any Bluetooth device in the area will start showing up in your command line. Only look for the PS3 controller which shows up when pressing the `PS` button.
+Any Bluetooth device in the area will start showing up in your command line. Only look for the PS3 controller which shows up when pressing the `PS` button. If a PIN is requested, try `0000`.
+
 ![Connect PS3 controller](https://github.com/user-attachments/assets/3d1c6a45-9d79-4693-b9c1-c1c06eb21bc6)
 
-If a PIN is asked fill in `0000`.
-
-With the MAC adress known, it is necessary to `connect` and `trust` the PS3 controller as a Bluetooth device. After a succesful connection procedure, reboot quit the Bluetooth controller and reboot the RPi. 
+With the MAC adress known, it is necessary to `connect` and `trust` the PS3 controller as a Bluetooth device. After a succesful connection and trust procedure, quit the Bluetooth controller and reboot the RPi. 
 
 ```bash
 [bluetooth]# connect 00:06:F7:4F:F2:B1
