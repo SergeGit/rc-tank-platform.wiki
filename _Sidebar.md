@@ -2,9 +2,9 @@ Content:
 * [[Home|Home]]
 
 Documentation:
-* [[Specification | Technical specification]]
 * [[Documentation | Technical documentation]]
 * [[Diagrams | Operating modes]] 
+* [[Specification | Technical specification]]
 
 Hardware: 
 * [[Hardware overview|Mechanical configuration]]
