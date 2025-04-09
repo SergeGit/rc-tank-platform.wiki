@@ -2,7 +2,8 @@ Content:
 * [[Home|Home]]
 
 Specifications:
-* [[Technical specification|Technical specification]]
+* [[Specification | Technical specification]]
+* [[Documentation | Technical documentation]]
 
 Hardware: 
 * [[Hardware overview|Mechanical configuration]]
