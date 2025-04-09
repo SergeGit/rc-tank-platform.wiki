@@ -2,43 +2,48 @@
 ## 3. Functional control
 ### 3.1 Commands
 ```mermaid
+---
+config:
+  theme: redux
+  look: neo
+  layout: fixed
+---
 flowchart TD
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-        MOTOR[Track Control]
-        LIGHTS[Lights Control]
-        TURRET[Turret Control]
-        WEAPON[Weapon Systems]
-    end
-    
-    subgraph "Physical Systems"
-        TRACKS[Track Motors]
-        TROT[Turret Rotation Motor]
-        TELEV[Turret Elevation Motor]
-        FRONTL[Front Lights]
-        BACKL[Back Lights]
-        TURTL[Turret Light]
-        LASER[Laser Sight]
-        IR[IR Light]
-        CANNON[Cannon]
-    end
-     
-    I2CM <-->|I2C Bus| I2CS
-    I2CS --> MOTOR
-    I2CS --> LIGHTS
-    I2CS --> TURRET
-    I2CS <--> WEAPON
-    
-    MOTOR -->|PWM | TRACKS
-    TURRET -->|PWM | TROT
-    TURRET -->|PWM | TELEV
-    LIGHTS -->|ON/OFF | FRONTL
-    LIGHTS -->|ON/OFF | BACKL
-    LIGHTS -->|ON/OFF | TURTL
-    WEAPON -->|ON/OFF | LASER
-    WEAPON -->|ON/OFF | IR
-    WEAPON -->|Pulse| CANNON
-    CANNON -->|Status| WEAPON
+ subgraph subGraph0["Hull Controller (Arduino)"]
+        I2CS["I2C Slave Interface"]
+        CONTROL["Controller"]
+        TURRET["Turret Control"]
+        WEAPON["Weapon Systems"]
+        AIM["Aim control"]
+        MOTOR["Track Control"]
+        LIGHTS["Light Control"]
+  end
+ subgraph subGraph1["Physical Systems"]
+        TRACKS["Track Motors (2x)"]
+        TROT["Turret Rotation Motor"]
+        TELEV["Turret Elevation Motor"]
+        FRONTL["Front Lights"]
+        BACKL["Rear Lights"]
+        TURTL["Turret Light"]
+        LASER["Laser"]
+        IR["IR Light"]
+        CANNON["Cannon"]
+        POS["Position"]
+  end
+ subgraph s1["Turret Controller"]
+        I2CM["I2C Master interface"]
+  end
+    I2CM <-- I2C Bus --> I2CS
+    I2CS --> CONTROL
+    MOTOR -- PWM --> TRACKS
+    TURRET -- PWM --> TROT & TELEV
+    LIGHTS -- ON/OFF --> FRONTL & BACKL & TURTL
+    WEAPON -- Pulse --> CANNON
+    CANNON -- Status --> WEAPON
+    TURRET -- Angle --> POS
+    AIM -- ON/OFF --> LASER & IR
+    CONTROL ---> TURRET & LIGHTS & MOTOR & WEAPON & AIM
+
 ```
 ### 3.2 Telemetry
 ```mermaid
