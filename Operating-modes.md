@@ -1,21 +1,9 @@
 # Diagrams
-## 4. Operating Modes - Detailed Diagrams
+## 3. Functional control
 
-### 4.1 Local Control Mode
-
+### 3.1 Commands
 ```mermaid
 flowchart TD
-    subgraph "User Input"
-        PS3[PS3 Controller]
-    end
-    
-    subgraph "Turret Controller (Raspberry Pi)"
-        BT[Bluetooth Receiver]
-        UIP[User Input Processing]
-        CMD[Command Generator]
-        I2CM[I2C Master Interface]
-    end
-    
     subgraph "Hull Controller (Arduino)"
         I2CS[I2C Slave Interface]
         MOTOR[Track Control]
@@ -36,10 +24,7 @@ flowchart TD
         CANNON[Cannon]
     end
     
-    PS3 -->|Bluetooth Commands| BT
-    BT --> |Mapping| UIP
-    UIP -->|Processed Commands| CMD
-    CMD -->|Command Packets| I2CM
+ 
     I2CM <-->|I2C Bus| I2CS
     I2CS --> MOTOR
     I2CS --> LIGHTS
@@ -56,6 +41,38 @@ flowchart TD
     WEAPON -->|ON/OFF | IR
     WEAPON -->|Pulse| CANNON
     CANNON -->|Status| WEAPON
+```
+
+
+
+## 4. Operating Modes
+
+### 4.1 Local Control Mode
+
+```mermaid
+flowchart TD
+    subgraph "User Input"
+        PS3[PS3 Controller]
+    end
+    
+    subgraph "Turret Controller (Raspberry Pi)"
+        BT[Bluetooth Receiver]
+        UIP[User Input Processing]
+        CMD[Command Generator]
+        I2CM[I2C Master Interface]
+    end
+    
+    subgraph "Hull Controller (Arduino)"
+        I2CS[I2C Slave Interface]
+    end
+    
+
+    
+    PS3 -->|Bluetooth Commands| BT
+    BT --> |Mapping| UIP
+    UIP -->|Processed Commands| CMD
+    CMD -->|Command Packets| I2CM
+    I2CM <-->|I2C Bus| I2CS
 ```
 **Local Control Mode Key Features:**
 - Direct 1:1 mapping between PS3 controller inputs and tank actions
@@ -85,23 +102,6 @@ flowchart TD
     
     subgraph "Hull Controller (Arduino)"
         I2CS[I2C Slave Interface]
-        MOTOR[Motor Control]
-        LIGHTS[Lights Control]
-        TURRET[Turret Control]
-        WEAPON[Weapon Systems]
-    end
-    
-    subgraph "Physical Systems"
-        TRACKS[Track Motors]
-        TROT[Turret Rotation Motor]
-        TELEV[Turret Elevation Motor]
-        FRONTL[Front Lights]
-        BACKL[Back Lights]
-        TURTL[Turret Light]
-        LASER[Laser Sight]
-        IR[IR Light]
-        CANNON[Cannon]
-        CAMERA[Camera]
     end
     
     KB -->|Web Commands| WIFI
@@ -109,20 +109,7 @@ flowchart TD
     WS -->|Processed Commands| CMD
     CMD -->|Command Packets| I2CM
     I2CM -->|I2C Bus| I2CS
-    I2CS --> MOTOR
-    I2CS --> LIGHTS
-    I2CS --> TURRET
-    I2CS --> WEAPON
-    
-    MOTOR -->|PWM Signals| TRACKS
-    TURRET -->|PWM Signals| TROT
-    TURRET -->|PWM Signals| TELEV
-    LIGHTS -->|ON/OFF Signals| FRONTL
-    LIGHTS -->|ON/OFF Signals| BACKL
-    LIGHTS -->|ON/OFF Signals| TURTL
-    WEAPON -->|ON/OFF Signal| LASER
-    WEAPON -->|ON/OFF Signal| IR
-    WEAPON -->|Fire Pulse| CANNON
+
     
     CAMERA --> CAM
     CAM --> STREAM
@@ -136,7 +123,6 @@ flowchart TD
         TELEMETRY[Telemetry Display]
     end
     
-    SENSORS -->|Measurements| I2CS
     I2CS -->|Feedback Data| I2CM
     I2CM -->|Processed Data| FBPROC
     FBPROC --> TELEMETRY
@@ -173,18 +159,6 @@ flowchart TD
     
     subgraph "Hull Controller (Arduino)"
         I2CS[I2C Slave Interface]
-        MOTOR[Motor Control]
-        TURRET[Turret Control]
-        WEAPON[Weapon Systems]
-    end
-    
-    subgraph "Physical Systems"
-        TRACKS[Track Motors]
-        TROT[Turret Rotation Motor]
-        TELEV[Turret Elevation Motor]
-        CAMERA[Camera]
-        LASER[Laser Sight]
-        CANNON[Cannon]
     end
     
     CTRL -->|Movement Commands| INPUT
@@ -198,19 +172,10 @@ flowchart TD
     TCMD -->|Automatic Aim Commands| I2CM
     
     I2CM -->|I2C Bus| I2CS
-    I2CS --> MOTOR
-    I2CS --> TURRET
-    I2CS --> WEAPON
-    
-    MOTOR -->|PWM Signals| TRACKS
-    TURRET -->|Auto-Adjusted PWM| TROT
-    TURRET -->|Auto-Adjusted PWM| TELEV
-    
+
     CTRL -->|Manual Fire Control| INPUT
     INPUT -->|Fire Command| I2CM
     I2CM -->|Fire Signal| I2CS
-    WEAPON -->|Fire Pulse| CANNON
-    WEAPON -->|ON/OFF Signal| LASER
 ```
 
 **Auto-Aim Submode Key Features:**
