@@ -45,7 +45,7 @@ flowchart TD
     CONTROL ---> TURRET & LIGHTS & MOTOR & WEAPON & AIM
 
 ```
-### 3.2 Telemetry
+### 3.2 Measurements
 ```mermaid
 ---
 config:
@@ -72,6 +72,7 @@ flowchart TD
     I2CM -->|Processed Data| FBPROC
     FBPROC --> |Visualisation| UI
 ```
+### 3.3 Telemetry
 
 
 ## 4. Operating Modes
