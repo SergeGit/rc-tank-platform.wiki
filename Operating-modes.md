@@ -4,12 +4,12 @@
 ```mermaid
 ---
 config:
-  theme: redux
+  theme: base
   look: neo
-  layout: fixed
+  layout: dagre
 ---
 flowchart TD
- subgraph subGraph0["Hull Controller (Arduino)"]
+ subgraph s1["Hull Controller (Arduino)"]
         I2CS["I2C Slave Interface"]
         CONTROL["Controller"]
         TURRET["Turret Control"]
@@ -18,7 +18,7 @@ flowchart TD
         MOTOR["Track Control"]
         LIGHTS["Light Control"]
   end
- subgraph subGraph1["Physical Systems"]
+ subgraph s2["Physical Systems"]
         TRACKS["Track Motors (2x)"]
         TROT["Turret Rotation Motor"]
         TELEV["Turret Elevation Motor"]
@@ -30,26 +30,31 @@ flowchart TD
         CANNON["Cannon"]
         POS["Position"]
   end
- subgraph s1["Turret Controller"]
+ subgraph s3["Turret Controller"]
         I2CM["I2C Master interface"]
   end
-    I2CM <-- I2C Bus --> I2CS
+    I2CM -- I2C Bus --> I2CS
     I2CS --> CONTROL
-    MOTOR -- PWM --> TRACKS
+    CONTROL ---> TURRET & LIGHTS & MOTOR & WEAPON
+    MOTOR -- PWM ---> TRACKS
     TURRET -- PWM --> TROT & TELEV
     LIGHTS -- ON/OFF --> FRONTL & BACKL & TURTL
-    WEAPON -- Pulse --> CANNON
-    CANNON -- Status --> WEAPON
+    WEAPON --> AIM
+    WEAPON -- ON/OFF | Status --> CANNON
     TURRET -- Angle --> POS
     AIM -- ON/OFF --> LASER & IR
-    CONTROL ---> TURRET & LIGHTS & MOTOR & WEAPON & AIM
+    style POS fill:#D50000
 
 ```
+
+
 ### 3.2 Measurements
 ```mermaid
 ---
 config:
-      theme: redux
+  theme: base
+  look: neo
+  layout: dagre
 ---
 flowchart TD
     subgraph "User Interface"
