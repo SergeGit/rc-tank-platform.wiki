@@ -1,6 +1,5 @@
 # Diagrams
 ## 3. Functional control
-
 ### 3.1 Commands
 ```mermaid
 flowchart TD
@@ -42,7 +41,33 @@ flowchart TD
     WEAPON -->|Pulse| CANNON
     CANNON -->|Status| WEAPON
 ```
+### 3.2 Measurements (telemetry)
+```mermaid
+---
+config:
+      theme: redux
+---
+flowchart TD
+    subgraph "User Interface"
+        UI[User Interface]
+    end
+  
+    subgraph "Turret Controller (Raspberry Pi)"
+        FBPROC[Feedback Processing]        
+        I2CM[I2C Master Interface]
+    end
+    
+    subgraph "Hull Controller (Arduino)"
+        I2CS[I2C Slave Interface]
+        SENSORS[Sensors & Measurements]
+    end
+    
 
+    SENSORS -->|Measurements| I2CS
+    I2CS -->|I2C Bus| I2CM
+    I2CM -->|Processed Data| FBPROC
+    FBPROC --> |Visualisation| UI
+```
 
 
 ## 4. Operating Modes
@@ -494,30 +519,3 @@ stateDiagram-v2
 | Automatic | Autonomous | Autonomous | Autonomous | Autonomous |
 | Deep Sleep | Disabled | Disabled | Disabled | Disabled |
 
-# Measurements
-```mermaid
----
-config:
-      theme: redux
----
-flowchart TD
-    subgraph "User Interface"
-        UI[User Interface]
-    end
-  
-    subgraph "Turret Controller (Raspberry Pi)"
-        FBPROC[Feedback Processing]        
-        I2CM[I2C Master Interface]
-    end
-    
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-        SENSORS[Sensors & Measurements]
-    end
-    
-
-    SENSORS -->|Measurements| I2CS
-    I2CS -->|I2C Bus| I2CM
-    I2CM -->|Processed Data| FBPROC
-    FBPROC --> |Visualisation| UI
-```
