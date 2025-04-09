@@ -2,7 +2,9 @@
 - [ ] i2c data transfer build
 - [ ] rate of change
 - [ ] parameters: iec-address, speed, etc
-- [ ] threading for Raspberry Po
+- [ ] threading for Raspberry Pi
+
+Look into Data Transfer Objects ([[DTO | https://dev.to/izabelakowal/some-ideas-on-how-to-implement-dtos-in-python-be3]]) for sending over Measurement data and Commands over i2c link.
 
 # Hardware
 Communication between the Raspberry Pi and the Arduino is via I<sup>2</sup>C. This is a 2-wire communication link.  
