@@ -1,5 +1,4 @@
-# Remote Control Tank Documentation
-
+# Diagrams
 ## 4. Operating Modes - Detailed Diagrams
 
 ### 4.1 Local Control Mode
@@ -58,34 +57,6 @@ flowchart TD
     WEAPON -->|Pulse| CANNON
     CANNON -->|Status| WEAPON
 ```
-```mermaid
----
-config:
-      theme: redux
----
-flowchart TD
-    subgraph "User Interface"
-        UI[User Interface]
-    end
-  
-    subgraph "Turret Controller (Raspberry Pi)"
-        FBPROC[Feedback Processing]        
-        I2CM[I2C Master Interface]
-    end
-    
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-        SENSORS[Sensors & Measurements]
-    end
-    
-
-    SENSORS -->|Measurements| I2CS
-    I2CS -->|I2C Bus| I2CM
-    I2CM -->|Processed Data| FBPROC
-    FBPROC --> |Visualisation| UI
-```
-
-
 **Local Control Mode Key Features:**
 - Direct 1:1 mapping between PS3 controller inputs and tank actions
 - Low latency response for precise control
@@ -557,3 +528,31 @@ stateDiagram-v2
 | Semi-Auto (Fire) | Manual (PS3/Web) | Automatic | Automatic | Manual (PS3/Web) |
 | Automatic | Autonomous | Autonomous | Autonomous | Autonomous |
 | Deep Sleep | Disabled | Disabled | Disabled | Disabled |
+
+# Measurements
+```mermaid
+---
+config:
+      theme: redux
+---
+flowchart TD
+    subgraph "User Interface"
+        UI[User Interface]
+    end
+  
+    subgraph "Turret Controller (Raspberry Pi)"
+        FBPROC[Feedback Processing]        
+        I2CM[I2C Master Interface]
+    end
+    
+    subgraph "Hull Controller (Arduino)"
+        I2CS[I2C Slave Interface]
+        SENSORS[Sensors & Measurements]
+    end
+    
+
+    SENSORS -->|Measurements| I2CS
+    I2CS -->|I2C Bus| I2CM
+    I2CM -->|Processed Data| FBPROC
+    FBPROC --> |Visualisation| UI
+```
