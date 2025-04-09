@@ -58,6 +58,33 @@ flowchart TD
     WEAPON -->|Pulse| CANNON
     CANNON -->|Status| WEAPON
 ```
+```mermaid
+---
+config:
+      theme: redux
+---
+flowchart TD
+    subgraph "User Interface"
+        UI[User Interface]
+    end
+  
+    subgraph "Turret Controller (Raspberry Pi)"
+        FBPROC[Feedback Processing]        
+        I2CM[I2C Master Interface]
+    end
+    
+    subgraph "Hull Controller (Arduino)"
+        I2CS[I2C Slave Interface]
+        SENSORS[Sensors & Measurements]
+    end
+    
+
+    SENSORS -->|Measurements| I2CS
+    I2CS -->|I2C Bus| I2CM
+    I2CM -->|Processed Data| FBPROC
+    FBPROC --> |Visualisation| UI
+```
+
 
 **Local Control Mode Key Features:**
 - Direct 1:1 mapping between PS3 controller inputs and tank actions
