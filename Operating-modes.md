@@ -22,8 +22,7 @@ flowchart TD
         IR[IR Light]
         CANNON[Cannon]
     end
-    
- 
+     
     I2CM <-->|I2C Bus| I2CS
     I2CS --> MOTOR
     I2CS --> LIGHTS
@@ -41,7 +40,7 @@ flowchart TD
     WEAPON -->|Pulse| CANNON
     CANNON -->|Status| WEAPON
 ```
-### 3.2 Measurements (telemetry)
+### 3.2 Telemetry
 ```mermaid
 ---
 config:
