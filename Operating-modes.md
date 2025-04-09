@@ -55,7 +55,7 @@ config:
   look: neo
   layout: dagre
 ---
-flowchart TD
+flowchart RL
     subgraph "User Interface"
         UI[User Interface]
     end
