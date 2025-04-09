@@ -4,7 +4,7 @@ Content:
 Documentation:
 * [[Specification | Technical specification]]
 * [[Documentation | Technical documentation]]
-* [[Operating modes (detailed) | Operating modes]] 
+* [[Diagrams | Operating modes]] 
 
 Hardware: 
 * [[Hardware overview|Mechanical configuration]]
