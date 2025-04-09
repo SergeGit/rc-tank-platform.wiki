@@ -8,8 +8,8 @@ config:
   look: neo
   layout: dagre
 ---
-flowchart TD
- subgraph s1["Hull Controller (Arduino)"]
+flowchart LR
+ subgraph s1["Hull Controller"]
         I2CS["I2C Slave Interface"]
         CONTROL["Controller"]
         TURRET["Turret Control"]
@@ -44,7 +44,6 @@ flowchart TD
     TURRET -- Angle --> POS
     AIM -- ON/OFF --> LASER & IR
     style POS fill:#D50000
-
 ```
 
 
