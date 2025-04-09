@@ -19,7 +19,7 @@ flowchart TD
     
     subgraph "Hull Controller (Arduino)"
         I2CS[I2C Slave Interface]
-        MOTOR[Motor Control]
+        MOTOR[Track Control]
         LIGHTS[Lights Control]
         TURRET[Turret Control]
         WEAPON[Weapon Systems]
@@ -38,36 +38,25 @@ flowchart TD
     end
     
     PS3 -->|Bluetooth Commands| BT
-    BT --> UIP
+    BT --> |Mapping| UIP
     UIP -->|Processed Commands| CMD
     CMD -->|Command Packets| I2CM
-    I2CM -->|I2C Bus| I2CS
+    I2CM <-->|I2C Bus| I2CS
     I2CS --> MOTOR
     I2CS --> LIGHTS
     I2CS --> TURRET
-    I2CS --> WEAPON
+    I2CS <--> WEAPON
     
-    MOTOR -->|PWM Signals| TRACKS
-    TURRET -->|PWM Signals| TROT
-    TURRET -->|PWM Signals| TELEV
-    LIGHTS -->|ON/OFF Signals| FRONTL
-    LIGHTS -->|ON/OFF Signals| BACKL
-    LIGHTS -->|ON/OFF Signals| TURTL
-    WEAPON -->|ON/OFF Signal| LASER
-    WEAPON -->|ON/OFF Signal| IR
-    WEAPON -->|Fire Pulse| CANNON
-    
-    %% Feedback Path
-    subgraph "Feedback"
-        SENSORS[Sensors & Measurements]
-        FBPROC[Feedback Processing]
-        UI[User Interface]
-    end
-    
-    SENSORS -->|Measurements| I2CS
-    I2CS -->|Feedback Data| I2CM
-    I2CM -->|Processed Data| FBPROC
-    FBPROC --> UI
+    MOTOR -->|PWM | TRACKS
+    TURRET -->|PWM | TROT
+    TURRET -->|PWM | TELEV
+    LIGHTS -->|ON/OFF | FRONTL
+    LIGHTS -->|ON/OFF | BACKL
+    LIGHTS -->|ON/OFF | TURTL
+    WEAPON -->|ON/OFF | LASER
+    WEAPON -->|ON/OFF | IR
+    WEAPON -->|Pulse| CANNON
+    CANNON -->|Status| WEAPON
 ```
 
 **Local Control Mode Key Features:**
