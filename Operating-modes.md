@@ -56,26 +56,32 @@ flowchart BT
  subgraph s1["User Interface"]
         UI["User Interface"]
   end
- subgraph s2["Turret Controller (Raspberry Pi)"]
+ subgraph s2["Turret Controller"]
         FBPROC["Feedback Processing"]
         I2CM["I2C Master Interface"]
   end
- subgraph s3["Hull Controller (Arduino)"]
+ subgraph s3["Hull Controller"]
         I2CS["I2C Slave Interface"]
-        SENSORS["Sensors & Measurements"]
+        SENSORS["Battery Supervision"]
+        n4["Main program"]
+        n5["Position Estimation"]
+        n6["Cannon feedback"]
   end
  subgraph s4["Physical systems"]
         n1["Main battery"]
         n2["Hull rotation"]
         n3["Cannon feedback"]
   end
-    SENSORS -- Measurements --> I2CS
-    I2CS -- I2C Bus --> I2CM
-    I2CM -- Processed Data --> FBPROC
+    SENSORS -- Processed data --> n4
+    I2CS -- I2C bus --> I2CM
+    I2CM -- Processed data (DTO) --> FBPROC
     FBPROC -- Visualisation --> UI
     n1 -- Voltage --> SENSORS
-    n2 -- 1/0 --> SENSORS
-    n3 -- 1/0 --> SENSORS
+    n2 -- 1/0 --> n5
+    n3 -- 1/0 --> n6
+    n4 -- Measurements (DTO) --> I2CS
+    n5 -- Processed data --> n4
+    n6 -- Processed data --> n4
 ```
 ### 3.3 Telemetry
 
