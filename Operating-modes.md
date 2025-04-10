@@ -102,7 +102,7 @@ flowchart TD
         PS3["PS3 Controller"]
   end
  subgraph s1["Remote"]
-        n1["Web Interface"]
+        REM["Web Interface"]
   end
  subgraph s2["Turret Controller"]
         BT["Bluetooth Receiver"]
@@ -120,7 +120,7 @@ flowchart TD
     UIP -- Processed Commands --> CMD
     CMD -- Command Packets --> I2CM
     I2CM <-- I2C Bus --> I2CS
-    n1 -- TCP/IP --> WEB
+    REM -- TCP/IP --> WEB
     WEB -- Mapping --> UIP
 ```
 
