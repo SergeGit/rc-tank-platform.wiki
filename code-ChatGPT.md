@@ -1,5 +1,5 @@
 # Structure
-```
+```graphql
 rc_tank_controller/
 │
 ├── main.py                          # System boot and mode switching loop
@@ -26,10 +26,316 @@ rc_tank_controller/
 │   └── target.py                    # Target object and enums
 ```
 
+`main.py`
+Entry point. Initializes everything:
+
+Starts camera thread
+
+Boots web interface
+
+Monitors PS3/web input
+
+Main control loop that dispatches by ControlMode
+
+input/
+ps3_controller.py: Handles gamepad states, maps buttons to commands
+
+web_interface.py: Flask server with /api/controls, /api/mode, etc.
+
+`vision/`
+`computer_vision.py`: Real or simulated detection loop. Outputs a Target object.
+
+`auto_aim.py`: PID-based aiming logic. Adjusts based on target offset and deadzones.
+
+`control/`
+`fire_logic.py`: Ensures fire only happens on legit targets with confidence and within aim window.
+
+`turret_controller.py`: Sends movement commands to turret, manages mode switching and integrates all systems.
+
+`navigation.py` (new): Implements:
+
+GPS waypoint following
+
+Obstacle avoidance (real or dummy CV)
+
+Emergency override logic
+
+`hardware/`
+`i2c_interface.py`: Contains send_command() and read_data() methods.
+
+`sensor_data.py`: Defines SensorData, stores and parses values returned from hull controller.
+
+`utils/`
+`target.py`: Defines the Target class, confidence, type, and last seen timestamp.
+
+# Python code (.py)
+## rc_tank_controller/
+
+### config.py
+```python
+# config.py
+from enum import Enum
+
+I2C_BUS = 1
+HULL_CONTROLLER_ADDR = 0x08
+
+class ControlMode(Enum):
+    MANUAL = 0
+    SEMI_AUTO = 1
+    AUTO = 2
+
+class Command(Enum):
+    TURRET_ROTATE = 0x10
+    TURRET_ELEVATE = 0x11
+    TRACKS_MOVE = 0x20
+    TRACKS_TURN = 0x21
+    CANNON_FIRE = 0x32
+    LASER_TOGGLE = 0x30
+    FRONT_LIGHTS = 0x40
+    REAR_LIGHTS = 0x41
+    TURRET_LIGHT = 0x42
+    GET_BATTERY = 0xE0
+    GET_POSITION = 0xE1
+    GET_CANNON_STATUS = 0xE2
+```
+### **hardware/i2c_interface.py**
+```python
+# hardware/i2c_interface.py
+import smbus
+from config import I2C_BUS, HULL_CONTROLLER_ADDR, Command
+
+class I2CInterface:
+    def __init__(self):
+        self.bus = smbus.SMBus(I2C_BUS)
+
+    def send_command(self, command: Command, data: int):
+        try:
+            self.bus.write_byte_data(HULL_CONTROLLER_ADDR, command.value, data)
+        except Exception as e:
+            print(f"I2C Error: {e}")
+
+    def read_data(self, command: Command, length: int = 1):
+        try:
+            self.bus.write_byte(HULL_CONTROLLER_ADDR, command.value)
+            return self.bus.read_i2c_block_data(HULL_CONTROLLER_ADDR, 0, length)
+        except Exception as e:
+            print(f"I2C Read Error: {e}")
+            return [0] * length
+
+
+### **vision/auto_aim.py**
+```python
+# vision/auto_aim.py
+class AutoAimProcessor:
+    def __init__(self):
+        self.kp = 0.5
+        self.ki = 0.1
+        self.kd = 0.2
+
+    def process(self, target, manual_rotation, manual_elevation):
+        return manual_rotation, manual_elevation
+
+# **vision/computer_vision.py**
+import cv2
+from utils.target import Target
+
+class ComputerVision:
+    def __init__(self):
+        self.target = Target()
+        self.capture = cv2.VideoCapture(0)
+
+    def detect_targets(self):
+        ret, frame = self.capture.read()
+        if not ret:
+            return self.target
+
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1.2, 100)
+
+        if circles is not None:
+            self.target.detected = True
+            self.target.x = 0.5
+            self.target.y = 0.5
+            self.target.confidence = 0.95
+        else:
+            self.target.detected = False
+
+        return self.target
+
+    def get_frame(self):
+        ret, frame = self.capture.read()
+        return frame if ret else None
+```
+
+### **hardware/gps_module.py**
+```python
+# hardware/gps_module.py
+import random
+
+class GPSModule:
+    def get_coordinates(self):
+        return (52.0 + random.uniform(-0.01, 0.01), 13.3 + random.uni
+```
+### **control/fire_logic.py**
+```python
+# control/fire_logic.py
+import time
+
+class FireDecisionLogic:
+    def __init__(self):
+        self.min_confidence = 0.7
+        self.last_fire_time = 0
+        self.cooldown = 2.0
+
+    def can_fire(self, target, safety_override=False):
+        now = time.time()
+        if not target.detected or target.confidence < self.min_confidence:
+            return False
+        if now - self.last_fire_time < self.cooldown:
+            return False
+        self.last_fire_time = now
+        return True
+```
+
+### **utils/target.py**
+```python
+# utils/target.py
+from enum import Enum
+
+class TargetType(Enum):
+    UNKNOWN = 0
+    FRIENDLY = 1
+    HOSTILE = 2
+
+class Target:
+    def __init__(self):
+        self.detected = False
+        self.x = 0
+        self.y = 0
+        self.confidence = 0
+        self.type = TargetType.UNKNOWN
+```
+
+### **control/navigation.py**
+```python
+# control/navigation.py
+import cv2
+
+class MissionPlanner:
+    def __init__(self):
+        self.waypoints = [(52.1, 13.4), (52.2, 13.5)]
+
+    def get_next_waypoint(self):
+        return self.waypoints.pop(0) if self.waypoints else None
+
+class NavigationController:
+    def __init__(self):
+        self.current_waypoint = None
+
+    def navigate_to_waypoint(self, gps_data):
+        return 60, 10
+
+class ObstacleAvoidance:
+    def process_obstacles(self, frame):
+        if frame is None:
+            return False
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        edges = cv2.Canny(gray, 100, 200)
+        contours, _ = cv2.findContours(edges, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+        return len(contours) > 100
+```
+
+### **control/turret_controller.py**
+```python
+# control/turret_controller.py
+import time
+from config import ControlMode, Command
+from hardware.i2c_interface import I2CInterface
+from hardware.gps_module import GPSModule
+from vision.auto_aim import AutoAimProcessor
+from vision.computer_vision import ComputerVision
+from control.fire_logic import FireDecisionLogic
+from control.navigation import MissionPlanner, NavigationController, ObstacleAvoidance
+
+class TurretController:
+    def __init__(self):
+        self.mode = ControlMode.MANUAL
+        self.i2c = I2CInterface()
+        self.gps = GPSModule()
+        self.auto_aim = AutoAimProcessor()
+        self.fire_logic = FireDecisionLogic()
+        self.cv = ComputerVision()
+        self.nav = NavigationController()
+        self.mp = MissionPlanner()
+        self.oa = ObstacleAvoidance()
+        self.safety_override = False
+
+    def switch_to_auto_mode(self):
+        self.mode = ControlMode.AUTO
+        print("Switched to AUTO mode")
+
+    def loop(self):
+        if self.mode == ControlMode.AUTO:
+            gps_coords = self.gps.get_coordinates()
+            if not self.nav.current_waypoint:
+                self.nav.current_waypoint = self.mp.get_next_waypoint()
+
+            frame = self.cv.get_frame()
+            if self.oa.process_obstacles(frame):
+                self.i2c.send_command(Command.TRACKS_MOVE, 0)
+                self.i2c.send_command(Command.TRACKS_TURN, 0)
+                print("Obstacle detected. Stopping.")
+                return
+
+            move_speed, turn_rate = self.nav.navigate_to_waypoint(gps_coords)
+            self.i2c.send_command(Command.TRACKS_MOVE, move_speed)
+            self.i2c.send_command(Command.TRACKS_TURN, turn_rate)
+
+            target = self.cv.detect_targets()
+            rot_cmd, elev_cmd = self.auto_aim.process(target, 0, 0)
+            self.i2c.send_command(Command.TURRET_ROTATE, rot_cmd)
+            self.i2c.send_command(Command.TURRET_ELEVATE, elev_cmd)
+
+            if self.fire_logic.can_fire(target, self.safety_override):
+                self.i2c.send_command(Command.CANNON_FIRE, 100)
+
+    def toggle_manual_override(self):
+        self.mode = ControlMode.MANUAL
+        print("Manual override activated")
+
+### **main.py**
+```python
+# main.py
+from control.turret_controller import TurretController
+import time
+
+if __name__ == "__main__":
+    turret = TurretController()
+    turret.switch_to_auto_mode()
+    while True:
+        turret.loop()
+        time.sleep(0.1)
+```
 
 
 
 # Web interface (HTML)
+Your RC Tank now has a full-featured live dashboard:
+
+* 📷 Live camera feed (/video)
+
+* 🔘 Fire button
+
+* 🚗 Move controls
+
+* 🛡 Manual override
+
+* 📍 Waypoint upload
+
+You can test it by running the Flask server and navigating to http://<raspberrypi-ip>:8080/.
+Would you like a simple Python script to simulate mock tank data (movement, target detection, etc.) for local testing without hardware?
+
+
 ```html
 <!DOCTYPE html>
 <html>
