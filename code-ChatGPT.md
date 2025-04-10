@@ -121,7 +121,7 @@ class I2CInterface:
         except Exception as e:
             print(f"I2C Read Error: {e}")
             return [0] * length
-
+```
 
 ### **vision/auto_aim.py**
 ```python
@@ -134,8 +134,11 @@ class AutoAimProcessor:
 
     def process(self, target, manual_rotation, manual_elevation):
         return manual_rotation, manual_elevation
+```
 
-# **vision/computer_vision.py**
+### **vision/computer_vision.py**
+```python 
+# **vision/computer_vision.py
 import cv2
 from utils.target import Target
 
@@ -302,7 +305,7 @@ class TurretController:
     def toggle_manual_override(self):
         self.mode = ControlMode.MANUAL
         print("Manual override activated")
-
+```
 ### **main.py**
 ```python
 # main.py
