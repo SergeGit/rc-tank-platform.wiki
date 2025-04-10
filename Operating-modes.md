@@ -142,40 +142,61 @@ flowchart TD
 #### 4.3.1 Auto-Aim Submode
 
 ```mermaid
+---
+config:
+  theme: base
+  look: neo
+  layout: dagre
+---
 flowchart TD
-    subgraph "User Input"
-        CTRL[PS3 Controller/Web Interface]
-    end
-    
-    subgraph "Turret Controller (Raspberry Pi)"
-        INPUT[Input Receiver]
-        CMD[Manual Movement Commands]
-        VISION[Computer Vision]
-        TARGET[Target Tracking]
-        TAIM[Turret Aiming Algorithm]
-        TCMD[Turret Command Generator]
-        I2CM[I2C Master Interface]
-    end
-    
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-    end
-    
-    CTRL -->|Movement Commands| INPUT
-    INPUT --> CMD
-    CMD -->|Track Commands| I2CM
-    
-    CAMERA -->|Video Feed| VISION
-    VISION -->|Object Detection| TARGET
-    TARGET -->|Target Coordinates| TAIM
-    TAIM -->|Turret Positioning| TCMD
-    TCMD -->|Automatic Aim Commands| I2CM
-    
-    I2CM -->|I2C Bus| I2CS
+  %% Subgraph: Local Input
+  subgraph s0["Local"]
+      PS3["PS3 Controller"]
+  end
 
-    CTRL -->|Manual Fire Control| INPUT
-    INPUT -->|Fire Command| I2CM
-    I2CM -->|Fire Signal| I2CS
+  %% Subgraph: Remote Input
+  subgraph s1["Remote"]
+      n1["Web Interface"]
+  end
+
+  %% Subgraph: Turret Controller
+  subgraph s2["Turret Controller"]
+      BT["Bluetooth Receiver"]
+      UIP["User Input Processing"]
+      CV["Computer Vision System<br/>(Target Detection & Tracking)"]
+      AA["Auto-Aim Processor<br/>(Semi-Automatic Aim)"]
+      CMD["Command Generator"]
+      I2CM["I2C Master Interface"]
+      WEB["Webserver"]
+      F["Firing Control<br/>(Manual Decision)"]
+  end
+
+  %% Subgraph: Hull Controller
+  subgraph s3["Hull Controller"]
+      I2CS["I2C Slave Interface"]
+  end
+
+  %% Data Flow Connections for Local and Remote Inputs
+  PS3 -- "Bluetooth Commands" --> BT
+  BT -- "Mapping" --> UIP
+  n1 -- "TCP/IP" --> WEB
+  WEB -- "Mapping" --> UIP
+  
+  %% Inserting Computer Vision into the Flow
+  %% The CV system runs continuously to detect and track targets
+  CV -- "Target Data" --> AA
+
+  %% Integrating Manual and Auto-Aim Inputs
+  %% Processed commands from UIP are passed for auto-aim correction when engaged
+  UIP -- "Semi-Auto Commands" --> AA
+  AA -- "Aimed Commands" --> CMD
+  
+  %% Firing remains under manual control
+  CMD -- "Prepare Fire Command" --> F
+  
+  %% Output to Hull Controller
+  F -- "User-Approved Command Packets" --> I2CM
+  I2CM <-- "I2C Bus Communication" --> I2CS
 ```
 
 **Auto-Aim Submode Key Features:**
@@ -185,50 +206,75 @@ flowchart TD
 - Firing remains under manual control for safety
 - Combines human decision-making with automated precision
 
+Auto-Aim Processor (AA):
+This module now receives two inputs:
+* From UIP: Semi-processed commands entered by the user, such as directional or positioning commands.
+* From the CV system: Target data that allows auto-correction of the turret aim.
+By fusing these inputs, the AA refines the commands to adjust the turret automatically toward the tracked target, while still incorporating the user’s intent.
+
 #### 4.3.2 Auto-Firing Submode
 
 ```mermaid
+---
+config:
+  theme: base
+  look: neo
+  layout: dagre
+---
 flowchart TD
-    subgraph "User Input"
-        CTRL[PS3 Controller/Web Interface]
-    end
-    
-    subgraph "Turret Controller (Raspberry Pi)"
-        INPUT[Input Receiver]
-        CMD[Manual Movement Commands]
-        VISION[Computer Vision]
-        TARGET[Target Identification]
-        TAIM[Turret Aiming Algorithm]
-        FIRE[Fire Decision Logic]
-        TCMD[Turret & Weapon Command Generator]
-        I2CM[I2C Master Interface]
-    end
-    
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-        MOTOR[Motor Control]
-        TURRET[Turret Control]
-        WEAPON[Weapon Systems]
-    end
-  
-    CTRL -->|Movement Commands| INPUT
-    INPUT --> CMD
-    CMD -->|Track Commands| I2CM
-    
-    CAMERA -->|Video Feed| VISION
-    VISION -->|Object Classification| TARGET
-    TARGET -->|Target Coordinates & Type| TAIM
-    TAIM -->|Turret Positioning| TCMD
-    
-    TARGET -->|Target Confirmed| FIRE
-    FIRE -->|Fire Decision| TCMD
-    TCMD -->|Auto Aim & Fire Commands| I2CM
-    
-    I2CM -->|I2C Bus| I2CS
+  %% Subgraph: Local Input (Manual Movement remains separate)
+  subgraph s0["Local"]
+      PS3["PS3 Controller"]
+  end
 
-   
-    CTRL -->|Fire Override/Safety| INPUT
-    INPUT -->|Safety Controls| I2CM
+  %% Subgraph: Remote Input
+  subgraph s1["Remote"]
+      n1["Web Interface"]
+  end
+
+  %% Subgraph: Turret Controller
+  subgraph s2["Turret Controller"]
+      BT["Bluetooth Receiver"]
+      UIP["User Input Processing"]
+      CV["Computer Vision System<br/>(Detect & Classify Targets)"]
+      AA["Auto-Aim Processor"]
+      FDL["Fire Decision Logic<br/>(Confirmation & Safety Checks)"]
+      SO["Safety Override<br/>(Operator Control)"]
+      CMD["Command Generator"]
+      I2CM["I2C Master Interface"]
+      WEB["Webserver"]
+  end
+
+  %% Subgraph: Hull Controller
+  subgraph s3["Hull Controller"]
+      I2CS["I2C Slave Interface"]
+  end
+
+  %% Data Flow for Local and Remote Inputs:
+  PS3 -- "Bluetooth Commands" --> BT
+  BT -- "Mapping" --> UIP
+  n1 -- "TCP/IP Commands" --> WEB
+  WEB -- "Mapping" --> UIP
+
+  %% Auto-Firing Process Flow:
+  %% The computer vision system continuously scans for targets and sends target data.
+  CV -- "Target Data" --> AA
+  
+  %% The UIP forwards processed commands from manual and remote inputs.
+  UIP -- "Processed Commands" --> AA
+  
+  %% Auto-aim integrates both user intent and target data.
+  AA -- "Aimed Commands" --> FDL
+  
+  %% Fire Decision Logic verifies targets and checks safety protocols.
+  FDL -- "Fire Command (if confirmed)" --> SO
+  
+  %% The Safety Override allows operator intervention, canceling or approving the fire command.
+  SO -- "Approved Fire Command" --> CMD
+  
+  %% Command packets are sent to the hull controller for execution.
+  CMD -- "Command Packets" --> I2CM
+  I2CM <-- "I2C Bus Communication" --> I2CS
 ```
 
 **Auto-Firing Submode Key Features:**
@@ -241,64 +287,57 @@ flowchart TD
 ### 4.4 Automatic Mode
 
 ```mermaid
+---
+config:
+  theme: base
+  look: neo
+  layout: dagre
+---
 flowchart TD
-    subgraph "User Setup"
-        SETUP[Initial Parameters & GPS Coordinates]
-    end
-    
-    subgraph "Turret Controller (Raspberry Pi)"
-        PARAMS[Mission Parameters]
-        NAV[Navigation System]
-        PATH[Path Planning]
-        VISION[Computer Vision]
-        OBSTACLE[Obstacle Detection]
-        TARGET[Target Identification]
-        DECISION[Decision Making Logic]
-        CMD[Command Generator]
-        I2CM[I2C Master Interface]
-    end
-    
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-        MOTOR[Motor Control]
-        TURRET[Turret Control]
-        WEAPON[Weapon Systems]
-        SENSORS[Sensor Reading]
-    end
-    
-    SETUP -->|Mission Upload| PARAMS
-    PARAMS --> NAV
-    NAV -->|Waypoints| PATH
-    
-    CAMERA -->|Video Feed| VISION
-    VISION --> OBSTACLE
-    VISION --> TARGET
-    
-    IRSENS -->|Proximity Data| SENSORS
-    SENSORS -->|Obstacle Data| I2CS
-    I2CS -->|Sensor Feedback| I2CM
-    I2CM -->|Processed Data| OBSTACLE
-    
-    OBSTACLE -->|Avoidance Needed| DECISION
-    TARGET -->|Target Detected| DECISION
-    PATH -->|Movement Plan| DECISION
-    
-    DECISION -->|Integrated Commands| CMD
-    CMD -->|Command Packets| I2CM
-    I2CM -->|I2C Bus| I2CS
+ subgraph s1["Remote"]
+        n1["Web Interface"]
+  end
+ subgraph s2["Turret Control & Engagement"]
+        CV["Targeting Tracking<br>(Computer Vision)"]
+        AA["Auto-Aim Processor"]
+        FDL["Fire Decision Logic<br>(Confirmation &amp; Safety Checks)"]
+        SO["Safety Override<br>(Operator Control)"]
+  end
+ subgraph s3["Hull Controller"]
+        I2CS["I2C Slave Interface"]
+  end
+ subgraph s4["Sensors"]
+        GPS["GPS"]
+  end
+ subgraph s5["Autonomous Navigation"]
+        NAV["Navigation Controller"]
+        OA["Obstacle Avoidance System<br>(Computer Vision)"]
+        MP["Mission Planner"]
+  end
+ subgraph s6["User Input"]
+        WEB["Webserver"]
+        UIP["User Input Processing"]
+  end
+ subgraph s7["Turret Controller"]
+        CMD["Command Generator"]
+        I2CM["I2C Master Interface"]
+  end
+    n1 -- TCP/IP Commands --> WEB
+    WEB -- Mapping --> UIP
+    CV -- Detect &amp;<br> Classify Targets --> AA
+    UIP -- Processed Commands --> AA
+    AA -- Aimed Commands --> FDL
+    FDL -- Fire Command (if confirmed) --> SO
+    SO -- Approved Fire Command --> CMD
+    CMD -- Turret Command Packets --> I2CM
+    I2CM <-- I2C Bus Communication --> I2CS
+    UIP -- Setpoint --> MP
+    GPS -- Coordinates --> MP
+    MP -- Waypoint --> NAV
+    OA -- Track movement --> CMD
+    NAV --> OA
+    OA -- Obstacle data &amp;<br> Avoidance --> NAV
 
-    %% Emergency Override
-    subgraph "Override Control"
-        REMOTE[Remote Monitoring]
-        OVERRIDE[Emergency Override]
-    end
-    
-    VISION -->|Status Feed| REMOTE
-    SENSORS -->|Telemetry| I2CS
-    I2CS -->|System Status| I2CM
-    I2CM -->|Status Data| REMOTE
-    REMOTE -->|Emergency Commands| OVERRIDE
-    OVERRIDE -->|Priority Commands| CMD
 ```
 
 **Automatic Mode Key Features:**
