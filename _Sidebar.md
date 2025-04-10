@@ -52,6 +52,6 @@ Testing
 
 Links
 * [Circuitlab](https://www.circuitlab.com/)
-* [Claude code|code test]
+* [[Claude code|code test]]
 
 
