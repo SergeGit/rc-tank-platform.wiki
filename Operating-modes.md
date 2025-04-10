@@ -39,7 +39,7 @@ flowchart LR
     TURRET -- PWM --> TROT & TELEV
     LIGHTS -- 1/0 --> FRONTL & BACKL & TURTL
     WEAPON --> AIM
-    WEAPON -- 1/0 | Status --> CANNON
+    WEAPON -- 1/0 --> CANNON
     AIM -- 1/0 --> LASER & IR
 ```
 
@@ -52,7 +52,7 @@ config:
   look: neo
   layout: dagre
 ---
-flowchart BT
+flowchart RL
  subgraph s1["User Interface"]
         UI["User Interface"]
   end
