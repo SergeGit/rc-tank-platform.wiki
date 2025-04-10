@@ -412,72 +412,40 @@ flowchart TD
 ## 4.6 Mode Transition Diagram
 
 ```mermaid
-stateDiagram-v2
-    [*] --> DeepSleep: Initial State
-    
-    DeepSleep --> LocalControl: Wake + PS3 Controller Connected
-    DeepSleep --> RemoteControl: Wake + Web Connection
-    
-    LocalControl --> RemoteControl: Web Interface Connected
-    RemoteControl --> LocalControl: PS3 Controller Connected
-    
-    LocalControl --> SemiAutoAim: Enable Auto-Aim
-    LocalControl --> SemiAutoFire: Enable Auto-Fire
-    RemoteControl --> SemiAutoAim: Enable Auto-Aim
-    RemoteControl --> SemiAutoFire: Enable Auto-Fire
-    
-    SemiAutoAim --> SemiAutoFire: Enable Auto-Fire
-    SemiAutoFire --> SemiAutoAim: Disable Auto-Fire
-    
-    SemiAutoAim --> AutomaticMode: Set GPS + Enable Full Auto
-    SemiAutoFire --> AutomaticMode: Set GPS + Enable Full Auto
-    
-    AutomaticMode --> SemiAutoAim: Disable GPS Navigation
-    AutomaticMode --> SemiAutoFire: Disable GPS Navigation
-    
-    LocalControl --> DeepSleep: Sleep Command / Inactivity
-    RemoteControl --> DeepSleep: Sleep Command / Inactivity
-    SemiAutoAim --> DeepSleep: Sleep Command / Inactivity
-    SemiAutoFire --> DeepSleep: Sleep Command / Inactivity
-    AutomaticMode --> DeepSleep: Mission Complete / Sleep Command
-    
-    state SemiAutoModes {
-        SemiAutoAim
-        SemiAutoFire
-    }
-    
-    note right of DeepSleep
-        Low power state
-        Periodic wake-ups to check for commands
-    end note
-    
-    note right of LocalControl
-        PS3 controller direct input
-        All functions manually controlled
-    end note
-    
-    note right of RemoteControl
-        Web interface control
-        Video feedback to operator
-    end note
-    
-    note right of SemiAutoAim
-        Manual movement control
-        Automatic turret aiming
-        Manual firing control
-    end note
-    
-    note right of SemiAutoFire
-        Manual movement control
-        Automatic target identification
-        Automatic firing
-    end note
-    
-    note right of AutomaticMode
-        Autonomous navigation via GPS
-        Autonomous target engagement
-        Obstacle avoidance
-    end note
+---
+config:
+  theme: neo
+  look: neo
+  layout: dagre
+---
+stateDiagram
+  direction TB
+  state Manual {
+    direction TB
+    [*] --> RemoteControl
+    RemoteControl --> LocalControl:Request Local
+    LocalControl --> RemoteControl:Request Remote
+[*]    RemoteControl
+    LocalControl
+  }
+  state SemiAuto {
+    direction TB
+    [*] --> SemiAutoAim
+    SemiAutoAim --> SemiAutoFire:Enable Auto-Fire
+    SemiAutoFire --> SemiAutoAim:Disable Auto-Fire
+[*]    SemiAutoAim
+    SemiAutoFire
+  }
+  state Auto {
+    direction TB
+    AutomaticMode
+  }
+  [*] --> Manual:Initialization
+  Manual --> SemiAuto:Enable SemiAuto
+  SemiAuto --> Manual:Disable SemiAuto
+  Manual --> Auto:Enable Auto
+  Auto --> Manual:Disable Auto
+
 ```
 
 ## 4.7 Control Command Flow Table
