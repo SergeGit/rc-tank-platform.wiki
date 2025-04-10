@@ -88,7 +88,7 @@ flowchart BT
 
 ## 4. Operating Modes
 
-### 4.1 Local Control Mode
+### 4.1 Local / Remote Control Mode
 
 ```mermaid
 ---
@@ -98,84 +98,37 @@ config:
   layout: dagre
 ---
 flowchart TD
-    subgraph "User Input"
-        PS3[PS3 Controller]
-    end
-    
-    subgraph "Turret Controller (Raspberry Pi)"
-        BT[Bluetooth Receiver]
-        UIP[User Input Processing]
-        CMD[Command Generator]
-        I2CM[I2C Master Interface]
-    end
-    
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-    end
-    
+ subgraph s0["Local"]
+        PS3["PS3 Controller"]
+  end
+ subgraph s1["Remote"]
+        n1["Web Interface"]
+  end
+ subgraph s2["Turret Controller"]
+        BT["Bluetooth Receiver"]
+        UIP["User Input Processing"]
+        CMD["Command Generator"]
+        I2CM["I2C Master Interface"]
+        WEB["Webserver"]
+  end
+ subgraph s3["Hull Controller"]
+        I2CS["I2C Slave Interface"]
+  end
 
-    
-    PS3 -->|Bluetooth Commands| BT
-    BT --> |Mapping| UIP
-    UIP -->|Processed Commands| CMD
-    CMD -->|Command Packets| I2CM
-    I2CM <-->|I2C Bus| I2CS
+    PS3 -- Bluetooth Commands --> BT
+    BT -- Mapping --> UIP
+    UIP -- Processed Commands --> CMD
+    CMD -- Command Packets --> I2CM
+    I2CM <-- I2C Bus --> I2CS
+    n1 -- TCP/IP --> WEB
+    WEB -- Mapping --> UIP
 ```
+
 **Local Control Mode Key Features:**
 - Direct 1:1 mapping between PS3 controller inputs and tank actions
 - Low latency response for precise control
 - All systems manually operated by the user
 - Real-time feedback through controller and visual observation
-
-### 4.2 Remote Control Mode
-
-```mermaid
-flowchart TD
-    subgraph "User Input"
-        KB[Keyboard/Web Interface]
-    end
-    
-    subgraph "Network"
-        WIFI[WiFi/Network]
-    end
-    
-    subgraph "Turret Controller (Raspberry Pi)"
-        WS[Web Server]
-        CMD[Command Generator]
-        I2CM[I2C Master Interface]
-        CAM[Camera Feed]
-        STREAM[Video Streaming]
-    end
-    
-    subgraph "Hull Controller (Arduino)"
-        I2CS[I2C Slave Interface]
-    end
-    
-    KB -->|Web Commands| WIFI
-    WIFI --> WS
-    WS -->|Processed Commands| CMD
-    CMD -->|Command Packets| I2CM
-    I2CM -->|I2C Bus| I2CS
-
-    
-    CAMERA --> CAM
-    CAM --> STREAM
-    STREAM -->|Video Feed| WIFI
-    WIFI -->|Video Display| KB
-    
-    %% Feedback Path
-    subgraph "Feedback"
-        SENSORS[Sensors & Measurements]
-        FBPROC[Feedback Processing]
-        TELEMETRY[Telemetry Display]
-    end
-    
-    I2CS -->|Feedback Data| I2CM
-    I2CM -->|Processed Data| FBPROC
-    FBPROC --> TELEMETRY
-    TELEMETRY -->|Status Display| WIFI
-    WIFI -->|Status Updates| KB
-```
 
 **Remote Control Mode Key Features:**
 - Control via web interface from any networked device
@@ -257,16 +210,7 @@ flowchart TD
         TURRET[Turret Control]
         WEAPON[Weapon Systems]
     end
-    
-    subgraph "Physical Systems"
-        TRACKS[Track Motors]
-        TROT[Turret Rotation Motor]
-        TELEV[Turret Elevation Motor]
-        CAMERA[Camera]
-        LASER[Laser Sight]
-        CANNON[Cannon]
-    end
-    
+  
     CTRL -->|Movement Commands| INPUT
     INPUT --> CMD
     CMD -->|Track Commands| I2CM
@@ -281,16 +225,8 @@ flowchart TD
     TCMD -->|Auto Aim & Fire Commands| I2CM
     
     I2CM -->|I2C Bus| I2CS
-    I2CS --> MOTOR
-    I2CS --> TURRET
-    I2CS --> WEAPON
-    
-    MOTOR -->|PWM Signals| TRACKS
-    TURRET -->|Auto-Adjusted PWM| TROT
-    TURRET -->|Auto-Adjusted PWM| TELEV
-    WEAPON -->|Auto Fire Pulse| CANNON
-    WEAPON -->|ON/OFF Signal| LASER
-    
+
+   
     CTRL -->|Fire Override/Safety| INPUT
     INPUT -->|Safety Controls| I2CM
 ```
@@ -330,20 +266,6 @@ flowchart TD
         SENSORS[Sensor Reading]
     end
     
-    subgraph "Physical Systems"
-        TRACKS[Track Motors]
-        TROT[Turret Rotation Motor]
-        TELEV[Turret Elevation Motor]
-        FRONTL[Front Lights]
-        BACKL[Back Lights]
-        TURTL[Turret Light]
-        LASER[Laser Sight]
-        IR[IR Light]
-        CANNON[Cannon]
-        CAMERA[Camera]
-        IRSENS[IR Sensors]
-    end
-    
     SETUP -->|Mission Upload| PARAMS
     PARAMS --> NAV
     NAV -->|Waypoints| PATH
@@ -364,18 +286,7 @@ flowchart TD
     DECISION -->|Integrated Commands| CMD
     CMD -->|Command Packets| I2CM
     I2CM -->|I2C Bus| I2CS
-    
-    I2CS --> MOTOR
-    I2CS --> TURRET
-    I2CS --> WEAPON
-    
-    MOTOR -->|Autonomous PWM| TRACKS
-    TURRET -->|Autonomous PWM| TROT
-    TURRET -->|Autonomous PWM| TELEV
-    WEAPON -->|Autonomous Fire| CANNON
-    WEAPON -->|Autonomous Control| LASER
-    WEAPON -->|Autonomous Control| IR
-    
+
     %% Emergency Override
     subgraph "Override Control"
         REMOTE[Remote Monitoring]
