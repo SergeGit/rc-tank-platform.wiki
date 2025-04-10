@@ -53,5 +53,6 @@ Testing
 Links
 * [Circuitlab](https://www.circuitlab.com/)
 * [[Claude code|code test]]
+* [[ChatGPT code | code ChatGPT]]
 
 
