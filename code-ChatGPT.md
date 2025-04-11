@@ -25,48 +25,37 @@ rc_tank_controller/
 ├── utils/
 │   └── target.py (*)                   # Target object and enums
 ```
-
+## Explanation
 `main.py`
+
 Entry point. Initializes everything:
+* Starts camera thread
+* Boots web interface
+* Monitors PS3/web input
+* Main control loop that dispatches by `ControlMode`
 
-Starts camera thread
-
-Boots web interface
-
-Monitors PS3/web input
-
-Main control loop that dispatches by ControlMode
-
-input/
-ps3_controller.py: Handles gamepad states, maps buttons to commands
-
-web_interface.py: Flask server with /api/controls, /api/mode, etc.
+`input/`
+* `ps3_controller.py`: Handles gamepad states, maps buttons to commands
+* `web_interface.py`: Flask server with `/api/controls`, `/api/mode`, etc.
 
 `vision/`
-`computer_vision.py`: Real or simulated detection loop. Outputs a Target object.
-
-`auto_aim.py`: PID-based aiming logic. Adjusts based on target offset and deadzones.
+* `computer_vision.py`: Real or simulated detection loop. Outputs a `Target` object.
+* `auto_aim.py`: PID-based aiming logic. Adjusts based on target offset and deadzones.
 
 `control/`
-`fire_logic.py`: Ensures fire only happens on legit targets with confidence and within aim window.
-
-`turret_controller.py`: Sends movement commands to turret, manages mode switching and integrates all systems.
-
-`navigation.py` (new): Implements:
-
-GPS waypoint following
-
-Obstacle avoidance (real or dummy CV)
-
-Emergency override logic
+* `fire_logic.py`: Ensures fire only happens on legit targets with confidence and within aim window.
+* `turret_controller.py`: Sends movement commands to turret, manages mode switching and integrates all systems.
+* `navigation.py` (new): Implements:
+  * GPS waypoint following
+  * Obstacle avoidance (real or dummy CV)
+  * Emergency override logic
 
 `hardware/`
-`i2c_interface.py`: Contains send_command() and read_data() methods.
-
-`sensor_data.py`: Defines SensorData, stores and parses values returned from hull controller.
+* `i2c_interface.py`: Contains send_command() and read_data() methods.
+* `sensor_data.py`: Defines SensorData, stores and parses values returned from hull controller.
 
 `utils/`
-`target.py`: Defines the Target class, confidence, type, and last seen timestamp.
+* `target.py`: Defines the `Target` class, confidence, type, and last seen timestamp.
 
 # Python code (.py)
 ## rc_tank_controller/
