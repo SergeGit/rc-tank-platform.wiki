@@ -2,28 +2,28 @@
 ```graphql
 rc_tank_controller/
 │
-├── main.py                          # System boot and mode switching loop
-├── config.py                        # Constants, enums, I2C addresses
+├── main.py (*)                         # System boot and mode switching loop
+├── config.py (*)                       # Constants, enums, I2C addresses
 │
 ├── input/
-│   ├── ps3_controller.py            # (To be implemented) PS3 Bluetooth controller handling
-│   └── web_interface.py             # (To be implemented) Flask web server + API endpoints
+│   ├── ps3_controller.py (*)           # (To be implemented) PS3 Bluetooth controller handling
+│   └── web_interface.py (*)            # (To be implemented) Flask web server + API endpoints
 │
 ├── vision/
-│   ├── computer_vision.py           # Target detection with OpenCV
-│   └── auto_aim.py                  # Auto-aim logic using basic PID structure
+│   ├── computer_vision.py (*)          # Target detection with OpenCV
+│   └── auto_aim.py (*)                 # Auto-aim logic using basic PID structure
 │
 ├── control/
-│   ├── fire_logic.py                # Safety & firing decision checks
-│   ├── turret_controller.py         # Core logic for AUTO mode: integrates all systems
-│   └── navigation.py                # Waypoint following, Obstacle detection with OpenCV
+│   ├── fire_logic.py (*)               # Safety & firing decision checks
+│   ├── turret_controller.py (*)        # Core logic for AUTO mode: integrates all systems
+│   └── navigation.py (*)               # Waypoint following, Obstacle detection with OpenCV
 │
 ├── hardware/
-│   ├── i2c_interface.py             # I2C communication with hull controller
-│   └── gps_module.py                # Simulated GPS hardware interface
+│   ├── i2c_interface.py (*)            # I2C communication with hull controller
+│   └── gps_module.py (*)               # Simulated GPS hardware interface
 │
 ├── utils/
-│   └── target.py                    # Target object and enums
+│   └── target.py (*)                   # Target object and enums
 ```
 
 `main.py`
@@ -71,6 +71,20 @@ Emergency override logic
 # Python code (.py)
 ## rc_tank_controller/
 
+### **main.py**
+```python
+# main.py
+from control.turret_controller import TurretController
+import time
+
+if __name__ == "__main__":
+    turret = TurretController()
+    turret.switch_to_auto_mode()
+    while True:
+        turret.loop()
+        time.sleep(0.1)
+```
+
 ### config.py
 ```python
 # config.py
@@ -98,42 +112,113 @@ class Command(Enum):
     GET_POSITION = 0xE1
     GET_CANNON_STATUS = 0xE2
 ```
-### **hardware/i2c_interface.py**
+### **input/ps3_controller.py**
 ```python
-# hardware/i2c_interface.py
-import smbus
-from config import I2C_BUS, HULL_CONTROLLER_ADDR, Command
+# input/ps3_controller.py
+import pygame
 
-class I2CInterface:
+class PS3Controller:
     def __init__(self):
-        self.bus = smbus.SMBus(I2C_BUS)
+        pygame.init()
+        pygame.joystick.init()
+        self.joystick = None
+        self.connected = False
+        self.find_controller()
 
-    def send_command(self, command: Command, data: int):
-        try:
-            self.bus.write_byte_data(HULL_CONTROLLER_ADDR, command.value, data)
-        except Exception as e:
-            print(f"I2C Error: {e}")
+    def find_controller(self):
+        if pygame.joystick.get_count() > 0:
+            self.joystick = pygame.joystick.Joystick(0)
+            self.joystick.init()
+            self.connected = True
 
-    def read_data(self, command: Command, length: int = 1):
-        try:
-            self.bus.write_byte(HULL_CONTROLLER_ADDR, command.value)
-            return self.bus.read_i2c_block_data(HULL_CONTROLLER_ADDR, 0, length)
-        except Exception as e:
-            print(f"I2C Read Error: {e}")
-            return [0] * length
+    def update(self):
+        if not self.connected:
+            self.find_controller()
+        pygame.event.pump()
+
+    def get_controls(self):
+        self.update()
+        return {
+            "move_speed": int(-self.joystick.get_axis(1) * 100),
+            "turn_rate": int(self.joystick.get_axis(0) * 100),
+            "turret_rotation": int(self.joystick.get_axis(2) * 100),
+            "turret_elevation": int(-self.joystick.get_axis(3) * 100),
+            "fire": self.joystick.get_button(11),
+            "mode_switch": self.joystick.get_button(0),
+            "submode_switch": self.joystick.get_button(3)
+        } if self.connected else {}
 ```
-
-### **vision/auto_aim.py**
+### **input/web_interface.py**
 ```python
-# vision/auto_aim.py
-class AutoAimProcessor:
-    def __init__(self):
-        self.kp = 0.5
-        self.ki = 0.1
-        self.kd = 0.2
+# input/web_interface.py
+import cv2
+import os
+import json
+from flask import Flask, request, jsonify, Response, send_from_directory
+from threading import Thread
 
-    def process(self, target, manual_rotation, manual_elevation):
-        return manual_rotation, manual_elevation
+class WebInterface:
+    def __init__(self, controller):
+        self.app = Flask(__name__)
+        self.controller = controller
+        self.setup_routes()
+
+    def setup_routes(self):
+        @self.app.route("/api/override", methods=["POST"])
+        def toggle_override():
+            data = request.get_json()
+            override = data.get("override", False)
+            if override:
+                self.controller.toggle_manual_override()
+            return jsonify({"status": "manual override", "enabled": override})
+
+        @self.app.route("/api/status")
+        def status():
+            return jsonify({"mode": self.controller.mode.name})
+
+        @self.app.route("/api/fire", methods=["POST"])
+        def fire():
+            self.controller.i2c.send_command(self.controller.config.Command.CANNON_FIRE, 100)
+            return jsonify({"status": "fired"})
+
+        @self.app.route("/api/move", methods=["POST"])
+        def move():
+            data = request.get_json()
+            speed = int(data.get("speed", 0))
+            turn = int(data.get("turn", 0))
+            self.controller.i2c.send_command(self.controller.config.Command.TRACKS_MOVE, speed)
+            self.controller.i2c.send_command(self.controller.config.Command.TRACKS_TURN, turn)
+            return jsonify({"status": "moving", "speed": speed, "turn": turn})
+
+        @self.app.route("/api/waypoints", methods=["POST"])
+        def upload_waypoints():
+            data = request.get_json()
+            waypoints = data.get("waypoints", [])
+            self.controller.mp.waypoints = waypoints
+            return jsonify({"status": "waypoints uploaded", "count": len(waypoints)})
+
+        @self.app.route("/video")
+        def video_feed():
+            def generate():
+                while True:
+                    frame = self.controller.cv.get_frame()
+                    if frame is not None:
+                        _, buffer = cv2.imencode('.jpg', frame)
+                        frame_bytes = buffer.tobytes()
+                        yield (b'--frame\r\n'
+                               b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
+            return Response(generate(), mimetype='multipart/x-mixed-replace; boundary=frame')
+
+        @self.app.route("/")
+        def index():
+            return send_from_directory("static", "index.html")
+
+        @self.app.route("/static/<path:path>")
+        def send_static(path):
+            return send_from_directory("static", path)
+
+    def start(self, host="0.0.0.0", port=8080):
+        Thread(target=lambda: self.app.run(host=host, port=port, debug=False, use_reloader=False), daemon=True).start()
 ```
 
 ### **vision/computer_vision.py**
@@ -170,15 +255,19 @@ class ComputerVision:
         return frame if ret else None
 ```
 
-### **hardware/gps_module.py**
+### **vision/auto_aim.py**
 ```python
-# hardware/gps_module.py
-import random
+# vision/auto_aim.py
+class AutoAimProcessor:
+    def __init__(self):
+        self.kp = 0.5
+        self.ki = 0.1
+        self.kd = 0.2
 
-class GPSModule:
-    def get_coordinates(self):
-        return (52.0 + random.uniform(-0.01, 0.01), 13.3 + random.uni
+    def process(self, target, manual_rotation, manual_elevation):
+        return manual_rotation, manual_elevation
 ```
+
 ### **control/fire_logic.py**
 ```python
 # control/fire_logic.py
@@ -198,54 +287,6 @@ class FireDecisionLogic:
             return False
         self.last_fire_time = now
         return True
-```
-
-### **utils/target.py**
-```python
-# utils/target.py
-from enum import Enum
-
-class TargetType(Enum):
-    UNKNOWN = 0
-    FRIENDLY = 1
-    HOSTILE = 2
-
-class Target:
-    def __init__(self):
-        self.detected = False
-        self.x = 0
-        self.y = 0
-        self.confidence = 0
-        self.type = TargetType.UNKNOWN
-```
-
-### **control/navigation.py**
-```python
-# control/navigation.py
-import cv2
-
-class MissionPlanner:
-    def __init__(self):
-        self.waypoints = [(52.1, 13.4), (52.2, 13.5)]
-
-    def get_next_waypoint(self):
-        return self.waypoints.pop(0) if self.waypoints else None
-
-class NavigationController:
-    def __init__(self):
-        self.current_waypoint = None
-
-    def navigate_to_waypoint(self, gps_data):
-        return 60, 10
-
-class ObstacleAvoidance:
-    def process_obstacles(self, frame):
-        if frame is None:
-            return False
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        edges = cv2.Canny(gray, 100, 200)
-        contours, _ = cv2.findContours(edges, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
-        return len(contours) > 100
 ```
 
 ### **control/turret_controller.py**
@@ -306,20 +347,94 @@ class TurretController:
         self.mode = ControlMode.MANUAL
         print("Manual override activated")
 ```
-### **main.py**
-```python
-# main.py
-from control.turret_controller import TurretController
-import time
 
-if __name__ == "__main__":
-    turret = TurretController()
-    turret.switch_to_auto_mode()
-    while True:
-        turret.loop()
-        time.sleep(0.1)
+### **control/navigation.py**
+```python
+# control/navigation.py
+import cv2
+
+class MissionPlanner:
+    def __init__(self):
+        self.waypoints = [(52.1, 13.4), (52.2, 13.5)]
+
+    def get_next_waypoint(self):
+        return self.waypoints.pop(0) if self.waypoints else None
+
+class NavigationController:
+    def __init__(self):
+        self.current_waypoint = None
+
+    def navigate_to_waypoint(self, gps_data):
+        return 60, 10
+
+class ObstacleAvoidance:
+    def process_obstacles(self, frame):
+        if frame is None:
+            return False
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        edges = cv2.Canny(gray, 100, 200)
+        contours, _ = cv2.findContours(edges, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+        return len(contours) > 100
 ```
 
+### **hardware/i2c_interface.py**
+```python
+# hardware/i2c_interface.py
+import smbus
+from config import I2C_BUS, HULL_CONTROLLER_ADDR, Command
+
+class I2CInterface:
+    def __init__(self):
+        self.bus = smbus.SMBus(I2C_BUS)
+
+    def send_command(self, command: Command, data: int):
+        try:
+            self.bus.write_byte_data(HULL_CONTROLLER_ADDR, command.value, data)
+        except Exception as e:
+            print(f"I2C Error: {e}")
+
+    def read_data(self, command: Command, length: int = 1):
+        try:
+            self.bus.write_byte(HULL_CONTROLLER_ADDR, command.value)
+            return self.bus.read_i2c_block_data(HULL_CONTROLLER_ADDR, 0, length)
+        except Exception as e:
+            print(f"I2C Read Error: {e}")
+            return [0] * length
+```
+
+
+
+### **hardware/gps_module.py**
+```python
+# hardware/gps_module.py
+import random
+
+class GPSModule:
+    def get_coordinates(self):
+        return (52.0 + random.uniform(-0.01, 0.01), 13.3 + random.uni
+```
+
+
+
+
+### **utils/target.py**
+```python
+# utils/target.py
+from enum import Enum
+
+class TargetType(Enum):
+    UNKNOWN = 0
+    FRIENDLY = 1
+    HOSTILE = 2
+
+class Target:
+    def __init__(self):
+        self.detected = False
+        self.x = 0
+        self.y = 0
+        self.confidence = 0
+        self.type = TargetType.UNKNOWN
+```
 
 
 # Web interface (HTML)
