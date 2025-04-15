@@ -8,7 +8,7 @@ https://www.theseus.fi/bitstream/handle/10024/126220/Krasheninnikov_Dmitrii.pdf;
 # Hardware installation camera
 ## test camera
 
-# Software installatiion
+# Software installation
 Install `opencv` using `uv` 
 
 ```ps
