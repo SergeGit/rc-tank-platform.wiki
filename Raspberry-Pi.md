@@ -76,7 +76,7 @@ The setting up of the PS3 controller through bluetooth is via these [link1](http
 An update of the OS results in a PIN asked for connecting a Bluetooth connection of the controller. This is not possible for the gamepads and a workaround is necessary. 
 
 **[[workaround](https://bugs.launchpad.net/ubuntu/+source/bluez/+bug/2045931)]**
-1. Set `ClassicBondedOnly=false` in `/etc/bluetooth/input.conf`
+1. Open the file `/etc/bluetooth/input.conf`, set part `ClassicBondedOnly=false` and save
 2. Run: `systemctl restart bluetooth` # or `reboot`
 
 **Update the Raspberry Pi.**
