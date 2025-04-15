@@ -8,8 +8,8 @@ For the Rpi the following steps will be done.
 - [x] Set up PS3 controller
 - [ ] I2C communication to Arduino
 
-# Installation & setup
-## OS installation
+# Raspbian (OS) installation
+## OS installation via SD card
 Set up the the SD card of the raspberry pi with an OS using the `Raspberry Pi Imager` software.
 The settings that can be put in are:
 * Hostname
@@ -31,7 +31,8 @@ $ ssh sjersj@192.168.5.55
 ## Remote tunnel VS code
 Tunneling via VS code is very straightforward. This is just like a normal SSH connect and on the Pi3, the code folder is set up in the explorer.
 
-## Install uv python
+# Tools
+## Installtion `uv` python
 ### Enable Snap store
 We can install uv from the snapstore on Raspbian. 
 
