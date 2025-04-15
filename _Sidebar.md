@@ -32,6 +32,7 @@ Tank functions:
 
 Automation:
 * [[Software structure | Python software]]
+* [[Raspberry Pi setup| Raspberry Pi]]
 * [[PS3 controller |PS3 gamepad]]
 * [[Auto mode |link]]
 * [[Computer vision | Computer vision]]
