@@ -24,7 +24,7 @@ The Raspbery Pi 3 does not allow for the direct USB connection as for the Raspbe
 Connecting can best be done via Wifi via the command:
 
 ```bash
-$ ssh Pi3.local
+$ ssh sjersj@Pi3.local
 $ ssh sjersj@192.168.5.55
 ```
 
