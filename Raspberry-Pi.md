@@ -31,8 +31,21 @@ $ ssh sjersj@192.168.5.55
 ## Remote tunnel VS code
 Tunneling via VS code is very straightforward. This is just like a normal SSH connect and on the Pi3, the code folder is set up in the explorer.
 
-# Tools
-## Installtion `uv` python
+# Set up Python
+## Installation `venvtank` python
+On the Raspberry Pi, the `picamera2` package does not install using `uv`. As a result a virtual environment is created to install packages using normal `pip`.
+
+
+| Step                                  | Script                                              |
+| ------------------------------------- | --------------------------------------------------- |
+| Create virtual environment `venvtank` | `$ python3 -m venv venvtank/`                       |
+| Activate environment `venvtank`       | `$ source venvtank/bin/activate`                    |
+| Deactivate environment `venvtank`     | `(venvtank) $ deactivate`                           |
+| Install packages                      | `(venvtank) $ python -m pip install <package-name>` |
+
+
+
+## Installation `uv` python
 ### Enable Snap store
 We can install uv from the snapstore on Raspbian. 
 
