@@ -32,16 +32,22 @@ $ ssh sjersj@192.168.5.55
 Tunneling via VS code is very straightforward. This is just like a normal SSH connect and on the Pi3, the code folder is set up in the explorer.
 
 # Set up Python
-## Installation `venvtank` python
-On the Raspberry Pi, the `picamera2` package does not install using `uv`. As a result a virtual environment is created to install packages using normal `pip`.
+## Installation virtual environment `venv`
+On the Raspberry Pi, the `picamera2` package does not install using `uv` or `pip`. The `picamera2` package is already [pre-installed](https://forums.raspberrypi.com/viewtopic.php?t=367558) in all Raspberry Pi OS images, such that installing a virtual environment _with system packages_, will have the system wide (already installed) version of the `picamera2`.
 
+| Step                              | Script                                          |
+| ----------------------------------| ----------------------------------------------- |
+| Create virtual environment `venv` | `$ python3 -m venv venv/`                       |
+| Activate environment `venv`       | `$ source venv/bin/activate`                    |
+| Deactivate environment `venv`     | `(venv) $ deactivate`                           |
+| Install packages                  | `(venv) $ python -m pip install <package-name>` |
+| Remove environment `venv`         | `$ rm -R /venv` |
 
-| Step                                  | Script                                              |
-| ------------------------------------- | --------------------------------------------------- |
-| Create virtual environment `venvtank` | `$ python3 -m venv venvtank/`                       |
-| Activate environment `venvtank`       | `$ source venvtank/bin/activate`                    |
-| Deactivate environment `venvtank`     | `(venvtank) $ deactivate`                           |
-| Install packages                      | `(venvtank) $ python -m pip install <package-name>` |
+Install the packages:
+```
+opencv-contrib-python
+pygame
+```
 
 
 
