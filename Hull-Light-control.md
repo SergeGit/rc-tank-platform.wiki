@@ -7,7 +7,7 @@ Threading
 ## Lights
   * Front lights (white leds)
   * Back lights (red leds)
-  * Turret light
+  * Turret light (not controlled by hull controller)
 
 Voltage drop of LEDs
 
