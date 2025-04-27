@@ -24,7 +24,7 @@ Tank functions:
 * [[Track control|Track control]]
 * [[Turret control|Turret control]]
 * [[Cannon fire control|Fire control]]
-* [[Light control|Light control]]
+* [[Light control|Hull Light control]]
 * [[Laser control|Laser control]] - IR light
 * [[Rotary position|Rotary encoder]]
 * [[GPS position|GPS mapping]]
