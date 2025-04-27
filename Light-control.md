@@ -7,14 +7,13 @@ Threading
 ## Lights
   * Front lights (white leds)
   * Back lights (red leds)
+  * Turret light
 
-
-# Tank lights
 Voltage drop of LEDs
 
 ![image](https://user-images.githubusercontent.com/22202747/215617061-5665f7fe-0944-425a-a9c8-fb55396f8427.png)
 
-## Rear light (brakes)
+### Rear light (brakes)
 The red lights on the tank are 4 in total. These are connected via a red and yellow wire.
 
 the red wire is connected to the LED anode (+)
@@ -27,7 +26,7 @@ The driving voltage tested is 5V and a 330 Ohm resistor with good result. The cu
 It should be checked if these LEDs operate in parallel or in series. The current draw is relatively low for 4 LED, suggesting these are in parallel. These would then operate on a fraction of the current draw.
 * check if LEDs operate in parallel
 
-## Front light 
+### Front light 
 The white lights on the tank are 2 in total. These are connected via a red and black wire.
 
 the red wire is connected to the LED anode (+)
@@ -41,6 +40,177 @@ The driving voltage tested is 5V and a 330 Ohm resistor with mediocre result. Th
 * decrease resistor for white LEDs to 220Ohm (--> 10mA) 
 
 # Light control
+##  1. Pin Assignments for Lights
+* Front lights to use pin A2 (analog pin 2) on the Arduino Nano
+* Rear lights to use pin A7 (analog pin 7) on the Arduino Nano
+* Tank light to use ... 
+* Kept as digital outputs despite being on analog pins (the Arduino allows this)
+
+```cpp
+// Light control pins - specific to Arduino Nano
+#define FRONT_LIGHTS A2  // Analog pin A2 for front lights
+#define REAR_LIGHTS A7   // Analog pin A7 for rear lights
+#define TURRET_LIGHT 26  // Digital pin for turret light
+```
+Initialize the light pins
+```cpp
+ // Initialize light control pins
+  pinMode(FRONT_LIGHTS, OUTPUT);
+  pinMode(REAR_LIGHTS, OUTPUT);
+  pinMode(TURRET_LIGHT, OUTPUT);
+```
+
+## 2. Light States Implementation
+Added three states for lights:
+* LIGHT_OFF (0): Lights are turned off
+* LIGHT_ON (1): Lights are turned on continuously
+* LIGHT_BLINKING (2): Lights blink at a 2Hz rate (on for 0.5s, off for 0.5s)
+
+```cpp
+// Light states
+#define LIGHT_OFF 0
+#define LIGHT_ON 1
+#define LIGHT_BLINKING 2
+```
+
+Light control variables:
+```cpp
+// Light control variables
+byte frontLightState = LIGHT_OFF;
+byte rearLightState = LIGHT_OFF;
+unsigned long frontLightTimer = 0;
+unsigned long rearLightTimer = 0;
+bool frontLightBlinkState = false;
+bool rearLightBlinkState = false;
+const unsigned long BLINK_INTERVAL = 500; // 500ms blink rate (2Hz)
+```
+
+## 3. Non-Blocking Blinking
+* Implemented a non-blocking approach for blinking lights using timers
+* Added an `updateLights()` function called in the main loop to handle the blinking state changes
+* Each light has its own timer and state variable to operate independently
+
+```cpp
+// Update the state of blinking lights
+void updateLights() {
+  unsigned long currentTime = millis();
+  
+  // Handle front lights blinking
+  if (frontLightState == LIGHT_BLINKING && currentTime - frontLightTimer >= BLINK_INTERVAL) {
+    frontLightTimer = currentTime;
+    frontLightBlinkState = !frontLightBlinkState;
+    digitalWrite(FRONT_LIGHTS, frontLightBlinkState ? HIGH : LOW);
+  }
+  
+  // Handle rear lights blinking
+  if (rearLightState == LIGHT_BLINKING && currentTime - rearLightTimer >= BLINK_INTERVAL) {
+    rearLightTimer = currentTime;
+    rearLightBlinkState = !rearLightBlinkState;
+    digitalWrite(REAR_LIGHTS, rearLightBlinkState ? HIGH : LOW);
+  }
+}
+```
+
+## 4. Command Handling
+* Updated the light command handlers to support the three states
+* When receiving a light command, it sets the appropriate state and initializes blinking if needed
+
+Front lights: 
+```cpp
+void handleFrontLights(byte data) {
+  // data: 0=off, 1=on, 2=blinking
+  frontLightState = data;
+  
+  Serial.print("Front Lights: ");
+  switch (frontLightState) {
+    case LIGHT_OFF:
+      digitalWrite(FRONT_LIGHTS, LOW);
+      Serial.println("OFF");
+      break;
+    case LIGHT_ON:
+      digitalWrite(FRONT_LIGHTS, HIGH);
+      Serial.println("ON");
+      break;
+    case LIGHT_BLINKING:
+      // Initial state for blinking
+      frontLightTimer = millis();
+      frontLightBlinkState = true;
+      digitalWrite(FRONT_LIGHTS, HIGH);
+      Serial.println("BLINKING");
+      break;
+    default:
+      // Unknown state, default to OFF
+      frontLightState = LIGHT_OFF;
+      digitalWrite(FRONT_LIGHTS, LOW);
+      Serial.println("OFF (default)");
+      break;
+  }
+}
+```
+
+Rear lights: 
+```cpp
+void handleRearLights(byte data) {
+  // data: 0=off, 1=on, 2=blinking
+  rearLightState = data;
+  
+  Serial.print("Rear Lights: ");
+  switch (rearLightState) {
+    case LIGHT_OFF:
+      digitalWrite(REAR_LIGHTS, LOW);
+      Serial.println("OFF");
+      break;
+    case LIGHT_ON:
+      digitalWrite(REAR_LIGHTS, HIGH);
+      Serial.println("ON");
+      break;
+    case LIGHT_BLINKING:
+      // Initial state for blinking
+      rearLightTimer = millis();
+      rearLightBlinkState = true;
+      digitalWrite(REAR_LIGHTS, HIGH);
+      Serial.println("BLINKING");
+      break;
+    default:
+      // Unknown state, default to OFF
+      rearLightState = LIGHT_OFF;
+      digitalWrite(REAR_LIGHTS, LOW);
+      Serial.println("OFF (default)");
+      break;
+  }
+}
+```
+
+Turret Light:
+```cpp
+void handleTurretLight(byte data) {
+  // data: 0=off, 1=on
+  digitalWrite(TURRET_LIGHT, data ? HIGH : LOW);
+  Serial.print("Turret Light: ");
+  Serial.println(data ? "ON" : "OFF");
+}
+```
+## 5. Status Reporting
+* Added light states to the response data for `GET_ALL_SENSORS` command
+* Updated the status byte to include bits for front and rear light status
+
+## Using the Updated Light Commands
+From the Raspberry Pi side, you can now send these commands to control the lights:
+```python
+# For front lights
+i2c.send_command(Command.FRONT_LIGHTS, 0)  # Turn off
+i2c.send_command(Command.FRONT_LIGHTS, 1)  # Turn on
+i2c.send_command(Command.FRONT_LIGHTS, 2)  # Start blinking
+
+# For rear lights
+i2c.send_command(Command.REAR_LIGHTS, 0)  # Turn off
+i2c.send_command(Command.REAR_LIGHTS, 1)  # Turn on
+i2c.send_command(Command.REAR_LIGHTS, 2)  # Start blinking
+```
+
+
+
+#SORT
 The following states are defined for light control: 
 * OFF
 * ON
