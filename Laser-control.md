@@ -1,3 +1,6 @@
+
+
+
 # Laser control
 The following states are defined for laser control:
 * OFF
@@ -16,6 +19,52 @@ Resistor = 100 Ohm
 Control is via the Arduino. This will only be On / Off signal. The voltage can best be controlled via a transistor.
 
 ![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/9c1e55e7-a994-4069-a974-71fb3d9363ac)
+
+# Light control
+##  1. Pin Assignments for Laser
+* Laser to use pin A3 (analog pin 3) on the Arduino Nano
+* Kept as digital output despite being on analog pin (the Arduino allows this)
+
+```cpp
+// Weapon system pins
+#define CANNON_PIN 30
+#define LASER_PIN A3     // Changed from 32 to A3
+#define IR_LIGHT_PIN 34
+```
+Initialize the light pins
+```cpp
+  // Initialize weapon system pins
+  pinMode(CANNON_PIN, OUTPUT);
+  pinMode(LASER_PIN, OUTPUT);
+  pinMode(IR_LIGHT_PIN, OUTPUT);
+  pinMode(CANNON_READY_PIN, INPUT_PULLUP);
+```
+
+## 2. Command Handling
+Laser: 
+```cpp
+void handleLaserToggle(byte data) {
+  // data: 0=off, 1=on
+  digitalWrite(LASER_PIN, data ? HIGH : LOW);
+  Serial.print("Laser: ");
+  Serial.println(data ? "ON" : "OFF");
+}
+```
+
+## 3. Status Reporting
+* Added light states to the response data for `GET_ALL_SENSORS` command
+* Updated the status byte to include bits for front and rear light status
+
+## Using the Updated Light Commands
+From the Raspberry Pi side, you can now send these commands to control the lights:
+```python
+# For front lights
+i2c.send_command(Command.LASER_TOGGLE, 0)  # Turn off
+i2c.send_command(Command.LASER_TOGGLE, 1)  # Turn on
+```
+
+
+
 
 
 # Code
