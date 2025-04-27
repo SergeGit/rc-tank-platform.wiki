@@ -49,6 +49,7 @@ Programmer:
 * [[Setup ESP8266 board|ESP8266 programmer]]
 
 Testing
+* [[Testing the code | Software tests]]
 * [[Test code|Test page]]
 
 Links
