@@ -1,7 +1,4 @@
-
-
-
-# Laser control
+# Hardware
 The following states are defined for laser control:
 * OFF
 * ON
@@ -20,7 +17,7 @@ Control is via the Arduino. This will only be On / Off signal. The voltage can b
 
 ![image](https://github.com/SergeGit/rc-tank-platform/assets/22202747/9c1e55e7-a994-4069-a974-71fb3d9363ac)
 
-# Light control
+# Laser control
 ##  1. Pin Assignments for Laser
 * Laser to use pin A3 (analog pin 3) on the Arduino Nano
 * Kept as digital output despite being on analog pin (the Arduino allows this)
