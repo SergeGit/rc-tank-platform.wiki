@@ -1,4 +1,4 @@
-# Cannon control
+# Hardware
 The control for firing the cannon has the cannon motor rotating, loading a spring. The spring is loaded past a certain point, it unloads and fires a pellet. The unloading of the spring is detected via 2 status wires as a result of a switch closing at the spring loading point.
 
 The cannon is situated in the turret and is controlled by the Turret Arduino.
@@ -8,7 +8,49 @@ The simplification of the circuit can be seen below.
 
 ![image](https://user-images.githubusercontent.com/22202747/212172704-59d95543-bd54-4fd7-bab4-c124a48b182c.png)
 
-The unloading of the spring can be measured in the closing of a switch circuit. This is a low resistance circuit that can be measured using a digital pin on the Arduini. The closing of the circuit can be very fast, such that the staus can be best detected via the _interrupt routine_ of an Arduino pin (D2, D3). 
+The unloading of the spring can be measured in the closing of a switch circuit. This is a low resistance circuit that can be measured using a digital pin on the Arduino. The closing of the circuit can be very fast, such that the staus can be best detected via the _interrupt routine_ of an Arduino pin (D2, D3). 
+
+# Fire control
+##  1. Pin Assignments for Cannon
+* Cannon motor to use digital pin `D13`
+* Cannon fired feedback to use interrupt pin `D2`
+
+```cpp
+#define CANNON_PIN D13           // Changed from 30 to D13
+#define CANNON_FIRED_PIN D2      // Changed from CANNON_READY_PIN 36 to CANNON_FIRED_PIN D2
+```
+Initialize the weapon system pins
+```cpp
+  // Initialize weapon system pins
+  pinMode(CANNON_PIN, OUTPUT);
+  pinMode(LASER_PIN, OUTPUT);
+  pinMode(IR_LIGHT_PIN, OUTPUT);
+  pinMode(CANNON_FIRED_PIN, INPUT_PULLUP);
+```
+
+## 2. Added interrupt-based approach for handling the cannon firing
+* Added a volatile flag to track when the cannon has fired:
+```cpp
+void handleLaserToggle(byte data) {
+  // data: 0=off, 1=on
+  digitalWrite(LASER_PIN, data ? HIGH : LOW);
+  Serial.print("Laser: ");
+  Serial.println(data ? "ON" : "OFF");
+}
+```
+
+## 3. Status Reporting
+* Added light states to the response data for `GET_ALL_SENSORS` command
+* Updated the status byte to include bits for front and rear light status
+
+## Using the Updated Light Commands
+From the Raspberry Pi side, you can now send these commands to control the lights:
+```python
+# For front lights
+i2c.send_command(Command.LASER_TOGGLE, 0)  # Turn off
+i2c.send_command(Command.LASER_TOGGLE, 1)  # Turn on
+```
+
 
 # Circuit
 Arduino Nano| ULN2001AN | Fire control motor
