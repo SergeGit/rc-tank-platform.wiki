@@ -5,6 +5,7 @@ Documentation:
 * [[Documentation | Technical documentation]]
 * [[Diagrams | Operating modes]] 
 * [[Specification | Technical specification]]
+* [[Hull controller API | System API table]]
 
 Hardware: 
 * [[Hardware overview|Mechanical configuration]]
