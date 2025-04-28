@@ -1,3 +1,22 @@
+# Battery Management System (BMS)
+Key Improvements in the Battery Management System
+
+1. **Moving Average Filter:** Uses multiple readings to smooth out voltage fluctuations
+1. **Auto Battery Type Detection:** Automatically detects battery type based on voltage range
+1. **Battery Percentage Calculation:** Provides percentage remaining based on min/max voltage
+1. **Hysteresis for Relay Control:** Prevents relay chatter when voltage is near threshold
+1. **Enhanced I2C Reporting:** Reports more detailed battery information (voltage, type, percentage)
+1. **Periodic Monitoring:** Regularly checks battery voltage without blocking main loop
+1. **Optimized Serial Output:** Only logs changes to save bandwidth
+
+This approach is like having a smart battery management system that not only protects your hardware but also provides useful information to both the local controller and the Raspberry Pi master. The system can now:
+* Automatically detect the type of battery connected
+* Provide accurate voltage and percentage readings
+* Protect the system with low-voltage cutoff
+* Resume operation when voltage recovers
+* Share detailed battery status over I2C
+
+
 hull of the tank houses the:
 
 ### Battery control circuit
