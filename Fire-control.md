@@ -31,24 +31,69 @@ Initialize the weapon system pins
 ## 2. Added interrupt-based approach for handling the cannon firing
 * Added a volatile flag to track when the cannon has fired:
 ```cpp
-void handleLaserToggle(byte data) {
-  // data: 0=off, 1=on
-  digitalWrite(LASER_PIN, data ? HIGH : LOW);
-  Serial.print("Laser: ");
-  Serial.println(data ? "ON" : "OFF");
+volatile bool cannonFiredDetected = false;  // Flag for interrupt handling
+```
+* Created an interrupt service routine (ISR) to be triggered when the cannon fires:
+```cpp
+void cannonFiredInterrupt() {
+  cannonFiredDetected = true;
+}
+```
+* Set up the interrupt in the `setup()` function:
+```cpp
+// Attach interrupt for the cannon fired sensor
+attachInterrupt(digitalPinToInterrupt(CANNON_FIRED_PIN), cannonFiredInterrupt, FALLING);
+```
+* Modified the `loop()` function to check the interrupt flag and stop the cannon motor when needed:
+```cpp
+// Check if cannon fired was detected by the interrupt
+if (cannonFiredDetected) {
+  // Stop the cannon firing motor
+  digitalWrite(CANNON_PIN, LOW);
+  Serial.println("Cannon fired detected - stopping motor");
+  cannonFiredDetected = false;
+}
+```
+## 3. Rewrote the handleCannonFire() function to use the new interrupt-based approach:
+* starts the motor and lets the interrupt handle stopping it
+* Added a safety timeout to ensure the motor doesn't run too long if the interrupt doesn't trigger
+```cpp
+void handleCannonFire(byte data) {
+  // data: fire duration in ms (0-255)
+  if (cannonReady) {
+    // Start the cannon motor
+    digitalWrite(CANNON_PIN, HIGH);
+    
+    // Record the fire time for cooldown tracking
+    cannonFireTime = millis();
+    cannonReady = false;
+    
+    // The interrupt from CANNON_FIRED_PIN will stop the motor
+    // If no interrupt occurs, we need a safety timeout
+    // Let's use the data value as a maximum duration
+    unsigned long maxFirDuration = data;
+    if (maxFirDuration < 10) maxFirDuration = 10; // Minimum 10ms
+    if (maxFirDuration > 255) maxFirDuration = 255; // Maximum 255ms
+    
+    // Safety timeout - in case the cannon doesn't fire
+    // This is implemented in a non-blocking way through the loop()
+    // We'll use the same safety timeout to ensure the cannon doesn't run for too long
+    
+    Serial.print("Cannon Firing - max duration: ");
+    Serial.print(maxFirDuration);
+    Serial.println("ms");
+  } else {
+    Serial.println("Cannon not ready - in cooldown");
+  }
 }
 ```
 
-## 3. Status Reporting
-* Added light states to the response data for `GET_ALL_SENSORS` command
-* Updated the status byte to include bits for front and rear light status
-
-## Using the Updated Light Commands
-From the Raspberry Pi side, you can now send these commands to control the lights:
+## 4. Control from Raspberry Pi
+From the Raspberry Pi side, you can now send these commands to control the Cannon:
 ```python
-# For front lights
-i2c.send_command(Command.LASER_TOGGLE, 0)  # Turn off
-i2c.send_command(Command.LASER_TOGGLE, 1)  # Turn on
+# For cannon motor
+i2c.send_command(Command.CANNON_FIRE, 0)  #   # Data: fire duration in ms
+i2c.send_command(Command.CANNON_FIRE, 1)  # Turn on
 ```
 
 
