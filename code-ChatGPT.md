@@ -515,3 +515,72 @@ Would you like a simple Python script to simulate mock tank data (movement, targ
 </body>
 </html>
 ```
+
+
+
+```mermaid
+flowchart TD
+    %% Main Components
+    RPI[Raspberry Pi\nTurret Controller]
+    NANO[Arduino Nano\nHull Controller]
+    
+    %% Main Communication
+    RPI <--I2C--> NANO
+    
+    %% Core Systems
+    MAIN[Main Control Loop\n- Process commands\n- Coordinate subsystems]
+    WDT[Watchdog Timer\n- System protection]
+    
+    %% Subsystems
+    BMS[Battery Management\n- Battery detection\n- Voltage monitoring\n- Relay control]
+    MOTOR[Unified Motor Control\n- Speed ramping\n- Voltage compensation\n- Driver abstraction]
+    LIGHTS[Light Control\n- Front/rear lights\n- Blinking modes]
+    WEAPONS[Weapons Control\n- Cannon firing\n- Laser control\n- IR light]
+    
+    %% Hardware Components
+    TRACKS[Track Motors\n- Left/right movement\n- Arcade-style control]
+    TURRET[Turret Motors\n- Rotation\n- Elevation]
+    BATTERY[Battery\n- Multiple types\n- Voltage sensing]
+    RELAY[Power Relay\n- Low voltage cutoff]
+    
+    %% Connections to Arduino Nano
+    NANO --- MAIN
+    NANO --- WDT
+    
+    %% Main connects to subsystems
+    MAIN --- BMS
+    MAIN --- MOTOR
+    MAIN --- LIGHTS
+    MAIN --- WEAPONS
+    
+    %% Subsystem connections
+    BMS --- BATTERY
+    BMS --- RELAY
+    MOTOR --- TRACKS
+    MOTOR --- TURRET
+    WEAPONS --- CANNON[Cannon\n- Fire control\n- Cooldown timer]
+    WEAPONS --- LASER[Laser]
+    WEAPONS --- IR[IR Light]
+    LIGHTS --- FRONTL[Front Lights]
+    LIGHTS --- REARL[Rear Lights]
+    
+    %% Command flow
+    subgraph Command Structure
+        CMD_PROC[Command Processing]
+        CMD_PROC --> CMD_EXE[Command Execution]
+        CMD_EXE --> RESPONSE[Response Preparation]
+    end
+    
+    MAIN --- Command Structure
+    
+    %% Styling
+    classDef controller fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef subsystem fill:#bbf,stroke:#33f,stroke-width:1px;
+    classDef hardware fill:#bfb,stroke:#3f3,stroke-width:1px;
+    classDef process fill:#fbb,stroke:#f33,stroke-width:1px;
+    
+    class RPI,NANO controller;
+    class BMS,MOTOR,LIGHTS,WEAPONS,MAIN,WDT subsystem;
+    class BATTERY,RELAY,TRACKS,TURRET,CANNON,LASER,IR,FRONTL,REARL hardware;
+    class Command Structure process;
+```
