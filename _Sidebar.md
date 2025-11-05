@@ -3,13 +3,13 @@
 * [[System Requirements|Project Requirement Document Systems]]
 
 ## Hull Controller
-* [[Requirements|Project Requirement Document Hull Controller]]
+* [[Controller Requirements|Project Requirement Document Hull Controller]]
 * [[Entity Relationship Diagram (ERD)|Airline: Entity Relationship Diagram (ERD)]]
 * [[User Flows|Airline: User Flow Diagrams]]
 * [[API Reference|Airline: API Endpoint Reference]]
 
 ## Turret Controller
-* [[Requirements|Project Requirement Document Turret Controller]]
+* [[Controller Requirements|Project Requirement Document Turret Controller]]
 * [[Entity Relationship Diagram (ERD)|Airline: Entity Relationship Diagram (ERD)]]
 * [[User Flows|Airline: User Flow Diagrams]]
 * [[API Reference|Airline: API Endpoint Reference]]
