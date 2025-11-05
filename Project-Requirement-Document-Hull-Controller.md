@@ -215,6 +215,3 @@ PS3/Web Interface → Raspberry Pi Turret Controller (I²C Master) → Arduino N
 - Battery readings accurate within ±0.05V
 
 ---
-
-**End of Document – RC Tank Hull Controller PRD**
-
