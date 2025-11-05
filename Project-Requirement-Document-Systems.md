@@ -184,6 +184,3 @@ Sensors → Hull Controller → I²C Bus → Turret Controller → User Interfac
 - Verified compliance with all subsystem PRDs
 
 ---
-
-**End of Document – RC Tank System-Level PRD**
-
