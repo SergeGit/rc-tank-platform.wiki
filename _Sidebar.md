@@ -8,7 +8,7 @@
 * [[Documentation|Documentation Hull Controller]]
 * [[Implementation|Implementation Hull Controller]]
 * [[Code Structure|PlatformIO Modular Skeleton]]
-* [[API Reference|Airline: API Endpoint Reference]]
+* [[API Reference|API Reference Hull controller]]
 
 ## Turret Controller
 * [[Controller Requirements|Project Requirement Document Turret Controller]]
