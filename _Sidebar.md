@@ -6,7 +6,7 @@
 ## Hull Controller
 * [[Requirements|Project Requirement Document Hull Controller]]
 * [[Documentation|Documentation Hull Controller]]
-* [[User Flows|Airline: User Flow Diagrams]]
+* [[Code Structure|PlatformIO Modular Skeleton]]
 * [[API Reference|Airline: API Endpoint Reference]]
 
 ## Turret Controller
