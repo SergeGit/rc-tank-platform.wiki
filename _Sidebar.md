@@ -4,8 +4,10 @@
 * [[System Architecture Diagram |System Architecture Diagram]]
 
 ## Hull Controller
-* [[Controller Requirements|Project Requirement Document Hull Controller]]
-* [[Entity Relationship Diagram (ERD)|Airline: Entity Relationship Diagram (ERD)]]
+* [[Requirements|Project Requirement Document Hull Controller]]
+* [[Documentation|Documentation Hull Controller]]
+
+
 * [[User Flows|Airline: User Flow Diagrams]]
 * [[API Reference|Airline: API Endpoint Reference]]
 
