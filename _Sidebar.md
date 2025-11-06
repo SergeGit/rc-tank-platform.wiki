@@ -6,8 +6,6 @@
 ## Hull Controller
 * [[Requirements|Project Requirement Document Hull Controller]]
 * [[Documentation|Documentation Hull Controller]]
-
-
 * [[User Flows|Airline: User Flow Diagrams]]
 * [[API Reference|Airline: API Endpoint Reference]]
 
@@ -16,7 +14,6 @@
 * [[Entity Relationship Diagram (ERD)|Airline: Entity Relationship Diagram (ERD)]]
 * [[User Flows|Airline: User Flow Diagrams]]
 * [[API Reference|Airline: API Endpoint Reference]]
-
 * [[Specification|Airline: Project Specification]]
 * [[Entity Relationship Diagram (ERD)|Airline: Entity Relationship Diagram (ERD)]]
 * [[User Flows|Airline: User Flow Diagrams]]
